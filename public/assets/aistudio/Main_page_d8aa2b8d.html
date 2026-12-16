@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>পোর্টফোলিও</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Hind Siliguri (বাংলার জন্য সেরা ফন্ট) এবং Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons (আইকনের জন্য) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- কাস্টম স্টাইল এবং অ্যানিমেশন (Custom CSS & Animations) -->
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ব্যাকগ্রাউন্ডে ভাসমান রঙিন আলোর অ্যানিমেশন (Floating Gradient Orbs) */
+        @keyframes blobFloat {
+            0%, 100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+            33% {
+                transform: translate(30px, -40px) scale(1.08);
+            }
+            66% {
+                transform: translate(-25px, 25px) scale(0.95);
+            }
+        }
+
+        .animate-blob {
+            animation: blobFloat 9s infinite ease-in-out;
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+
+        /* প্রোফাইল ছবির চারপাশে ঘূর্ণায়মান গ্লো বর্ডার (Spinning Glow Border) */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 10s linear infinite;
+        }
+
+        /* প্রোফাইল ছবির হালকা ভাসমান অ্যানিমেশন (Gentle Floating Hero Image) */
+        @keyframes floatHero {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        .animate-float {
+            animation: floatHero 4.5s ease-in-out infinite;
+        }
+
+        /* টাইপিং কার্সার ব্লিঙ্ক অ্যানিমেশন (Typing Cursor) */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.1em;
+            background-color: #6366f1;
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blink 0.8s infinite;
+        }
+
+        /* স্ক্রল রিভিল অ্যানিমেশন (Scroll Reveal Classes) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* কার্ড হোভার গ্লো ইফেক্ট */
+        .nav-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .nav-card:hover {
+            transform: translateY(-8px);
+        }
+    </style>
+
+    <script>
+        // Tailwind ডার্ক মোড কনফিগারেশন
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0b0f19',
+                        darkCard: '#111827',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-darkBg dark:text-slate-100 transition-colors duration-300 relative selection:bg-indigo-500 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- ব্যাকগ্রাউন্ড অ্যানিমেটেড গ্রেডিয়েন্ট বল (Background Animated Orbs) -->
+    <!-- ===================================================================== -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-80 h-80 sm:w-96 sm:h-96 bg-indigo-500/20 dark:bg-indigo-600/20 rounded-full blur-3xl animate-blob"></div>
+        <div class="absolute top-[35%] right-[-10%] w-80 h-80 sm:w-96 sm:h-96 bg-purple-500/20 dark:bg-purple-600/20 rounded-full blur-3xl animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-[-10%] left-[25%] w-80 h-80 sm:w-96 sm:h-96 bg-cyan-500/20 dark:bg-cyan-600/15 rounded-full blur-3xl animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ১. নেভিগেশন বার (Sticky Glassmorphism Navbar) -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/75 dark:bg-darkBg/75 border-b border-slate-200/70 dark:border-slate-800/80 transition-colors duration-300">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            
+            <!-- লোগো বা তোমার নাম (Logo / Brand Name) -->
+            <a href="index.html" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
+                    W.Z
+                </div>
+                <span class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 dark:from-indigo-400 dark:via-purple-400 dark:to-cyan-400 bg-clip-text text-transparent">
+                    WAKILUZZAMAN
+                </span>
+            </a>
+
+            <!-- ডেস্কটপ মেনু লিংকসমূহ (Desktop Navigation Links) -->
+            <div class="hidden md:flex items-center gap-8 font-medium text-base">
+                <a href="#home" class="text-indigo-600 dark:text-indigo-400 font-semibold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-indigo-600 dark:after:bg-indigo-400 rounded">
+                    Home
+                </a>
+                <a href="#" class="no-navigate text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                    Portfolio
+                </a>
+                <a href="#" class="no-navigate text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                    Gallery
+                </a>
+                <a href="#" class="no-navigate px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all active:scale-95">
+                    contact
+                </a>
+            </div>
+
+            <!-- ডার্ক/লাইট মোড বাটন এবং মোবাইল মেনু বাটন -->
+            <div class="flex items-center gap-3">
+                <button id="themeToggle" aria-label="থিম পরিবর্তন করুন" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:scale-105 active:scale-95 transition-all">
+                    <i id="themeIcon" class="fa-solid fa-sun text-lg"></i>
+                </button>
+
+                <button id="mobileMenuBtn" aria-label="মেনু খুলুন" class="md:hidden p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- মোবাইল ড্রপডাউন মেনু (Mobile Dropdown Menu) -->
+        <div id="mobileMenu" class="hidden md:hidden px-4 pt-2 pb-5 space-y-2 bg-white/95 dark:bg-darkCard/95 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800">
+            <a href="#home" class="block px-4 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-semibold">
+                Home
+            </a>
+            <a href="#" class="no-navigate block px-4 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                Portfolio
+            </a>
+            <a href="#" class="no-navigate block px-4 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                Gallery
+            </a>
+            <a href="#" class="no-navigate block px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-center font-medium shadow-md">
+                Contact
+            </a>
+        </div>
+    </header>
+
+    <main id="home">
+        <!-- ===================================================================== -->
+        <!-- ২. হিরো সেকশন (Hero Section) -->
+        <!-- ===================================================================== -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 md:pt-20 md:pb-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- বাম পাশের লেখা (Hero Text Content) -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6 reveal active">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-100/80 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 text-sm font-medium">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        নতুন কিছু শেখার ও তৈরির পথে সর্বদা সক্রিয়
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+                        স্বাগতম! আমি <br class="sm:hidden">
+                        <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 dark:from-indigo-400 dark:via-purple-400 dark:to-cyan-400 bg-clip-text text-transparent">
+                            [তোমার নাম]
+                        </span>
+                    </h1>
+
+                    <div class="text-xl sm:text-2xl font-semibold text-slate-700 dark:text-slate-300 min-h-[2.2rem]">
+                        A student | <span id="typingText" class="text-indigo-600 dark:text-indigo-400"></span><span class="typing-cursor"></span>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#" class="no-navigate px-7 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold text-base sm:text-lg shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:-translate-y-0.5 active:scale-95 transition-all flex items-center gap-2.5">
+                            <span>আমার কাজ দেখুন</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                        <a href="#" class="no-navigate px-7 py-3.5 rounded-2xl bg-white dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 font-semibold text-base sm:text-lg border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm hover:-translate-y-0.5 active:scale-95 transition-all flex items-center gap-2.5">
+                            <i class="fa-regular fa-paper-plane text-indigo-600 dark:text-indigo-400"></i>
+                            <span>যোগাযোগ করুন</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ডান পাশের প্রোফাইল ছবি (Hero Profile Image with Glowing Animation) -->
+                <div class="lg:col-span-5 flex justify-center reveal active">
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 animate-float">
+                        <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-cyan-400 blur-md opacity-75 animate-spin-slow"></div>
+                        
+                        <div class="relative w-full h-full rounded-full p-2 bg-white dark:bg-darkCard shadow-2xl overflow-hidden">
+                            <img 
+                                src="https://placehold.co/400x400/1e1b4b/a5b4fc?text=তোমার+ছবি" 
+                                alt="শিক্ষার্থীর প্রোফাইল ছবি" 
+                                onerror="this.src='https://placehold.co/400x400/1e1b4b/a5b4fc?text=Profile+Photo'"
+                                class="w-full h-full object-cover rounded-full"
+                            >
+                        </div>
+
+                        <div class="absolute -bottom-3 -right-2 sm:right-2 bg-white/90 dark:bg-slate-800/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-700 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">বর্তমান পরিচয়</p>
+                                <p class="text-sm font-bold text-slate-800 dark:text-white">শিক্ষার্থী ও লার্নার</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- ৩. নেভিগেশন কার্ড সেকশন (Portfolio, Gallery, Contact Quick Cards) -->
+        <!-- ===================================================================== -->
+        <section id="explore" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-indigo-600 dark:text-indigo-400 font-semibold text-sm tracking-wider uppercase">
+                    এক্সপ্লোর করুন
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2">
+                    আমার ওয়েবসাইটের প্রধান অংশসমূহ
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-3 text-base sm:text-lg">
+                    নিচের কার্ডগুলোতে ক্লিক করে আমার প্রজেক্ট, ছবির গ্যালারি এবং সরাসরি যোগাযোগের মাধ্যমে ঘুরে আসতে পারো।
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- কার্ড ১: পোর্টফোলিও (Portfolio Card) -->
+                <a href="#" class="no-navigate nav-card group block p-8 rounded-3xl bg-white/80 dark:bg-darkCard/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500/60 dark:hover:border-indigo-500/60 shadow-lg shadow-slate-200/40 dark:shadow-none reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-100 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                        পোর্টফোলিও (Portfolio)
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                        আমার তৈরি করা ওয়েব প্রজেক্ট, অ্যাসাইনমেন্ট এবং সৃজনশীল কাজগুলোর বিস্তারিত তালিকা এখানে দেখুন।
+                    </p>
+                    <div class="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold">
+                        <span>প্রজেক্টগুলো দেখুন</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- কার্ড ২: গ্যালারি (Gallery Card) -->
+                <a href="#" class="no-navigate nav-card group block p-8 rounded-3xl bg-white/80 dark:bg-darkCard/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 hover:border-purple-500/60 dark:hover:border-purple-500/60 shadow-lg shadow-slate-200/40 dark:shadow-none reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-100 dark:bg-purple-950/80 text-purple-600 dark:text-purple-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300">
+                        <i class="fa-regular fa-images"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                        গ্যালারি (Gallery)
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                        ক্যাম্পাসের স্মৃতি, ভ্রমণ, ফটোগ্রাফি এবং বিশেষ মুহূর্তের ফ্রেমবন্দী ছবিগুলোর সংগ্রহশালা।
+                    </p>
+                    <div class="inline-flex items-center gap-2 text-purple-600 dark:text-purple-400 font-semibold">
+                        <span>ছবিগুলো দেখুন</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- কার্ড ৩: যোগাযোগ (Contact Card) -->
+                <a href="#" class="no-navigate nav-card group block p-8 rounded-3xl bg-white/80 dark:bg-darkCard/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800 hover:border-cyan-500/60 dark:hover:border-cyan-500/60 shadow-lg shadow-slate-200/40 dark:shadow-none reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-100 dark:bg-cyan-950/80 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-cyan-600 group-hover:text-white transition-all duration-300">
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                        যোগাযোগ (Contact)
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                        যেকোনো প্রশ্ন, পরামর্শ বা একসাথে কাজ করার আগ্রহে আমাকে সরাসরি বার্তা পাঠাতে পারেন।
+                    </p>
+                    <div class="inline-flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-semibold">
+                        <span>বার্তা পাঠান</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- ৫. ফুটার সেকশন (Minimalist Animated Footer) -->
+    <!-- ===================================================================== -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 mt-12 bg-white/50 dark:bg-darkCard/50 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+            
+            <div class="text-center sm:text-left">
+                <p class="font-bold text-lg text-slate-800 dark:text-white">WAKIL</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                </p>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 hover:-translate-y-1 transition-all">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="#" aria-label="GitHub" class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-900 hover:text-white dark:hover:bg-slate-700 hover:-translate-y-1 transition-all">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-pink-600 hover:text-white dark:hover:bg-pink-600 hover:-translate-y-1 transition-all">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#" aria-label="Email" class="no-navigate w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-cyan-600 hover:text-white dark:hover:bg-cyan-600 hover:-translate-y-1 transition-all">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- জাভাস্ক্রিপ্ট অ্যানিমেশন ও ইন্টারঅ্যাক্টিভিটি (JavaScript Logic) -->
+    <!-- ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ১. ডার্ক ও লাইট মোড টগল (Dark/Light Mode Switcher)
+            const htmlElement = document.documentElement;
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+
+            htmlElement.classList.add('dark');
+
+            themeToggle.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+                if (htmlElement.classList.contains('dark')) {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                } else {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                }
+            });
+
+            // ২. মোবাইল নেভিগেশন মেনু টগল (Mobile Menu Toggle)
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // ৩. টাইপিং টেক্সট অ্যানিমেশন (Hero Typing Animation)
+            const roles = [
+                "প্রযুক্তি প্রেমী",
+            ];
+            let roleIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            const typingElement = document.getElementById('typingText');
+
+            function typeEffect() {
+                const currentRole = roles[roleIndex];
+                
+                if (isDeleting) {
+                    typingElement.textContent = currentRole.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typingElement.textContent = currentRole.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let typingSpeed = isDeleting ? 60 : 110;
+
+                if (!isDeleting && charIndex === currentRole.length) {
+                    typingSpeed = 1800;
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    typingSpeed = 400;
+                }
+
+                setTimeout(typeEffect, typingSpeed);
+            }
+            typeEffect();
+
+            // ৪. স্ক্রল রিভিল অ্যানিমেশন (Scroll Reveal via IntersectionObserver)
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.12
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // ৫. Contact, Gallery ও Portfolio বাটনে ক্লিক করলে অন্য পেজে যাওয়া বা অপশন আসা বন্ধ
+            const disabledNavButtons = document.querySelectorAll('.no-navigate');
+            disabledNavButtons.forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

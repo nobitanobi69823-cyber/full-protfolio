@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OurMoments — Photo Puzzle</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FBF8F3;
+      --card-surface: #F4EFE6;
+      --card-white: #FFFFFF;
+      --border-warm: #E6DDD0;
+      --terracotta: #D96B43;
+      --terracotta-dark: #C2562F;
+      --text-dark: #2B211A;
+      --text-muted: #7A6E65;
+      --bkash-pink: #E2136E;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F3EDE4;
+      color: var(--text-dark);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* Mobile-first App Frame matching OurMoments */
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background-color: var(--bg-cream);
+      position: relative;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(43, 33, 26, 0.08);
+    }
+
+    @media (min-width: 500px) {
+      body {
+        padding: 16px 0;
+        align-items: center;
+      }
+      .app-shell {
+        min-height: 840px;
+        max-height: 92vh;
+        border-radius: 32px;
+        border: 1px solid var(--border-warm);
+        overflow-y: auto;
+      }
+    }
+
+    .app-shell::-webkit-scrollbar {
+      width: 4px;
+    }
+    .app-shell::-webkit-scrollbar-thumb {
+      background: #DED3C3;
+      border-radius: 99px;
+    }
+
+    /* Primary Terracotta Gradient Button */
+    .btn-terracotta {
+      background: linear-gradient(135deg, #E27249 0%, #C85A32 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      border-radius: 16px;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 8px 20px -4px rgba(217, 107, 67, 0.42);
+      cursor: pointer;
+    }
+    .btn-terracotta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -4px rgba(217, 107, 67, 0.52);
+    }
+    .btn-terracotta:active {
+      transform: scale(0.98);
+    }
+
+    /* Soft Secondary Button */
+    .btn-soft {
+      background: #F4EFE6;
+      color: var(--text-dark);
+      font-weight: 600;
+      border: 1px solid var(--border-warm);
+      border-radius: 16px;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+    .btn-soft:hover {
+      background: #ECE4D7;
+    }
+    .btn-soft:active {
+      transform: scale(0.98);
+    }
+
+    /* Floating Input Card Style from Video */
+    .field-card {
+      background: #F4EFE6;
+      border-radius: 18px;
+      padding: 12px 14px 14px;
+      border: 1px solid transparent;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .field-card:focus-within {
+      border-color: #E2A38B;
+      background: #F7F3EC;
+    }
+    .field-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #C9643B;
+      background: #FBECE6;
+      padding: 2px 9px;
+      border-radius: 99px;
+      margin-bottom: 7px;
+      letter-spacing: 0.01em;
+    }
+    .field-input {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1.5px solid #E8DFD3;
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-dark);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .field-input::placeholder {
+      color: #ABA096;
+      font-weight: 400;
+    }
+    .field-input:focus {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(217, 107, 67, 0.12);
+    }
+
+    /* Polaroid Card from Step 02 */
+    .polaroid-frame {
+      background: #FFFFFF;
+      padding: 12px 12px 16px 12px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(43, 33, 26, 0.12), 0 2px 6px rgba(43, 33, 26, 0.06);
+      transform: rotate(-1.5deg);
+      transition: transform 0.3s ease;
+    }
+    .polaroid-frame:hover {
+      transform: rotate(0deg) scale(1.01);
+    }
+    .handwritten {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Hamster Wheel Animation */
+    @keyframes wheelSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes hamsterBounce {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-3px) rotate(2deg); }
+    }
+    @keyframes legRun {
+      0%, 100% { transform: rotate(-20deg); }
+      50% { transform: rotate(25deg); }
+    }
+    .wheel-spin {
+      transform-origin: 60px 60px;
+      animation: wheelSpin 1.3s linear infinite;
+    }
+    .hamster-body {
+      animation: hamsterBounce 0.28s ease-in-out infinite;
+    }
+    .hamster-leg-1 {
+      transform-origin: 54px 82px;
+      animation: legRun 0.22s ease-in-out infinite;
+    }
+    .hamster-leg-2 {
+      transform-origin: 68px 82px;
+      animation: legRun 0.22s ease-in-out infinite reverse;
+    }
+
+    /* Screen Transitions */
+    .screen-enter {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* PIN Input Boxes */
+    .pin-box {
+      width: 48px;
+      height: 54px;
+      background: #FFFFFF;
+      border: 1.5px solid #E5DCD0;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-dark);
+      outline: none;
+      transition: all 0.18s ease;
+    }
+    .pin-box:focus {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(217, 107, 67, 0.15);
+      transform: translateY(-1px);
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .shake {
+      animation: shakeX 0.38s ease-in-out;
+    }
+
+    /* Puzzle Tile Styling */
+    .puzzle-tile {
+      border-radius: 10px;
+      cursor: grab;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-radius 0.5s ease, opacity 0.15s ease;
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      overflow: hidden;
+      background-color: #EFE8DC;
+      box-shadow: 0 2px 6px rgba(43, 33, 26, 0.12);
+    }
+    .puzzle-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .puzzle-tile:active {
+      cursor: grabbing;
+      transform: scale(0.96);
+    }
+    .puzzle-tile.selected {
+      transform: scale(0.93);
+      box-shadow: 0 0 0 3.5px #D96B43, 0 10px 20px rgba(217, 107, 67, 0.38);
+      z-index: 15;
+    }
+    .puzzle-tile.drag-source {
+      opacity: 0.45;
+      transform: scale(0.92);
+    }
+    .puzzle-tile.drag-over {
+      box-shadow: 0 0 0 3.5px #287D44, 0 8px 18px rgba(40, 125, 68, 0.32);
+      transform: scale(1.03);
+      z-index: 12;
+    }
+    .tile-badge {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 6px;
+      background: rgba(43, 33, 26, 0.72);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      backdrop-filter: blur(2px);
+      transition: opacity 0.25s ease;
+    }
+    .puzzle-board.solved {
+      gap: 0px !important;
+      padding: 0px !important;
+      background: transparent !important;
+      border-radius: 14px !important;
+      overflow: hidden;
+    }
+    .puzzle-board.solved .puzzle-tile {
+      border-radius: 0px !important;
+      box-shadow: none !important;
+      cursor: default;
+    }
+    .puzzle-board.solved .tile-badge {
+      opacity: 0 !important;
+    }
+    .drag-floating-clone {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 16px 32px rgba(43, 33, 26, 0.35), 0 0 0 3px #D96B43;
+      transform: scale(1.06);
+      opacity: 0.94;
+    }
+    .drag-floating-clone img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Subtle Washi Tape Header Accent on Step 4 */
+    .washi-tape {
+      background: repeating-linear-gradient(
+        -45deg,
+        #F5C7B8,
+        #F5C7B8 8px,
+        #FBE49D 8px,
+        #FBE49D 16px
+      );
+      opacity: 0.85;
+    }
+
+    /* Confetti Particle */
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(420px) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: confettiFall 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell" id="appShell">
+
+    <!-- ==================== HAMSTER WHEEL LOADER OVERLAY ==================== -->
+    <div id="hamsterLoader" class="hidden absolute inset-0 z-50 bg-[#FBF8F3] flex flex-col items-center justify-center p-6">
+      <svg width="130" height="130" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="44" stroke="#8C857E" stroke-width="3.5" fill="#FFFDF9"/>
+        <g class="wheel-spin">
+          <line x1="60" y1="16" x2="60" y2="104" stroke="#A69E96" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="16" y1="60" x2="104" y2="60" stroke="#A69E96" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="5" fill="#8C857E"/>
+        </g>
+        <g class="hamster-body">
+          <rect class="hamster-leg-2" x="66" y="81" width="5" height="9" rx="2.5" fill="#F4A27E"/>
+          <path d="M40 82C40 71 49 65 61 65C73 65 81 71 81 81C81 85 77 87 72 87H47C42 87 40 85 40 82Z" fill="#FFF4E6" stroke="#E59866" stroke-width="1.5"/>
+          <path d="M43 77C46 69 54 65 63 65C71 65 77 69 79 75C73 74 68 77 61 77C54 77 48 75 43 77Z" fill="#F3A661"/>
+          <circle cx="46" cy="67" r="4.5" fill="#F3A661" stroke="#E59866" stroke-width="1.2"/>
+          <circle cx="46" cy="67" r="2" fill="#F9C6B8"/>
+          <circle cx="43.5" cy="74" r="1.8" fill="#2B211A"/>
+          <circle cx="39.5" cy="77.5" r="1.5" fill="#F08080"/>
+          <circle cx="45.5" cy="77.5" r="2.4" fill="#FAD2C8"/>
+          <rect class="hamster-leg-1" x="51" y="81" width="5" height="9" rx="2.5" fill="#F4A27E"/>
+        </g>
+      </svg>
+      <p id="loaderText" class="mt-3 text-xs font-semibold tracking-wide text-[#8C7F75]">Preparing your puzzle...</p>
+    </div>
+
+    <!-- ==================== BUILDER TOP BAR (Steps 01 - 04) ==================== -->
+    <header id="builderHeader" class="px-5 pt-4 pb-2 flex items-center justify-between sticky top-0 z-20 bg-[#FBF8F3]/95 backdrop-blur-sm">
+      <div class="flex items-center gap-2.5">
+        <button id="headerBackBtn" type="button" onclick="handleHeaderBack()" class="w-8 h-8 rounded-full flex items-center justify-center text-[#5C5047] hover:bg-[#EFE8DC] transition cursor-pointer" title="Back">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="w-7 h-7 rounded-lg bg-white border border-[#E6DDD0] flex items-center justify-center shadow-xs">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D96B43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+        </div>
+        <span class="font-bold text-[15px] text-[#2B211A] tracking-tight">Photo Puzzle</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openReceiverMode()" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FBECE6] text-[#C9643B] hover:bg-[#F7DDD3] transition cursor-pointer">
+          Receiver View
+        </button>
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-[#9A8E84]">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== STEP 01 / 03: NAMES ==================== -->
+    <main id="step1Screen" class="px-5 pt-2 pb-8 flex-1 flex flex-col justify-between screen-enter">
+      <div>
+        <div class="relative">
+          <div class="flex items-baseline gap-1">
+            <span class="text-[34px] font-extrabold text-[#D96B43] leading-none tracking-tight">01</span>
+            <span class="text-sm font-semibold text-[#A3968B]">/ 03</span>
+          </div>
+          <!-- Camera & Puzzle Doodle Icons -->
+          <svg class="absolute right-2 top-0 opacity-50 pointer-events-none" width="124" height="44" viewBox="0 0 124 44" fill="none">
+            <rect x="10" y="6" width="18" height="14" rx="3" stroke="#D96B43" stroke-width="1.5"/>
+            <circle cx="19" cy="13" r="3" stroke="#D96B43" stroke-width="1.4"/>
+            <path d="M52 10L62 7L65 16L55 19Z" stroke="#E2A38B" stroke-width="1.4"/>
+            <rect x="92" y="14" width="20" height="20" rx="4" transform="rotate(14 92 14)" stroke="#88B06A" stroke-width="1.5"/>
+            <line x1="98" y1="16" x2="94" y2="33" stroke="#88B06A" stroke-width="1.2"/>
+            <line x1="104" y1="18" x2="100" y2="35" stroke="#88B06A" stroke-width="1.2"/>
+          </svg>
+        </div>
+
+        <h1 class="mt-3 text-[25px] font-extrabold text-[#2B211A] tracking-tight leading-snug">
+          Make them earn the picture.
+        </h1>
+        <p class="mt-2 text-[14px] leading-relaxed text-[#7A6E65]">
+          Upload a favourite photo and we'll shuffle it into a little puzzle. They solve it — and the memory (plus your secret note) is the prize.
+        </p>
+
+        <div class="mt-6 bg-white rounded-3xl p-4 border border-[#EBE2D5] shadow-xs space-y-4">
+          <div class="field-card">
+            <span class="field-badge">Their name</span>
+            <input
+              id="theirNameInput"
+              type="text"
+              maxlength="28"
+              placeholder="Their name"
+              class="field-input"
+              oninput="syncNamesFromInputs()"
+              onkeydown="handleStep1EnterKey(event)"
+            />
+          </div>
+
+          <div class="field-card">
+            <span class="field-badge">Your name...</span>
+            <input
+              id="yourNameInput"
+              type="text"
+              maxlength="28"
+              placeholder="Your name"
+              class="field-input"
+              oninput="syncNamesFromInputs()"
+              onkeydown="handleStep1EnterKey(event)"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <button
+          id="step1NextBtn"
+          type="button"
+          onclick="proceedFromStep1()"
+          class="btn-terracotta w-full py-4 text-[15px] flex items-center justify-center gap-2"
+        >
+          <span>Pick the photo</span>
+          <span class="text-lg leading-none">→</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== STEP 02 / 03: PHOTO UPLOAD & POLAROID ==================== -->
+    <main id="step2Screen" class="hidden px-5 pt-2 pb-8 flex-1 flex flex-col justify-between screen-enter">
+      <div>
+        <div class="flex items-baseline gap-1">
+          <span class="text-[34px] font-extrabold text-[#D96B43] leading-none tracking-tight">02</span>
+          <span class="text-sm font-semibold text-[#A3968B]">/ 03</span>
+        </div>
+
+        <h1 class="mt-3 text-[25px] font-extrabold text-[#2B211A] tracking-tight leading-snug">
+          Choose the reveal.
+        </h1>
+        <p class="mt-2 text-[14px] leading-relaxed text-[#7A6E65]">
+          A clear photo with a face or a scene works best — it's more fun to piece together.
+        </p>
+
+        <!-- Hidden File Input -->
+        <input type="file" id="photoFileInput" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+
+        <!-- Dashed Upload Container -->
+        <div
+          id="uploadDropzone"
+          onclick="triggerFilePicker()"
+          ondragover="handleDragOver(event)"
+          ondrop="handleDrop(event)"
+          class="mt-6 rounded-3xl border-2 border-dashed border-[#E2B4A2] bg-[#F7F1E7] p-6 flex flex-col items-center justify-center text-center cursor-pointer transition hover:border-[#D96B43] hover:bg-[#F5EDE0] min-h-[270px]"
+        >
+          <!-- Empty State -->
+          <div id="uploadEmptyState" class="flex flex-col items-center">
+            <div class="w-14 h-14 rounded-2xl bg-white shadow-xs border border-[#EAE0D3] flex items-center justify-center text-[#3D3128] mb-3">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9 3L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-3.17L15 3H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+              </svg>
+            </div>
+            <p class="text-[14px] font-bold text-[#2B211A]">
+              Tap to add a photo — or <span class="text-[#D96B43]">drop it here</span>
+            </p>
+            <p class="mt-1.5 text-[12px] text-[#8C7F75]">
+              JPG or PNG · we resize &amp; optimise it for you
+            </p>
+          </div>
+
+          <!-- Uploaded Polaroid State -->
+          <div id="uploadPolaroidState" class="hidden w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <div class="polaroid-frame w-56 sm:w-60">
+              <div class="w-full aspect-square rounded-lg overflow-hidden bg-[#EFE8DC]">
+                <img id="polaroidPreviewImg" src="" alt="The reveal" class="w-full h-full object-cover" />
+              </div>
+              <p class="handwritten text-center text-[21px] text-[#5C5047] mt-2.5 leading-none">
+                the reveal
+              </p>
+            </div>
+
+            <button type="button" onclick="triggerFilePicker()" class="mt-4 px-4 py-2 rounded-full bg-white border border-[#E5DCD0] text-[12.5px] font-bold text-[#4A3E35] shadow-xs hover:bg-[#FAF6F0] transition flex items-center gap-1.5 cursor-pointer">
+              <span>↻</span>
+              <span>Choose a different photo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ready confirmation line below dropzone -->
+        <p id="photoReadyLine" class="hidden mt-3 text-[13px] font-semibold text-[#3D3128] flex items-center gap-1.5 px-1">
+          <span class="text-[#3C8D58] font-bold">✓</span>
+          <span>Looks great — ready to scramble!</span>
+        </p>
+
+        <p id="step2PromptHint" class="hidden mt-2.5 text-[12px] font-semibold text-[#C9643B] px-1">
+          Please tap above to choose a photo first.
+        </p>
+      </div>
+
+      <div class="mt-7">
+        <button id="step2NextBtn" type="button" onclick="proceedFromStep2()" class="btn-terracotta w-full py-4 text-[15px] flex items-center justify-center gap-2">
+          <span>Set the challenge</span>
+          <span class="text-lg leading-none">→</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== STEP 03 / 03: DIFFICULTY & SECRET NOTE ==================== -->
+    <main id="step3Screen" class="hidden px-5 pt-2 pb-8 flex-1 flex flex-col justify-between screen-enter">
+      <div>
+        <div class="flex items-baseline gap-1">
+          <span class="text-[34px] font-extrabold text-[#D96B43] leading-none tracking-tight">03</span>
+          <span class="text-sm font-semibold text-[#A3968B]">/ 03</span>
+        </div>
+
+        <h1 class="mt-3 text-[25px] font-extrabold text-[#2B211A] tracking-tight leading-snug">
+          How tricky?
+        </h1>
+
+        <div class="mt-5 grid grid-cols-2 gap-3.5">
+          <!-- 3x3 Playful -->
+          <button
+            type="button"
+            id="gridCard3"
+            onclick="selectGridSize(3)"
+            class="rounded-2xl p-4 bg-white border-2 border-[#E6DDD0] flex flex-col items-center text-center transition-all cursor-pointer"
+          >
+            <svg width="38" height="38" viewBox="0 0 36 36" fill="none" class="mb-2.5">
+              <rect x="2" y="2" width="9" height="9" rx="2" fill="#E27249"/>
+              <rect x="13.5" y="2" width="9" height="9" rx="2" fill="#F2B84B"/>
+              <rect x="25" y="2" width="9" height="9" rx="2" fill="#6BB377"/>
+              <rect x="2" y="13.5" width="9" height="9" rx="2" fill="#5D9CEC"/>
+              <rect x="13.5" y="13.5" width="9" height="9" rx="2" fill="#E27249"/>
+              <rect x="25" y="13.5" width="9" height="9" rx="2" fill="#F2B84B"/>
+              <rect x="2" y="25" width="9" height="9" rx="2" fill="#6BB377"/>
+              <rect x="13.5" y="25" width="9" height="9" rx="2" fill="#5D9CEC"/>
+              <rect x="25" y="25" width="9" height="9" rx="2" fill="#D96B43"/>
+            </svg>
+            <p class="text-[14px] text-[#2B211A]">
+              <strong class="font-extrabold">Playful</strong> <span class="text-[#7A6E65] font-medium">3 × 3 · 9</span>
+            </p>
+            <p class="text-[12px] text-[#8C7F75] mt-0.5">pieces</p>
+          </button>
+
+          <!-- 4x4 Clever -->
+          <button
+            type="button"
+            id="gridCard4"
+            onclick="selectGridSize(4)"
+            class="rounded-2xl p-4 bg-[#FDF6F2] border-2 border-[#D96B43] flex flex-col items-center text-center transition-all shadow-xs cursor-pointer"
+          >
+            <svg width="38" height="38" viewBox="0 0 36 36" fill="none" class="mb-2.5">
+              <rect x="2" y="2" width="6.5" height="6.5" rx="1.5" fill="#E27249"/>
+              <rect x="10.5" y="2" width="6.5" height="6.5" rx="1.5" fill="#F2B84B"/>
+              <rect x="19" y="2" width="6.5" height="6.5" rx="1.5" fill="#6BB377"/>
+              <rect x="27.5" y="2" width="6.5" height="6.5" rx="1.5" fill="#5D9CEC"/>
+              <rect x="2" y="10.5" width="6.5" height="6.5" rx="1.5" fill="#5D9CEC"/>
+              <rect x="10.5" y="10.5" width="6.5" height="6.5" rx="1.5" fill="#E27249"/>
+              <rect x="19" y="10.5" width="6.5" height="6.5" rx="1.5" fill="#F2B84B"/>
+              <rect x="27.5" y="10.5" width="6.5" height="6.5" rx="1.5" fill="#6BB377"/>
+              <rect x="2" y="19" width="6.5" height="6.5" rx="1.5" fill="#6BB377"/>
+              <rect x="10.5" y="19" width="6.5" height="6.5" rx="1.5" fill="#5D9CEC"/>
+              <rect x="19" y="19" width="6.5" height="6.5" rx="1.5" fill="#E27249"/>
+              <rect x="27.5" y="19" width="6.5" height="6.5" rx="1.5" fill="#F2B84B"/>
+              <rect x="2" y="27.5" width="6.5" height="6.5" rx="1.5" fill="#F2B84B"/>
+              <rect x="10.5" y="27.5" width="6.5" height="6.5" rx="1.5" fill="#6BB377"/>
+              <rect x="19" y="27.5" width="6.5" height="6.5" rx="1.5" fill="#5D9CEC"/>
+              <rect x="27.5" y="27.5" width="6.5" height="6.5" rx="1.5" fill="#D96B43"/>
+            </svg>
+            <p class="text-[14px] text-[#2B211A]">
+              <strong class="font-extrabold">Clever</strong> <span class="text-[#7A6E65] font-medium">4 × 4 · 16</span>
+            </p>
+            <p class="text-[12px] text-[#8C7F75] mt-0.5">pieces</p>
+          </button>
+        </div>
+
+        <div class="mt-5 field-card">
+          <div class="mb-2">
+            <span class="text-[12px] font-bold text-[#C9643B]">A secret note</span>
+            <span class="text-[12px] text-[#8C7F75]"> — shown the moment they solve it (optional)</span>
+          </div>
+          <textarea
+            id="secretNoteInput"
+            rows="4"
+            maxlength="500"
+            placeholder="e.g. Every piece of this was worth it. Happy anniversary, my love. ❤️"
+            class="field-input resize-none leading-relaxed"
+            oninput="updateNoteCounter()"
+          ></textarea>
+          <div class="text-right mt-1.5">
+            <span id="noteCharCount" class="text-[11.5px] font-semibold text-[#8C7F75]">0/500</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-7 grid grid-cols-5 gap-3">
+        <button type="button" onclick="goToStep(2)" class="col-span-2 btn-soft py-4 text-[14.5px] flex items-center justify-center gap-1.5">
+          <span>←</span>
+          <span>Back</span>
+        </button>
+        <button type="button" onclick="goToStep(4)" class="col-span-3 btn-terracotta py-4 text-[14.5px] flex items-center justify-center gap-2">
+          <span>See the preview</span>
+          <span>→</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== STEP 04 / 04: LOCK YOUR GIFT (PIN) ==================== -->
+    <main id="step4Screen" class="hidden px-5 pt-2 pb-8 flex-1 flex flex-col justify-between screen-enter">
+      <div>
+        <div class="flex items-baseline gap-1">
+          <span class="text-[34px] font-extrabold text-[#D96B43] leading-none tracking-tight">04</span>
+          <span class="text-sm font-semibold text-[#A3968B]">/ 04</span>
+        </div>
+
+        <h1 class="mt-3 text-[25px] font-extrabold text-[#2B211A] tracking-tight leading-snug">
+          Lock your gift
+        </h1>
+        <p class="mt-1.5 text-[14px] text-[#7A6E65]">
+          Only <span id="pinSubtitleName" class="font-bold text-[#2B211A]">Anaya</span> can open it, with this PIN.
+        </p>
+
+        <div class="mt-5 field-card">
+          <span class="field-badge">Gift PIN</span>
+
+          <div class="inline-flex bg-[#EAE1D3] p-1 rounded-xl mb-4">
+            <button
+              type="button"
+              id="pinLen4Btn"
+              onclick="setPinLength(4)"
+              class="px-3.5 py-1.5 rounded-lg text-[12.5px] font-bold bg-[#D96B43] text-white shadow-xs transition cursor-pointer"
+            >
+              4 digits
+            </button>
+            <button
+              type="button"
+              id="pinLen6Btn"
+              onclick="setPinLength(6)"
+              class="px-3.5 py-1.5 rounded-lg text-[12.5px] font-bold text-[#6E6259] hover:text-[#2B211A] transition cursor-pointer"
+            >
+              6 digits
+            </button>
+          </div>
+
+          <div id="pinBoxesContainer" class="flex items-center gap-2.5 flex-wrap"></div>
+
+          <div class="mt-3.5">
+            <button
+              type="button"
+              id="togglePinVisibilityBtn"
+              onclick="togglePinMask()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#E5DCD0] text-[12.5px] font-bold text-[#4A3E35] shadow-2xs hover:bg-[#FAF6F0] cursor-pointer"
+            >
+              <svg id="eyeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+              <span id="togglePinText">Hide</span>
+            </button>
+          </div>
+
+          <p class="mt-3 text-[12px] text-[#8C7F75]">
+            Easy to remember. Want more security? Pick 6.
+          </p>
+        </div>
+
+        <div class="mt-4 field-card">
+          <div class="mb-2">
+            <span class="field-badge mb-0">Hint for <span id="hintLabelName">Anaya</span></span>
+            <span class="text-[11.5px] text-[#8C7F75] ml-1">optional</span>
+          </div>
+          <input
+            id="pinHintInput"
+            type="text"
+            maxlength="60"
+            placeholder="e.g. the day we first met"
+            class="field-input"
+          />
+        </div>
+
+        <div class="mt-4 rounded-2xl bg-[#F4EFE6] border border-[#E6DDD0] px-4 py-3 flex items-start gap-2.5">
+          <span class="text-[#D96B43] mt-0.5">🔒</span>
+          <p class="text-[12px] leading-relaxed text-[#6E6259]">
+            <span id="infoBannerName" class="font-bold text-[#2B211A]">Anaya</span> will type this PIN to open the gift. You will see it again with your link.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-5 gap-3">
+        <button type="button" onclick="goToStep(3)" class="col-span-2 btn-soft py-4 text-[14.5px] flex items-center justify-center gap-1.5">
+          <span>←</span>
+          <span>Back</span>
+        </button>
+        <button id="step4NextBtn" type="button" onclick="finishBuilderToPreview()" class="col-span-3 btn-terracotta py-4 text-[14.5px] flex items-center justify-center gap-2">
+          <span>See the preview</span>
+          <span>→</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== STEP 4 PREVIEW: READY TO SEND ==================== -->
+    <main id="previewScreen" class="hidden px-5 pt-3 pb-8 flex-1 flex flex-col justify-between screen-enter">
+      <div>
+        <div class="relative bg-white rounded-3xl border border-[#E8DFD3] p-5 pt-6 shadow-sm">
+          <div class="washi-tape w-24 h-3.5 rounded-xs absolute -top-1.5 left-6 -rotate-2"></div>
+
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-[#FDF5EC] border border-[#EADBC8] p-1 grid grid-cols-2 gap-0.5">
+                <span class="rounded-[2px] bg-[#E27249]"></span>
+                <span class="rounded-[2px] bg-[#F2B84B]"></span>
+                <span class="rounded-[2px] bg-[#6BB377]"></span>
+                <span class="rounded-[2px] bg-[#5D9CEC]"></span>
+              </div>
+              <span class="font-extrabold text-[15px] tracking-tight text-[#2B211A]">OurMoments</span>
+            </div>
+            <span class="text-[10.5px] font-extrabold tracking-widest uppercase text-[#9A8E84] bg-[#F6F1E9] px-2.5 py-1 rounded-full">
+              PUZZLE
+            </span>
+          </div>
+
+          <div class="flex items-center justify-center gap-1.5 my-3.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E5C2B3]"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E5C2B3]"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E5C2B3]"></span>
+            <span class="w-5 h-1.5 rounded-full bg-[#D96B43]"></span>
+          </div>
+
+          <p class="text-[10.5px] font-extrabold tracking-widest uppercase text-[#9A8E84]">
+            STEP 4 · READY TO SEND
+          </p>
+          <h2 class="mt-1 text-[24px] font-extrabold text-[#2B211A] tracking-tight">
+            Here's their <span class="text-[#D96B43]">puzzle.</span>
+          </h2>
+          <p class="mt-1 text-[13px] text-[#7A6E65]">
+            This is exactly what <strong id="previewTheirName" class="text-[#2B211A]">Anaya</strong>'ll see — scrambled, ready to solve.
+          </p>
+
+          <div class="mt-4 bg-[#F6F1E9] p-3 rounded-2xl border border-[#E8DFD3]">
+            <div id="previewScrambledGrid" class="grid gap-1.5 aspect-square w-full"></div>
+          </div>
+
+          <div class="mt-3.5 flex items-center justify-center gap-2 flex-wrap">
+            <span id="previewPiecesPill" class="px-3 py-1 rounded-full bg-[#FBF8F3] border border-[#E6DDD0] text-[11.5px] font-bold text-[#4A3E35]">
+              🧩 4×4 pieces
+            </span>
+            <span class="px-3 py-1 rounded-full bg-[#FBF8F3] border border-[#E6DDD0] text-[11.5px] font-bold text-[#4A3E35]">
+              🖼️ 1 photo
+            </span>
+            <span id="previewNotePill" class="px-3 py-1 rounded-full bg-[#FBF8F3] border border-[#E6DDD0] text-[11.5px] font-bold text-[#7A6E65]">
+              no note
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-4 space-y-2.5">
+          <button type="button" onclick="openTryItYourself()" class="w-full py-3.5 rounded-2xl bg-white border border-[#E5DCD0] text-[14px] font-bold text-[#2B211A] shadow-2xs hover:bg-[#FAF6F0] transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>👀</span>
+            <span>Try it yourself first</span>
+          </button>
+
+          <button type="button" onclick="openPaymentModal()" class="btn-terracotta w-full py-4 text-[15px] flex items-center justify-center gap-2">
+            <span>Create the puzzle link</span>
+            <span>→</span>
+          </button>
+
+          <p class="text-center text-[11.5px] text-[#8C7F75] pt-0.5">
+            🔒 One-time payment · link stays live 90 days · unlimited replays
+          </p>
+
+          <button type="button" onclick="goToStep(4)" class="w-full py-3 rounded-2xl bg-[#F4EFE6] text-[13.5px] font-bold text-[#4A3E35] hover:bg-[#EAE1D3] transition cursor-pointer">
+            ← Change something
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== PAYMENT & BKASH CHECKOUT MODAL ==================== -->
+    <div id="paymentModal" class="hidden absolute inset-0 z-40 bg-black/45 backdrop-blur-[2px] flex items-end justify-center">
+      <div class="w-full bg-[#FBF8F3] rounded-t-3xl border-t border-[#E6DDD0] p-5 pb-7 max-h-[92vh] overflow-y-auto screen-enter shadow-2xl">
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-[#FBECE6] flex items-center justify-center text-[#D96B43]">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            </div>
+            <div>
+              <p class="text-[11.5px] font-semibold text-[#8C7F75]">Your gift</p>
+              <h3 class="text-[17px] font-extrabold text-[#2B211A]">
+                Photo puzzle for <span id="payModalTheirName">Anaya</span>
+              </h3>
+            </div>
+          </div>
+          <button type="button" onclick="triggerWaitASecondModal()" class="w-8 h-8 rounded-full bg-[#EFE8DC] text-[#5C5047] flex items-center justify-center font-bold hover:bg-[#E4DACB] cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <div class="mt-4 bg-white rounded-2xl p-4 border border-[#E8DFD3]">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-full bg-[#E6F4EA] text-[#287D44] text-[11px] font-bold">
+                Launch offer · 60% off
+              </span>
+              <p class="mt-1.5 text-[13px] font-semibold text-[#6E6259]">To pay</p>
+            </div>
+            <div class="text-right">
+              <div class="flex items-center justify-end gap-1.5 text-[12px]">
+                <span class="line-through text-[#A3968B]">৳499</span>
+                <span class="text-[#287D44] font-bold">-৳300</span>
+              </div>
+              <p class="text-[28px] font-extrabold text-[#2B211A] leading-tight">৳199</p>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-[#F0E8DC] flex items-center gap-1.5 text-[12px] font-bold text-[#C9643B]">
+            <span>⏱</span>
+            <span>Offer price ends in <span id="offerTimer">09:59</span></span>
+          </div>
+        </div>
+
+        <ul class="mt-3.5 space-y-2 px-1 text-[13px] font-medium text-[#3D3128]">
+          <li class="flex items-center gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-[#E6F4EA] text-[#287D44] flex items-center justify-center text-xs font-bold">✓</span>
+            <span>A private page made only for <strong id="payCheckName">Anaya</strong></span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-[#E6F4EA] text-[#287D44] flex items-center justify-center text-xs font-bold">✓</span>
+            <span>Opens on any phone, no app needed</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-[#E6F4EA] text-[#287D44] flex items-center justify-center text-xs font-bold">✓</span>
+            <span>Stays live for 90 days</span>
+          </li>
+        </ul>
+
+        <!-- REAL bKash Send Money Card (+880 1799615706) -->
+        <div class="mt-4 rounded-2xl bg-[#FFF0F6] border-2 border-[#F5B8D2] p-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-[#E2136E] text-white text-[11px] font-extrabold tracking-wide">bKash</span>
+              <span class="text-[12.5px] font-bold text-[#8A1146]">Send Money (Personal)</span>
+            </div>
+            <span class="text-[12px] font-extrabold text-[#E2136E]">৳199 BDT</span>
+          </div>
+
+          <p class="mt-2 text-[12px] text-[#6E304B] leading-snug">
+            Send <strong>৳199</strong> via bKash <em>Send Money</em> to the number below, then enter your <strong>TrxID</strong> to unlock &amp; send your puzzle link:
+          </p>
+
+          <div class="mt-2.5 bg-white rounded-xl px-3.5 py-2.5 border border-[#F3C6D9] flex items-center justify-between">
+            <div>
+              <p class="text-[10px] uppercase font-bold tracking-wider text-[#9A6B80]">bKash Number</p>
+              <p class="text-[16px] font-extrabold text-[#2B211A] tracking-wide font-mono">+880 1799615706</p>
+            </div>
+            <button
+              type="button"
+              id="copyBkashBtn"
+              onclick="copyBkashNumber()"
+              class="px-3 py-1.5 rounded-lg bg-[#E2136E] text-white text-[12px] font-bold hover:bg-[#C70F60] active:scale-95 transition cursor-pointer"
+            >
+              Copy
+            </button>
+          </div>
+
+          <div class="mt-3">
+            <label class="block text-[11.5px] font-bold text-[#8A1146] mb-1">
+              bKash Transaction ID (TrxID) <span class="text-[#E2136E]">*</span>
+            </label>
+            <input
+              id="bkashTrxInput"
+              type="text"
+              maxlength="20"
+              placeholder="e.g. BHG7X92KLP"
+              class="w-full bg-white border-1.5 border-[#E8A5C2] rounded-xl px-3.5 py-2.5 text-[14px] font-bold uppercase tracking-wider text-[#2B211A] outline-none focus:border-[#E2136E]"
+            />
+            <p id="trxErrorMsg" class="hidden mt-1 text-[11.5px] font-semibold text-[#D93025]">
+              Please enter a valid bKash Transaction ID (at least 6 characters).
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <label class="block text-[12.5px] font-bold text-[#2B211A] mb-1.5">
+            Your WhatsApp number
+          </label>
+          <div class="flex items-center bg-white border-2 border-[#4B9E68] rounded-xl overflow-hidden">
+            <span class="px-3.5 py-3 bg-[#F6F9F7] border-r border-[#E2ECE5] text-[14px] font-extrabold text-[#2B211A] select-none">
+              +880
+            </span>
+            <input
+              id="senderWhatsappInput"
+              type="tel"
+              maxlength="11"
+              placeholder="1XXXXXXXXX"
+              class="w-full px-3.5 py-3 text-[15px] font-semibold text-[#2B211A] outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="mt-3.5">
+          <label class="block text-[12.5px] font-bold text-[#2B211A] mb-1.5">
+            Email <span class="font-normal text-[#8C7F75]">(optional)</span>
+          </label>
+          <input
+            id="senderEmailInput"
+            type="email"
+            placeholder="you@example.com"
+            class="field-input"
+          />
+        </div>
+
+        <label class="mt-4 flex items-center justify-between bg-[#F0F9F3] border border-[#CBE7D4] rounded-2xl p-3.5 cursor-pointer">
+          <div class="flex items-center gap-3">
+            <input id="whatsappNotifyCheck" type="checkbox" checked class="w-5 h-5 accent-[#25D366] rounded" />
+            <div>
+              <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[#25D366] text-white mb-0.5">
+                Recommended
+              </span>
+              <p class="text-[12.5px] font-bold text-[#2B211A] leading-snug">
+                Send my <span class="text-[#D96B43]">OurMoments Puzzle</span> gift link on WhatsApp
+              </p>
+            </div>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          </div>
+        </label>
+
+        <button type="button" onclick="submitBkashPayment()" class="mt-4 btn-terracotta w-full py-4 text-[15px] flex items-center justify-center gap-2">
+          <span>Pay ৳199 &amp; send to <span id="payBtnTheirName">Anaya</span></span>
+        </button>
+
+        <div class="mt-3 flex items-center justify-center gap-4 text-[11px] font-semibold text-[#8C7F75]">
+          <span>🔒 Secure bKash</span>
+          <span>⚡ Link in seconds</span>
+          <span>📅 Live 90 days</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== "WAIT A SECOND" EXIT-INTENT MODAL ==================== -->
+    <div id="waitModal" class="hidden absolute inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-5">
+      <div class="w-full max-w-[360px] bg-white rounded-3xl p-6 text-center shadow-2xl border border-[#E8DFD3] screen-enter">
+        <p class="text-[11px] font-extrabold tracking-widest uppercase text-[#C9643B]">
+          WAIT A SECOND
+        </p>
+        <h3 class="mt-2 text-[22px] font-extrabold text-[#2B211A] leading-snug">
+          <span id="waitTheirName">Anaya</span>'s photo puzzle isn't sent yet
+        </h3>
+
+        <div class="mt-4 bg-[#FAF6F0] border border-[#EAE0D3] rounded-2xl p-3.5 flex items-center justify-between text-left">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#E6F4EA] text-[#287D44] flex items-center justify-center text-lg">
+              🧩
+            </div>
+            <div>
+              <p class="text-[13.5px] font-bold text-[#2B211A]">Photo puzzle for <span id="waitCardName">Anaya</span></p>
+              <p class="text-[11.5px] text-[#7A6E65]">Ready, not sent</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="text-[11px] line-through text-[#A3968B]">৳499</p>
+            <p class="text-[17px] font-extrabold text-[#2B211A]">৳199</p>
+          </div>
+        </div>
+
+        <p class="mt-3 text-[12px] font-bold text-[#287D44]">
+          You save ৳300 · offer ends in <span id="waitOfferTimer">09:55</span>
+        </p>
+
+        <button type="button" onclick="closeWaitModal(true)" class="mt-4 btn-terracotta w-full py-3.5 text-[14.5px]">
+          Finish payment
+        </button>
+        <button type="button" onclick="closeWaitModal(false)" class="mt-2.5 w-full py-2 text-[13.5px] font-bold text-[#7A6E65] hover:text-[#2B211A] cursor-pointer">
+          Not now
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== PAYMENT SUBMITTED & SHARE LINK SCREEN ==================== -->
+    <main id="successScreen" class="hidden px-5 pt-4 pb-8 flex-1 flex flex-col justify-between screen-enter">
+      <div>
+        <div class="bg-white rounded-3xl border border-[#E8DFD3] p-5 text-center shadow-sm">
+          <div class="w-14 h-14 rounded-2xl bg-[#E6F4EA] text-[#287D44] flex items-center justify-center text-2xl mx-auto">
+            ✓
+          </div>
+          <span class="inline-block mt-3 px-3 py-1 rounded-full bg-[#FFF0F6] text-[#E2136E] text-[11.5px] font-extrabold">
+            bKash TrxID Submitted: <span id="confirmedTrxDisplay" class="font-mono"></span>
+          </span>
+          <h2 class="mt-2.5 text-[22px] font-extrabold text-[#2B211A]">
+            Puzzle ready for <span id="successTheirName" class="text-[#D96B43]">Anaya</span>!
+          </h2>
+          <p class="mt-1 text-[13px] text-[#7A6E65]">
+            Your payment details have been recorded. Send your TrxID confirmation to admin on WhatsApp and share the gift link below!
+          </p>
+
+          <div class="mt-4 bg-[#FAF6F0] rounded-2xl p-3.5 border border-[#E6DDD0] text-left space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[12px] font-semibold text-[#7A6E65]">Secret Gift PIN:</span>
+              <span id="successPinDisplay" class="px-3 py-1 rounded-lg bg-white border border-[#E5DCD0] font-mono text-[15px] font-extrabold text-[#D96B43] tracking-widest">
+                4321
+              </span>
+            </div>
+            <div>
+              <span class="text-[11.5px] font-semibold text-[#7A6E65] block mb-1">Private Gift Link:</span>
+              <div class="flex items-center gap-2">
+                <input id="generatedGiftLink" type="text" readonly class="w-full bg-white border border-[#E5DCD0] rounded-xl px-3 py-2 text-[12px] font-mono text-[#4A3E35] outline-none" />
+                <button type="button" id="copyGiftLinkBtn" onclick="copyGiftLink()" class="px-3 py-2 rounded-xl bg-[#2B211A] text-white text-[12px] font-bold shrink-0 cursor-pointer">
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="sendTrxToAdminWhatsApp()" class="mt-4 w-full py-3.5 px-4 rounded-2xl bg-[#E2136E] text-white text-[13.5px] font-extrabold shadow-md hover:bg-[#C70F60] transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>📲</span>
+            <span>Send TrxID to +880 1799615706 (WhatsApp)</span>
+          </button>
+
+          <button type="button" onclick="shareGiftToRecipientWhatsApp()" class="mt-2.5 w-full py-3.5 px-4 rounded-2xl bg-[#25D366] text-white text-[13.5px] font-extrabold shadow-sm hover:bg-[#1FB858] transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>💌</span>
+            <span>Send Puzzle Link to <span id="shareRecipientBtnName">Anaya</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-2.5">
+        <button type="button" onclick="openReceiverMode()" class="btn-terracotta w-full py-4 text-[15px] flex items-center justify-center gap-2">
+          <span>🎁 Open Receiver Experience (PIN + Puzzle)</span>
+        </button>
+        <button type="button" onclick="resetToBuilder()" class="btn-soft w-full py-3 text-[13.5px]">
+          ← Back to Editor
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== RECEIVER EXPERIENCE: 1. PIN UNLOCK SCREEN ==================== -->
+    <main id="receiverPinScreen" class="hidden px-5 pt-5 pb-8 flex-1 flex flex-col justify-between screen-enter">
+      <div>
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-[#FDF5EC] border border-[#EADBC8] p-1 grid grid-cols-2 gap-0.5">
+              <span class="rounded-[2px] bg-[#E27249]"></span>
+              <span class="rounded-[2px] bg-[#F2B84B]"></span>
+              <span class="rounded-[2px] bg-[#6BB377]"></span>
+              <span class="rounded-[2px] bg-[#5D9CEC]"></span>
+            </div>
+            <span class="font-extrabold text-[15px] text-[#2B211A]">OurMoments</span>
+          </div>
+          <button type="button" onclick="exitReceiverMode()" class="text-[11.5px] font-bold px-3 py-1 rounded-full bg-[#F4EFE6] text-[#6E6259] hover:bg-[#EAE1D3] cursor-pointer">
+            ← Builder
+          </button>
+        </div>
+
+        <div class="mt-6 bg-white rounded-3xl border border-[#E8DFD3] p-6 text-center shadow-sm relative">
+          <div class="washi-tape w-24 h-3.5 rounded-xs absolute -top-1.5 left-1/2 -translate-x-1/2"></div>
+
+          <div class="w-16 h-16 rounded-2xl bg-[#FBECE6] text-[#D96B43] flex items-center justify-center text-3xl mx-auto mt-1">
+            🎁
+          </div>
+
+          <p class="mt-3 text-[11px] font-extrabold uppercase tracking-widest text-[#C9643B]">
+            A PRIVATE PHOTO PUZZLE
+          </p>
+          <h2 class="mt-1.5 text-[23px] font-extrabold text-[#2B211A] leading-snug">
+            For <span id="recTheirName" class="text-[#D96B43]">Anaya</span>
+          </h2>
+          <p class="mt-1 text-[13.5px] text-[#7A6E65]">
+            Sent with love by <strong id="recYourName" class="text-[#2B211A]">Ratul</strong>
+          </p>
+
+          <div id="recHintBox" class="hidden mt-4 bg-[#FAF6F0] border border-[#E8DFD3] rounded-2xl px-4 py-2.5 text-[12.5px] text-[#5C5047]">
+            💡 <strong>Hint:</strong> <span id="recHintText"></span>
+          </div>
+
+          <div class="mt-6">
+            <p class="text-[12.5px] font-bold text-[#4A3E35] mb-3">
+              Enter the <span id="recPinDigitCount">4</span>-digit PIN to unlock
+            </p>
+            <div id="receiverPinInputs" class="flex items-center justify-center gap-2.5"></div>
+            <p id="receiverPinError" class="hidden mt-2.5 text-[12px] font-bold text-[#D93025]">
+              Incorrect PIN — try again!
+            </p>
+          </div>
+
+          <div class="mt-5 pt-3 border-t border-[#F2ECE2]">
+            <button type="button" onclick="revealDemoPin()" class="text-[11.5px] font-semibold text-[#9A8E84] hover:text-[#D96B43] underline cursor-pointer">
+              Testing demo? Tap to peek PIN
+            </button>
+            <p id="demoPinPeek" class="hidden mt-1 text-[12px] font-mono font-bold text-[#D96B43]"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <button type="button" onclick="verifyReceiverPin()" class="btn-terracotta w-full py-4 text-[15px] flex items-center justify-center gap-2">
+          <span>🔓 Unlock Puzzle</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== RECEIVER EXPERIENCE: 2. INTERACTIVE PUZZLE SOLVER ==================== -->
+    <main id="receiverPuzzleScreen" class="hidden px-5 pt-4 pb-8 flex-1 flex flex-col justify-between screen-enter relative overflow-hidden">
+      <div id="confettiContainer" class="pointer-events-none absolute inset-0 overflow-hidden z-30"></div>
+
+      <div>
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#C9643B]">
+              FOR <span id="solveHeaderTheirName">ANAYA</span>
+            </p>
+            <h2 class="text-[19px] font-extrabold text-[#2B211A]">
+              Piece together the memory
+            </h2>
+          </div>
+          <button type="button" onclick="exitReceiverMode()" class="text-[11.5px] font-bold px-3 py-1.5 rounded-full bg-[#F4EFE6] text-[#6E6259] cursor-pointer">
+            Exit
+          </button>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between bg-white rounded-2xl px-3.5 py-2.5 border border-[#E8DFD3] gap-2">
+          <div class="flex items-center gap-3 text-[12.5px] font-bold text-[#4A3E35]">
+            <span>Moves: <strong id="moveCounter" class="text-[#D96B43]">0</strong></span>
+            <span>Time: <strong id="solveTimer" class="text-[#2B211A] font-mono">00:00</strong></span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="toggleNumbersBtn" onclick="toggleTileNumbers()" class="px-2.5 py-1 rounded-lg bg-[#FDF6F2] border border-[#E8D5C8] text-[#C9643B] text-[11px] font-bold hover:bg-[#FBECE6] cursor-pointer">
+              #123
+            </button>
+            <button type="button" onclick="peekOriginalImage()" class="px-2.5 py-1 rounded-lg bg-[#FBECE6] text-[#C9643B] text-[11px] font-bold hover:bg-[#F6DDD2] cursor-pointer">
+              👁 Peek
+            </button>
+            <button type="button" onclick="reshuffleInteractivePuzzle()" class="px-2.5 py-1 rounded-lg bg-[#F4EFE6] text-[#4A3E35] text-[11px] font-bold hover:bg-[#EAE1D3] cursor-pointer">
+              ↻ Shuffle
+            </button>
+          </div>
+        </div>
+
+        <div id="solverBoardWrapper" class="mt-4 bg-white p-3 rounded-3xl border border-[#E8DFD3] shadow-sm relative transition-all duration-500">
+          <div id="peekImageOverlay" class="hidden absolute inset-3 z-20 rounded-2xl overflow-hidden shadow-lg transition-opacity">
+            <img id="peekImageTag" src="" alt="Original hint" class="w-full h-full object-cover" />
+            <span class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/70 text-white text-[11px] font-bold">
+              Original Photo
+            </span>
+          </div>
+
+          <div id="interactivePuzzleBoard" class="puzzle-board grid gap-1.5 aspect-square w-full bg-[#F6F1E9] p-1.5 rounded-2xl transition-all duration-500"></div>
+
+          <p id="solvedPolaroidCaption" class="hidden handwritten text-center text-[24px] text-[#5C5047] mt-3 mb-0.5 leading-none">
+            the reveal
+          </p>
+        </div>
+
+        <p id="solveInstructionText" class="mt-3 text-center text-[12.5px] font-medium text-[#7A6E65]">
+          Tap two tiles or drag &amp; drop to swap them into place ✨
+        </p>
+
+        <div id="solvedCelebrationCard" class="hidden mt-4 bg-white rounded-3xl border-2 border-[#E2A38B] p-5 shadow-md screen-enter">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-[#E6F4EA] text-[#287D44] text-[11.5px] font-extrabold">
+              🎉 Solved in <span id="finalMovesText">0</span> moves!
+            </span>
+            <span class="text-[12px] font-bold text-[#8C7F75]" id="finalTimeText">00:00</span>
+          </div>
+
+          <div id="revealedSecretNoteBox" class="mt-3.5 bg-[#FDF7F2] rounded-2xl p-4 border border-[#F0DDD0]">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#C9643B] mb-1">
+              💌 Secret note from <span id="noteSenderName">Ratul</span>
+            </p>
+            <p id="revealedSecretNoteText" class="text-[14.5px] leading-relaxed text-[#2B211A] font-medium whitespace-pre-line"></p>
+          </div>
+
+          <div class="mt-4 grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="reshuffleInteractivePuzzle()" class="btn-soft py-3 text-[13px]">
+              ↻ Replay Puzzle
+            </button>
+            <button type="button" onclick="resetToBuilder()" class="btn-terracotta py-3 text-[13px]">
+              Make Your Own
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    // ==================== APPLICATION STATE ====================
+    const state = {
+      currentStep: 1,
+      theirName: '',
+      yourName: '',
+      photoDataUrl: '',
+      gridSize: 4, // 3 (3x3 Playful) or 4 (4x4 Clever)
+      secretNote: '',
+      pinLength: 4,
+      pinCode: '4321',
+      pinHidden: true,
+      pinHint: '',
+      senderWhatsapp: '',
+      senderEmail: '',
+      trxId: '',
+      tiles: [],
+      tileSlices: [],
+      showTileNumbers: true,
+      selectedTileIdx: null,
+      moves: 0,
+      secondsElapsed: 0,
+      timerInterval: null,
+      offerSeconds: 599,
+      offerInterval: null,
+      isSolved: false,
+      returnToPreviewAfterTry: false
+    };
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderPinBoxes();
+        startOfferCountdown();
+        goToStep(1);
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    });
+
+    // ==================== NAVIGATION & LOADER ====================
+    function showHamsterTransition(message, callback) {
+      const loader = document.getElementById('hamsterLoader');
+      const text = document.getElementById('loaderText');
+      if (text && message) text.textContent = message;
+      loader.classList.remove('hidden');
+
+      setTimeout(() => {
+        try {
+          if (typeof callback === 'function') callback();
+        } catch (e) {
+          console.error('Transition callback error:', e);
+        } finally {
+          loader.classList.add('hidden');
+        }
+      }, 420);
+    }
+
+    function hideAllMainViews() {
+      const views = [
+        'step1Screen',
+        'step2Screen',
+        'step3Screen',
+        'step4Screen',
+        'previewScreen',
+        'successScreen',
+        'receiverPinScreen',
+        'receiverPuzzleScreen'
+      ];
+      views.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+
+    function goToStep(stepNum) {
+      state.currentStep = stepNum;
+      hideAllMainViews();
+      document.getElementById('builderHeader').classList.remove('hidden');
+
+      if (stepNum === 1) {
+        document.getElementById('step1Screen').classList.remove('hidden');
+      } else if (stepNum === 2) {
+        document.getElementById('step2Screen').classList.remove('hidden');
+        document.getElementById('step2PromptHint').classList.add('hidden');
+      } else if (stepNum === 3) {
+        document.getElementById('step3Screen').classList.remove('hidden');
+        selectGridSize(state.gridSize);
+      } else if (stepNum === 4) {
+        syncPinRecipientLabels();
+        document.getElementById('step4Screen').classList.remove('hidden');
+      }
+    }
+
+    function handleHeaderBack() {
+      if (state.currentStep > 1) {
+        goToStep(state.currentStep - 1);
+      }
+    }
+
+    // ==================== STEP 01: NAMES & "PICK THE PHOTO ->" ====================
+    function syncNamesFromInputs() {
+      const theirEl = document.getElementById('theirNameInput');
+      const yourEl = document.getElementById('yourNameInput');
+      state.theirName = theirEl ? theirEl.value.trim() : '';
+      state.yourName = yourEl ? yourEl.value.trim() : '';
+    }
+
+    function handleStep1EnterKey(event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        proceedFromStep1();
+      }
+    }
+
+    // Always works reliably even if name fields are left empty (defaults to 'Anaya' and 'Ratul')
+    function proceedFromStep1() {
+      syncNamesFromInputs();
+      if (!state.theirName) {
+        state.theirName = 'Anaya';
+      }
+      if (!state.yourName) {
+        state.yourName = 'Ratul';
+      }
+
+      showHamsterTransition('Opening photo picker...', () => {
+        goToStep(2);
+      });
+    }
+
+    // ==================== STEP 02: PHOTO UPLOAD & POLAROID ====================
+    function triggerFilePicker() {
+      const fileInput = document.getElementById('photoFileInput');
+      if (fileInput) {
+        fileInput.value = '';
+        fileInput.click();
+      }
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files[0]) {
+        readImageFile(files[0]);
+      }
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target && event.target.files && event.target.files[0];
+      if (file) {
+        readImageFile(file);
+      }
+    }
+
+    function readImageFile(file) {
+      if (!file || !file.type || !file.type.startsWith('image/')) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const rawUrl = ev.target && ev.target.result;
+        if (typeof rawUrl === 'string') {
+          optimisePhotoDataUrl(rawUrl, (optimisedUrl) => {
+            applySelectedPhoto(optimisedUrl);
+          });
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Resize & optimise uploaded image cleanly on a canvas
+    function optimisePhotoDataUrl(dataUrl, done) {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const maxDim = 900;
+          let w = img.width || 600;
+          let h = img.height || 600;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          done(canvas.toDataURL('image/jpeg', 0.88));
+        } catch (err) {
+          done(dataUrl);
+        }
+      };
+      img.onerror = () => done(dataUrl);
+      img.src = dataUrl;
+    }
+
+    function applySelectedPhoto(dataUrl) {
+      state.photoDataUrl = dataUrl;
+      document.getElementById('polaroidPreviewImg').src = dataUrl;
+      document.getElementById('uploadEmptyState').classList.add('hidden');
+      document.getElementById('uploadPolaroidState').classList.remove('hidden');
+      document.getElementById('photoReadyLine').classList.remove('hidden');
+      document.getElementById('step2PromptHint').classList.add('hidden');
+    }
+
+    function generateSampleDataUrl(theme) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 600;
+      canvas.height = 600;
+      const ctx = canvas.getContext('2d');
+
+      if (theme === 'flowers') {
+        const grad = ctx.createLinearGradient(0, 0, 600, 600);
+        grad.addColorStop(0, '#FCE4EC');
+        grad.addColorStop(0.5, '#F8BBD0');
+        grad.addColorStop(1, '#F48FB1');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 600, 600);
+
+        const spots = [
+          { x: 160, y: 180, r: 75, c: '#E91E63' },
+          { x: 420, y: 170, r: 85, c: '#FF7043' },
+          { x: 300, y: 310, r: 95, c: '#EC407A' },
+          { x: 180, y: 440, r: 70, c: '#AB47BC' },
+          { x: 430, y: 430, r: 80, c: '#FFCA28' }
+        ];
+        spots.forEach(s => {
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.c;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r * 0.35, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFF8E1';
+          ctx.fill();
+        });
+      } else {
+        const sky = ctx.createLinearGradient(0, 0, 0, 420);
+        sky.addColorStop(0, '#4A3F6B');
+        sky.addColorStop(0.55, '#E27249');
+        sky.addColorStop(1, '#F9C776');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, 600, 420);
+
+        ctx.beginPath();
+        ctx.arc(300, 320, 82, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFF1B8';
+        ctx.fill();
+
+        const sea = ctx.createLinearGradient(0, 420, 0, 600);
+        sea.addColorStop(0, '#D96B43');
+        sea.addColorStop(1, '#2B211A');
+        ctx.fillStyle = sea;
+        ctx.fillRect(0, 420, 600, 180);
+      }
+
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      ctx.font = 'bold 28px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('OurMoments Memory', 300, 555);
+
+      return canvas.toDataURL('image/jpeg', 0.9);
+    }
+
+    function proceedFromStep2() {
+      if (!state.photoDataUrl) {
+        // Fallback sample photo so user can also continue smoothly if they tap directly
+        applySelectedPhoto(generateSampleDataUrl('sunset'));
+      }
+      showHamsterTransition('Setting up challenge...', () => {
+        goToStep(3);
+      });
+    }
+
+    // ==================== STEP 03: DIFFICULTY & SECRET NOTE ====================
+    function selectGridSize(size) {
+      state.gridSize = size;
+      const card3 = document.getElementById('gridCard3');
+      const card4 = document.getElementById('gridCard4');
+
+      if (size === 3) {
+        card3.className = 'rounded-2xl p-4 bg-[#FDF6F2] border-2 border-[#D96B43] flex flex-col items-center text-center transition-all shadow-xs cursor-pointer';
+        card4.className = 'rounded-2xl p-4 bg-white border-2 border-[#E6DDD0] flex flex-col items-center text-center transition-all cursor-pointer';
+      } else {
+        card4.className = 'rounded-2xl p-4 bg-[#FDF6F2] border-2 border-[#D96B43] flex flex-col items-center text-center transition-all shadow-xs cursor-pointer';
+        card3.className = 'rounded-2xl p-4 bg-white border-2 border-[#E6DDD0] flex flex-col items-center text-center transition-all cursor-pointer';
+      }
+    }
+
+    function updateNoteCounter() {
+      const textarea = document.getElementById('secretNoteInput');
+      state.secretNote = textarea.value;
+      document.getElementById('noteCharCount').textContent = `${textarea.value.length}/500`;
+    }
+
+    // ==================== STEP 04: PIN LOCK ====================
+    function syncPinRecipientLabels() {
+      const tName = state.theirName || 'Anaya';
+      document.getElementById('pinSubtitleName').textContent = tName;
+      document.getElementById('hintLabelName').textContent = tName;
+      document.getElementById('infoBannerName').textContent = tName;
+    }
+
+    function setPinLength(len) {
+      state.pinLength = len;
+      const btn4 = document.getElementById('pinLen4Btn');
+      const btn6 = document.getElementById('pinLen6Btn');
+
+      if (len === 4) {
+        btn4.className = 'px-3.5 py-1.5 rounded-lg text-[12.5px] font-bold bg-[#D96B43] text-white shadow-xs transition cursor-pointer';
+        btn6.className = 'px-3.5 py-1.5 rounded-lg text-[12.5px] font-bold text-[#6E6259] hover:text-[#2B211A] transition cursor-pointer';
+      } else {
+        btn6.className = 'px-3.5 py-1.5 rounded-lg text-[12.5px] font-bold bg-[#D96B43] text-white shadow-xs transition cursor-pointer';
+        btn4.className = 'px-3.5 py-1.5 rounded-lg text-[12.5px] font-bold text-[#6E6259] hover:text-[#2B211A] transition cursor-pointer';
+      }
+
+      renderPinBoxes();
+    }
+
+    function renderPinBoxes() {
+      const container = document.getElementById('pinBoxesContainer');
+      container.innerHTML = '';
+
+      const defaultDigits = state.pinLength === 4 ? ['4', '3', '2', '1'] : ['4', '3', '2', '1', '5', '6'];
+
+      for (let i = 0; i < state.pinLength; i++) {
+        const input = document.createElement('input');
+        input.type = state.pinHidden ? 'password' : 'tel';
+        input.inputMode = 'numeric';
+        input.maxLength = 1;
+        input.className = 'pin-box';
+        input.value = defaultDigits[i] || '';
+
+        input.addEventListener('input', (e) => {
+          const val = e.target.value.replace(/\D/g, '');
+          e.target.value = val;
+          collectBuilderPin();
+          if (val && i < state.pinLength - 1) {
+            container.children[i + 1].focus();
+          }
+        });
+
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !e.target.value && i > 0) {
+            container.children[i - 1].focus();
+          }
+        });
+
+        container.appendChild(input);
+      }
+
+      collectBuilderPin();
+    }
+
+    function collectBuilderPin() {
+      const inputs = document.querySelectorAll('#pinBoxesContainer input');
+      let pin = '';
+      inputs.forEach(inp => (pin += inp.value));
+      state.pinCode = pin || (state.pinLength === 4 ? '4321' : '432156');
+    }
+
+    function togglePinMask() {
+      state.pinHidden = !state.pinHidden;
+      const inputs = document.querySelectorAll('#pinBoxesContainer input');
+      inputs.forEach(inp => {
+        inp.type = state.pinHidden ? 'password' : 'tel';
+      });
+      document.getElementById('togglePinText').textContent = state.pinHidden ? 'Hide' : 'Show';
+    }
+
+    function finishBuilderToPreview() {
+      collectBuilderPin();
+      state.pinHint = document.getElementById('pinHintInput').value.trim();
+
+      showHamsterTransition('Scrambling your puzzle...', () => {
+        renderPreviewScreen();
+      });
+    }
+
+    // ==================== PUZZLE SLICING & INTERACTION ENGINE ====================
+    function buildTileSlices(photoUrl, gridSize) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const total = gridSize * gridSize;
+          const slices = [];
+          const srcSize = Math.min(img.width, img.height);
+          const offsetX = (img.width - srcSize) / 2;
+          const offsetY = (img.height - srcSize) / 2;
+          const cellSrc = srcSize / gridSize;
+          const outCell = Math.max(180, Math.floor(600 / gridSize));
+
+          for (let idx = 0; idx < total; idx++) {
+            const row = Math.floor(idx / gridSize);
+            const col = idx % gridSize;
+            const c = document.createElement('canvas');
+            c.width = outCell;
+            c.height = outCell;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(
+              img,
+              offsetX + col * cellSrc,
+              offsetY + row * cellSrc,
+              cellSrc,
+              cellSrc,
+              0,
+              0,
+              outCell,
+              outCell
+            );
+            slices.push(c.toDataURL('image/jpeg', 0.92));
+          }
+          resolve(slices);
+        };
+        img.onerror = () => {
+          const fallback = generateSampleDataUrl('sunset');
+          state.photoDataUrl = fallback;
+          buildTileSlices(fallback, gridSize).then(resolve);
+        };
+        img.src = photoUrl;
+      });
+    }
+
+    function createScrambledArray(total) {
+      const arr = Array.from({ length: total }, (_, i) => i);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      if (arr.every((val, idx) => val === idx)) {
+        [arr[0], arr[1]] = [arr[1], arr[0]];
+      }
+      return arr;
+    }
+
+    function renderTileGrid(containerId, tileOrder, gridSize, interactive) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      container.style.gridTemplateColumns = `repeat(${gridSize}, minmax(0, 1fr))`;
+
+      tileOrder.forEach((origIndex, currentPos) => {
+        const tile = document.createElement('div');
+        tile.className = 'puzzle-tile';
+        tile.dataset.pos = currentPos;
+
+        if (interactive && state.selectedTileIdx === currentPos) {
+          tile.classList.add('selected');
+        }
+
+        const img = document.createElement('img');
+        img.src = state.tileSlices[origIndex] || state.photoDataUrl;
+        img.alt = `Piece ${origIndex + 1}`;
+        img.draggable = false;
+        tile.appendChild(img);
+
+        if (interactive && state.showTileNumbers && !state.isSolved) {
+          const badge = document.createElement('span');
+          badge.className = 'tile-badge';
+          badge.textContent = origIndex + 1;
+          tile.appendChild(badge);
+        }
+
+        if (interactive) {
+          attachTileInteractions(tile, currentPos, container);
+        }
+
+        container.appendChild(tile);
+      });
+    }
+
+    function attachTileInteractions(tileEl, pos, boardEl) {
+      let startX = 0;
+      let startY = 0;
+      let isDragging = false;
+      let floatingClone = null;
+      let currentHoverPos = null;
+
+      const cleanupDrag = () => {
+        if (floatingClone && floatingClone.parentNode) {
+          floatingClone.parentNode.removeChild(floatingClone);
+        }
+        floatingClone = null;
+        tileEl.classList.remove('drag-source');
+        boardEl.querySelectorAll('.puzzle-tile').forEach(el => el.classList.remove('drag-over'));
+      };
+
+      tileEl.addEventListener('pointerdown', (e) => {
+        if (state.isSolved) return;
+        if (e.button !== undefined && e.button !== 0) return;
+
+        startX = e.clientX;
+        startY = e.clientY;
+        isDragging = false;
+        currentHoverPos = null;
+
+        const rect = tileEl.getBoundingClientRect();
+
+        const onPointerMove = (moveEvent) => {
+          const dx = moveEvent.clientX - startX;
+          const dy = moveEvent.clientY - startY;
+
+          if (!isDragging && Math.hypot(dx, dy) > 8) {
+            isDragging = true;
+            state.selectedTileIdx = null;
+            boardEl.querySelectorAll('.puzzle-tile').forEach(el => el.classList.remove('selected'));
+            tileEl.classList.add('drag-source');
+
+            floatingClone = document.createElement('div');
+            floatingClone.className = 'drag-floating-clone';
+            floatingClone.style.width = `${rect.width}px`;
+            floatingClone.style.height = `${rect.height}px`;
+            const cloneImg = document.createElement('img');
+            cloneImg.src = tileEl.querySelector('img').src;
+            floatingClone.appendChild(cloneImg);
+            document.body.appendChild(floatingClone);
+          }
+
+          if (isDragging && floatingClone) {
+            floatingClone.style.left = `${moveEvent.clientX - rect.width / 2}px`;
+            floatingClone.style.top = `${moveEvent.clientY - rect.height / 2}px`;
+
+            const elUnder = document.elementFromPoint(moveEvent.clientX, moveEvent.clientY);
+            const targetTile = elUnder ? elUnder.closest('.puzzle-tile') : null;
+
+            boardEl.querySelectorAll('.puzzle-tile').forEach(el => el.classList.remove('drag-over'));
+            if (targetTile && boardEl.contains(targetTile)) {
+              const targetPos = Number(targetTile.dataset.pos);
+              if (targetPos !== pos) {
+                targetTile.classList.add('drag-over');
+                currentHoverPos = targetPos;
+              } else {
+                currentHoverPos = null;
+              }
+            } else {
+              currentHoverPos = null;
+            }
+          }
+        };
+
+        const onPointerUp = () => {
+          window.removeEventListener('pointermove', onPointerMove);
+          window.removeEventListener('pointerup', onPointerUp);
+          window.removeEventListener('pointercancel', onPointerUp);
+
+          if (isDragging) {
+            cleanupDrag();
+            if (currentHoverPos !== null && currentHoverPos !== pos) {
+              swapTiles(pos, currentHoverPos);
+            }
+          } else {
+            handleTileTap(pos);
+          }
+        };
+
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
+      });
+    }
+
+    function swapTiles(posA, posB) {
+      if (state.isSolved || posA === posB) return;
+      [state.tiles[posA], state.tiles[posB]] = [state.tiles[posB], state.tiles[posA]];
+      state.selectedTileIdx = null;
+      state.moves++;
+      document.getElementById('moveCounter').textContent = state.moves;
+
+      renderTileGrid('interactivePuzzleBoard', state.tiles, state.gridSize, true);
+      checkPuzzleSolved();
+    }
+
+    // ==================== STEP 4 PREVIEW ====================
+    async function renderPreviewScreen() {
+      hideAllMainViews();
+      document.getElementById('builderHeader').classList.add('hidden');
+      document.getElementById('previewScreen').classList.remove('hidden');
+
+      const tName = state.theirName || 'Anaya';
+      document.getElementById('previewTheirName').textContent = tName;
+      document.getElementById('previewPiecesPill').textContent = `🧩 ${state.gridSize}×${state.gridSize} pieces`;
+      document.getElementById('previewNotePill').textContent = state.secretNote.trim() ? '💌 secret note' : 'no note';
+
+      if (!state.photoDataUrl) {
+        state.photoDataUrl = generateSampleDataUrl('sunset');
+      }
+
+      state.tileSlices = await buildTileSlices(state.photoDataUrl, state.gridSize);
+      const total = state.gridSize * state.gridSize;
+      state.tiles = createScrambledArray(total);
+      renderTileGrid('previewScrambledGrid', state.tiles, state.gridSize, false);
+    }
+
+    // ==================== PAYMENT & BKASH CHECKOUT MODAL ====================
+    function startOfferCountdown() {
+      if (state.offerInterval) clearInterval(state.offerInterval);
+      state.offerInterval = setInterval(() => {
+        if (state.offerSeconds > 0) {
+          state.offerSeconds--;
+          const m = String(Math.floor(state.offerSeconds / 60)).padStart(2, '0');
+          const s = String(state.offerSeconds % 60).padStart(2, '0');
+          const el1 = document.getElementById('offerTimer');
+          const el2 = document.getElementById('waitOfferTimer');
+          if (el1) el1.textContent = `${m}:${s}`;
+          if (el2) el2.textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function openPaymentModal() {
+      const tName = state.theirName || 'Anaya';
+      document.getElementById('payModalTheirName').textContent = tName;
+      document.getElementById('payCheckName').textContent = tName;
+      document.getElementById('payBtnTheirName').textContent = tName;
+      document.getElementById('trxErrorMsg').classList.add('hidden');
+      document.getElementById('paymentModal').classList.remove('hidden');
+    }
+
+    function triggerWaitASecondModal() {
+      const tName = state.theirName || 'Anaya';
+      document.getElementById('waitTheirName').textContent = tName;
+      document.getElementById('waitCardName').textContent = tName;
+      document.getElementById('paymentModal').classList.add('hidden');
+      document.getElementById('waitModal').classList.remove('hidden');
+    }
+
+    function closeWaitModal(resumePayment) {
+      document.getElementById('waitModal').classList.add('hidden');
+      if (resumePayment) {
+        document.getElementById('paymentModal').classList.remove('hidden');
+      }
+    }
+
+    function copyBkashNumber() {
+      copyTextFallback('01799615706');
+      const btn = document.getElementById('copyBkashBtn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => (btn.textContent = 'Copy'), 1800);
+    }
+
+    function copyTextFallback(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+    }
+
+    function submitBkashPayment() {
+      const trxVal = document.getElementById('bkashTrxInput').value.trim().toUpperCase();
+      const waVal = document.getElementById('senderWhatsappInput').value.trim();
+      const emailVal = document.getElementById('senderEmailInput').value.trim();
+
+      if (trxVal.length < 6) {
+        document.getElementById('trxErrorMsg').classList.remove('hidden');
+        document.getElementById('bkashTrxInput').focus();
+        return;
+      }
+
+      document.getElementById('trxErrorMsg').classList.add('hidden');
+      state.trxId = trxVal;
+      state.senderWhatsapp = waVal ? `+880${waVal.replace(/^0+/, '')}` : 'Not provided';
+      state.senderEmail = emailVal;
+
+      document.getElementById('paymentModal').classList.add('hidden');
+
+      showHamsterTransition('Verifying TrxID & creating link...', () => {
+        showSuccessLinkScreen();
+      });
+    }
+
+    function showSuccessLinkScreen() {
+      hideAllMainViews();
+      document.getElementById('builderHeader').classList.add('hidden');
+      document.getElementById('successScreen').classList.remove('hidden');
+
+      const tName = state.theirName || 'Anaya';
+      const slug = tName.toLowerCase().replace(/[^a-z0-9]/g, '') || 'gift';
+      const uniqueId = Math.random().toString(36).substring(2, 7);
+      const giftUrl = `${window.location.origin}${window.location.pathname}?gift=${slug}-${uniqueId}`;
+
+      document.getElementById('confirmedTrxDisplay').textContent = state.trxId;
+      document.getElementById('successTheirName').textContent = tName;
+      document.getElementById('successPinDisplay').textContent = state.pinCode;
+      document.getElementById('generatedGiftLink').value = giftUrl;
+      document.getElementById('shareRecipientBtnName').textContent = tName;
+    }
+
+    function copyGiftLink() {
+      const link = document.getElementById('generatedGiftLink').value;
+      copyTextFallback(link);
+      const btn = document.getElementById('copyGiftLinkBtn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => (btn.textContent = 'Copy'), 1800);
+    }
+
+    function sendTrxToAdminWhatsApp() {
+      const tName = state.theirName || 'Anaya';
+      const yName = state.yourName || 'Sender';
+      const msg =
+        `Hello OurMoments! I have completed my bKash payment of ৳199.\n\n` +
+        `• bKash TrxID: ${state.trxId}\n` +
+        `• From: ${yName}\n` +
+        `• For: ${tName}\n` +
+        `• Puzzle Grid: ${state.gridSize}x${state.gridSize}\n` +
+        `• Gift PIN: ${state.pinCode}\n` +
+        `• My WhatsApp: ${state.senderWhatsapp}`;
+
+      window.open(`https://wa.me/8801799615706?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function shareGiftToRecipientWhatsApp() {
+      const tName = state.theirName || 'Anaya';
+      const yName = state.yourName || 'Someone special';
+      const link = document.getElementById('generatedGiftLink').value;
+      const msg =
+        `Hey ${tName}! 🎁 ${yName} made a private Photo Puzzle for you on OurMoments.\n\n` +
+        `Open your puzzle here: ${link}\n` +
+        `Secret PIN to unlock: ${state.pinCode}`;
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // ==================== RECEIVER MODE (PIN UNLOCK + INTERACTIVE PUZZLE) ====================
+    function ensureDemoDefaults() {
+      if (!state.theirName) state.theirName = 'Anaya';
+      if (!state.yourName) state.yourName = 'Ratul';
+      if (!state.photoDataUrl) state.photoDataUrl = generateSampleDataUrl('sunset');
+      if (!state.pinCode) state.pinCode = '4321';
+    }
+
+    function openTryItYourself() {
+      ensureDemoDefaults();
+      state.returnToPreviewAfterTry = true;
+      startInteractivePuzzleSession();
+    }
+
+    function openReceiverMode() {
+      ensureDemoDefaults();
+      state.returnToPreviewAfterTry = false;
+
+      hideAllMainViews();
+      document.getElementById('builderHeader').classList.add('hidden');
+      document.getElementById('receiverPinScreen').classList.remove('hidden');
+
+      document.getElementById('recTheirName').textContent = state.theirName;
+      document.getElementById('recYourName').textContent = state.yourName;
+      document.getElementById('recPinDigitCount').textContent = state.pinLength;
+      document.getElementById('receiverPinError').classList.add('hidden');
+      document.getElementById('demoPinPeek').classList.add('hidden');
+
+      if (state.pinHint && state.pinHint.trim().length > 0) {
+        document.getElementById('recHintBox').classList.remove('hidden');
+        document.getElementById('recHintText').textContent = state.pinHint;
+      } else {
+        document.getElementById('recHintBox').classList.add('hidden');
+      }
+
+      renderReceiverPinBoxes();
+    }
+
+    function exitReceiverMode() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      if (state.returnToPreviewAfterTry) {
+        renderPreviewScreen();
+      } else {
+        goToStep(state.currentStep || 1);
+      }
+    }
+
+    function resetToBuilder() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      goToStep(1);
+    }
+
+    function renderReceiverPinBoxes() {
+      const container = document.getElementById('receiverPinInputs');
+      container.innerHTML = '';
+
+      for (let i = 0; i < state.pinLength; i++) {
+        const input = document.createElement('input');
+        input.type = 'tel';
+        input.inputMode = 'numeric';
+        input.maxLength = 1;
+        input.className = 'pin-box';
+
+        input.addEventListener('input', (e) => {
+          const digit = e.target.value.replace(/\D/g, '');
+          e.target.value = digit;
+          document.getElementById('receiverPinError').classList.add('hidden');
+          if (digit && i < state.pinLength - 1) {
+            container.children[i + 1].focus();
+          } else if (digit && i === state.pinLength - 1) {
+            verifyReceiverPin();
+          }
+        });
+
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !e.target.value && i > 0) {
+            container.children[i - 1].focus();
+          }
+        });
+
+        container.appendChild(input);
+      }
+
+      setTimeout(() => {
+        if (container.children[0]) container.children[0].focus();
+      }, 100);
+    }
+
+    function revealDemoPin() {
+      const peek = document.getElementById('demoPinPeek');
+      peek.textContent = `PIN: ${state.pinCode}`;
+      peek.classList.remove('hidden');
+    }
+
+    function verifyReceiverPin() {
+      const inputs = document.querySelectorAll('#receiverPinInputs input');
+      let entered = '';
+      inputs.forEach(inp => (entered += inp.value));
+
+      if (entered === state.pinCode) {
+        showHamsterTransition('Unlocking your memory...', () => {
+          startInteractivePuzzleSession();
+        });
+      } else {
+        const boxRow = document.getElementById('receiverPinInputs');
+        boxRow.classList.remove('shake');
+        void boxRow.offsetWidth;
+        boxRow.classList.add('shake');
+        document.getElementById('receiverPinError').classList.remove('hidden');
+      }
+    }
+
+    // ==================== INTERACTIVE PUZZLE SOLVING ENGINE ====================
+    async function startInteractivePuzzleSession() {
+      hideAllMainViews();
+      document.getElementById('builderHeader').classList.add('hidden');
+      document.getElementById('receiverPuzzleScreen').classList.remove('hidden');
+
+      document.getElementById('solveHeaderTheirName').textContent = state.theirName.toUpperCase();
+      document.getElementById('peekImageTag').src = state.photoDataUrl;
+
+      state.tileSlices = await buildTileSlices(state.photoDataUrl, state.gridSize);
+      reshuffleInteractivePuzzle();
+    }
+
+    function toggleTileNumbers() {
+      state.showTileNumbers = !state.showTileNumbers;
+      const btn = document.getElementById('toggleNumbersBtn');
+      btn.style.opacity = state.showTileNumbers ? '1' : '0.55';
+      renderTileGrid('interactivePuzzleBoard', state.tiles, state.gridSize, !state.isSolved);
+    }
+
+    function reshuffleInteractivePuzzle() {
+      state.isSolved = false;
+      state.selectedTileIdx = null;
+      state.moves = 0;
+      state.secondsElapsed = 0;
+
+      document.getElementById('moveCounter').textContent = '0';
+      document.getElementById('solveTimer').textContent = '00:00';
+      document.getElementById('solvedCelebrationCard').classList.add('hidden');
+      document.getElementById('solveInstructionText').classList.remove('hidden');
+      document.getElementById('solvedPolaroidCaption').classList.add('hidden');
+
+      const board = document.getElementById('interactivePuzzleBoard');
+      board.classList.remove('solved');
+
+      const total = state.gridSize * state.gridSize;
+      state.tiles = createScrambledArray(total);
+      renderTileGrid('interactivePuzzleBoard', state.tiles, state.gridSize, true);
+
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        if (!state.isSolved) {
+          state.secondsElapsed++;
+          document.getElementById('solveTimer').textContent = formatSeconds(state.secondsElapsed);
+        }
+      }, 1000);
+    }
+
+    function formatSeconds(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function handleTileTap(pos) {
+      if (state.isSolved) return;
+
+      if (state.selectedTileIdx === null) {
+        state.selectedTileIdx = pos;
+        renderTileGrid('interactivePuzzleBoard', state.tiles, state.gridSize, true);
+      } else if (state.selectedTileIdx === pos) {
+        state.selectedTileIdx = null;
+        renderTileGrid('interactivePuzzleBoard', state.tiles, state.gridSize, true);
+      } else {
+        swapTiles(state.selectedTileIdx, pos);
+      }
+    }
+
+    function peekOriginalImage() {
+      const overlay = document.getElementById('peekImageOverlay');
+      overlay.classList.remove('hidden');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 1400);
+    }
+
+    function checkPuzzleSolved() {
+      const solved = state.tiles.every((val, idx) => val === idx);
+      if (!solved) return;
+
+      state.isSolved = true;
+      if (state.timerInterval) clearInterval(state.timerInterval);
+
+      const board = document.getElementById('interactivePuzzleBoard');
+      board.classList.add('solved');
+      document.getElementById('solveInstructionText').classList.add('hidden');
+      document.getElementById('solvedPolaroidCaption').classList.remove('hidden');
+
+      document.getElementById('finalMovesText').textContent = state.moves;
+      document.getElementById('finalTimeText').textContent = formatSeconds(state.secondsElapsed);
+      document.getElementById('noteSenderName').textContent = state.yourName;
+
+      const noteBox = document.getElementById('revealedSecretNoteBox');
+      const noteText = document.getElementById('revealedSecretNoteText');
+      if (state.secretNote && state.secretNote.trim().length > 0) {
+        noteBox.classList.remove('hidden');
+        noteText.textContent = state.secretNote.trim();
+      } else {
+        noteBox.classList.remove('hidden');
+        noteText.textContent = `Every piece of this memory was worth putting together. Made just for you, ${state.theirName}! ❤️`;
+      }
+
+      document.getElementById('solvedCelebrationCard').classList.remove('hidden');
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const container = document.getElementById('confettiContainer');
+      container.innerHTML = '';
+      const colors = ['#D96B43', '#F2B84B', '#6BB377', '#5D9CEC', '#E2136E'];
+
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.top = `${-10 - Math.random() * 30}px`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = `${Math.random() * 0.6}s`;
+        container.appendChild(piece);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MD. WAKILUZZAMAN | Animated Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- React 18 ও Babel CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- কাস্টম অ্যানিমেশন স্টাইল -->
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* হিরো ব্যাকগ্রাউন্ড ফ্লোটিং অ্যানিমেশন */
+        @keyframes floatSlow {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(25px, -30px) scale(1.06); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        @keyframes floatReverse {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(-30px, -25px) scale(1.08); }
+        }
+
+        /* পেজ লোডের সময় ফেড-আপ অ্যানিমেশন */
+        @keyframes fadeUpIn {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* মডাল পপ-ইন অ্যানিমেশন */
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.88);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* বাটন শাইন অ্যানিমেশন */
+        @keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+
+        .animate-float-slow {
+            animation: floatSlow 9s ease-in-out infinite;
+        }
+        .animate-float-reverse {
+            animation: floatReverse 11s ease-in-out infinite;
+        }
+        .animate-fade-up {
+            animation: fadeUpIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-fade-up-delay-1 {
+            opacity: 0;
+            animation: fadeUpIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+        }
+        .animate-fade-up-delay-2 {
+            opacity: 0;
+            animation: fadeUpIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+        }
+        .animate-fade-up-delay-3 {
+            opacity: 0;
+            animation: fadeUpIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+        }
+        .animate-modal-pop {
+            animation: modalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            transition: none;
+        }
+        .btn-shine:hover::after {
+            animation: shimmer 0.7s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // বাংলা যুক্তবর্ণ ঠিক রেখে টাইপিং ইফেক্ট দেওয়ার ফাংশন
+        const getGraphemes = (str) => {
+            if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+                const segmenter = new Intl.Segmenter('bn', { granularity: 'grapheme' });
+                return Array.from(segmenter.segment(str), s => s.segment);
+            }
+            return Array.from(str);
+        };
+
+        // টাইপরাইটার অ্যানিমেশন কম্পোনেন্ট
+        function Typewriter({ texts }) {
+            const [index, setIndex] = useState(0);
+            const [subIndex, setSubIndex] = useState(0);
+            const [reverse, setReverse] = useState(false);
+
+            const currentChars = getGraphemes(texts[index]);
+
+            useEffect(() => {
+                if (subIndex === currentChars.length && !reverse) {
+                    const timeout = setTimeout(() => setReverse(true), 1800);
+                    return () => clearTimeout(timeout);
+                }
+                if (subIndex === 0 && reverse) {
+                    setReverse(false);
+                    setIndex((prev) => (prev + 1) % texts.length);
+                    return;
+                }
+                const timeout = setTimeout(() => {
+                    setSubIndex((prev) => prev + (reverse ? -1 : 1));
+                }, reverse ? 40 : 75);
+
+                return () => clearTimeout(timeout);
+            }, [subIndex, index, reverse, currentChars.length]);
+
+            return (
+                <span className="text-sky-200 font-semibold">
+                    {currentChars.slice(0, subIndex).join('')}
+                    <span className="inline-block w-0.5 h-6 bg-sky-300 ml-1 align-middle animate-pulse"></span>
+                </span>
+            );
+        }
+
+        // স্ক্রল করলে অ্যানিমেশন হয়ে ভেসে ওঠার কম্পোনেন্ট (Scroll Reveal)
+        function Reveal({ children, className = "", delay = 0 }) {
+            const [isVisible, setIsVisible] = useState(false);
+            const ref = useRef(null);
+
+            useEffect(() => {
+                const observer = new IntersectionObserver(
+                    ([entry]) => {
+                        if (entry.isIntersecting) {
+                            setIsVisible(true);
+                            observer.unobserve(entry.target);
+                        }
+                    },
+                    { threshold: 0.12 }
+                );
+                if (ref.current) observer.observe(ref.current);
+                return () => observer.disconnect();
+            }, []);
+
+            return (
+                <div
+                    ref={ref}
+                    style={{ transitionDelay: `${delay}ms` }}
+                    className={`transition-all duration-700 ease-out transform ${
+                        isVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-10 scale-95"
+                    } ${className}`}
+                >
+                    {children}
+                </div>
+            );
+        }
+
+        function App() {
+            const [menuOpen, setMenuOpen] = useState(false);
+            const [activeFilter, setActiveFilter] = useState('সব');
+            const [selectedImage, setSelectedImage] = useState(null);
+            const [formSubmitted, setFormSubmitted] = useState(false);
+            const [showTopBtn, setShowTopBtn] = useState(false);
+
+            // স্ক্রল পজিশন অনুযায়ী Back-to-Top বাটন দেখানো
+            useEffect(() => {
+                const handleScroll = () => {
+                    setShowTopBtn(window.scrollY > 350);
+                };
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const projects = [
+                {
+                    id: 1,
+                    title: "টেক ব্লগ ডিজাইন",
+                    category: "ওয়েব",
+                    icon: "💻",
+                    desc: "নতুন প্রযুক্তি ও গ্যাজেট নিয়ে লেখালেখির জন্য একটি আধুনিক ওয়েব টেমপ্লেট।"
+                },
+                {
+                    id: 2,
+                    title: "পার্সোনাল পোর্টফোলিও",
+                    category: "ওয়েব",
+                    icon: "🚀",
+                    desc: "React এবং Tailwind CSS ব্যবহার করে তৈরি অ্যানিমেটেড রেসপন্সিভ ওয়েবপেজ।"
+                },
+                {
+                    id: 3,
+                    title: "প্রযুক্তি রিসার্চ নোটস",
+                    category: "প্রযুক্তি",
+                    icon: "⚡",
+                    desc: "AI, প্রোগ্রামিং এবং আধুনিক সফটওয়্যার নিয়ে আমার শেখা বিষয়গুলোর সংগ্রহ।"
+                }
+            ];
+
+            const galleryItems = [
+                { id: 1, title: "প্রযুক্তি ও কোডিং", subtitle: "নতুন কিছু শেখার মুহূর্ত", color: "from-blue-600 to-blue-900" },
+                { id: 2, title: "শিক্ষাজীবন", subtitle: "ক্যাম্পাস ও পড়াশোনা", color: "from-sky-500 to-blue-700" },
+                { id: 3, title: "প্রজেক্ট ওয়ার্ক", subtitle: "ওয়েব ডিজাইন প্র্যাকটিস", color: "from-indigo-500 to-blue-800" },
+                { id: 4, title: "টেক এক্সপ্লোরেশন", subtitle: "হার্ডওয়্যার ও সফটওয়্যার", color: "from-cyan-500 to-blue-700" }
+            ];
+
+            const filteredProjects = activeFilter === 'সব'
+                ? projects
+                : projects.filter(p => p.category === activeFilter);
+
+            const handleFormSubmit = (e) => {
+                e.preventDefault();
+                setFormSubmitted(true);
+                e.target.reset();
+                setTimeout(() => setFormSubmitted(false), 4500);
+            };
+
+            return (
+                <div className="min-h-screen flex flex-col relative">
+                    {/* নেভিগেশন বার */}
+                    <header className="bg-white/85 backdrop-blur-lg shadow-sm sticky top-0 z-50 border-b border-blue-100 transition-all">
+                        <nav className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+                            <a href="#" className="text-xl md:text-2xl font-bold text-blue-700 tracking-wide hover:scale-105 transition transform">
+                                MD. WAKILUZZAMAN
+                            </a>
+
+                            <ul className="hidden md:flex items-center space-x-8 font-medium text-slate-700">
+                                <li><a href="#about" className="hover:text-blue-600 transition relative after:content-[''] after:block after:w-0 after:h-0.5 after:bg-blue-600 after:transition-all hover:after:w-full">আমার সম্পর্কে</a></li>
+                                <li><a href="#portfolio" className="hover:text-blue-600 transition relative after:content-[''] after:block after:w-0 after:h-0.5 after:bg-blue-600 after:transition-all hover:after:w-full">Portfolio</a></li>
+                                <li><a href="#gallery" className="hover:text-blue-600 transition relative after:content-[''] after:block after:w-0 after:h-0.5 after:bg-blue-600 after:transition-all hover:after:w-full">Gallery</a></li>
+                                <li>
+                                    <a href="#contact" className="btn-shine px-5 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/30 transition">
+                                        Contact
+                                    </a>
+                                </li>
+                            </ul>
+
+                            <button
+                                onClick={() => setMenuOpen(!menuOpen)}
+                                className="md:hidden text-blue-700 focus:outline-none text-2xl font-bold transition transform active:scale-90"
+                                aria-label="Toggle Menu"
+                            >
+                                {menuOpen ? '✕' : '☰'}
+                            </button>
+                        </nav>
+
+                        {/* মোবাইল ড্রপডাউন মেনু */}
+                        <div className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${menuOpen ? 'max-h-60 border-t border-blue-100' : 'max-h-0'}`}>
+                            <div className="bg-white px-4 py-4 space-y-3">
+                                <a href="#about" onClick={() => setMenuOpen(false)} className="block text-slate-700 hover:text-blue-600 font-medium">আমার সম্পর্কে</a>
+                                <a href="#portfolio" onClick={() => setMenuOpen(false)} className="block text-slate-700 hover:text-blue-600 font-medium">Portfolio</a>
+                                <a href="#gallery" onClick={() => setMenuOpen(false)} className="block text-slate-700 hover:text-blue-600 font-medium">Gallery</a>
+                                <a href="#contact" onClick={() => setMenuOpen(false)} className="block text-blue-600 font-semibold">Contact</a>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* হিরো সেকশন (ফ্লোটিং অরবস + টাইপিং অ্যানিমেশন) */}
+                    <section className="relative bg-gradient-to-br from-blue-950 via-blue-800 to-sky-600 text-white py-24 md:py-32 px-4 overflow-hidden">
+                        {/* অ্যানিমেটেড ব্যাকগ্রাউন্ড আলোর গোলক */}
+                        <div className="absolute top-10 left-10 w-64 h-64 bg-sky-400/20 rounded-full blur-3xl animate-float-slow pointer-events-none"></div>
+                        <div className="absolute bottom-10 right-10 w-80 h-80 bg-blue-400/20 rounded-full blur-3xl animate-float-reverse pointer-events-none"></div>
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div className="relative z-10 max-w-4xl mx-auto text-center">
+                            <div className="animate-fade-up">
+                                <span className="inline-flex items-center gap-2 bg-blue-500/30 border border-blue-300/40 backdrop-blur-sm text-blue-100 text-sm font-medium px-4 py-1.5 rounded-full mb-6">
+                                    <span className="w-2 h-2 rounded-full bg-sky-300 animate-ping"></span>
+                                    শিক্ষার্থী ও প্রযুক্তি-প্রেমী
+                                </span>
+                            </div>
+
+                            <h1 className="animate-fade-up-delay-1 text-3xl md:text-5xl lg:text-6xl font-bold mb-5 leading-tight">
+                                হ্যালো, আমি <span className="bg-gradient-to-r from-white via-sky-200 to-blue-200 bg-clip-text text-transparent">MD. WAKILUZZAMAN</span>
+                            </h1>
+
+                            <p className="animate-fade-up-delay-2 text-lg md:text-2xl text-blue-100 mb-10 min-h-[36px]">
+                                আমি একজন শিক্ষার্থী —{" "}
+                                <Typewriter
+                                    texts={[
+                                        "প্রযুক্তি নিয়ে জানতে ভালোবাসি।",
+                                        "নতুন কিছু শিখছি প্রতিদিন।",
+                                        "ওয়েব ও কোডিং নিয়ে আগ্রহী।"
+                                    ]}
+                                />
+                            </p>
+
+                            {/* হিরো সেকশনে অ্যানিমেটেড বাটনসমূহ */}
+                            <div className="animate-fade-up-delay-3 flex flex-wrap justify-center gap-4">
+                                <a href="#portfolio" className="btn-shine px-8 py-3.5 bg-white text-blue-700 font-semibold rounded-full shadow-lg hover:shadow-white/25 hover:-translate-y-1 transition transform">
+                                    Portfolio দেখুন
+                                </a>
+                                <a href="#gallery" className="btn-shine px-8 py-3.5 bg-blue-900/40 backdrop-blur-sm border-2 border-blue-200/80 text-white font-semibold rounded-full hover:bg-white hover:text-blue-700 hover:-translate-y-1 transition transform">
+                                    Gallery
+                                </a>
+                                <a href="#contact" className="btn-shine px-8 py-3.5 bg-sky-500 text-white font-semibold rounded-full shadow-lg hover:bg-sky-400 hover:shadow-sky-400/30 hover:-translate-y-1 transition transform">
+                                    Contact করুন
+                                </a>
+                            </div>
+
+                            {/* নিচে স্ক্রল করার বাউন্স অ্যারো */}
+                            <a href="#about" className="inline-block mt-14 text-blue-200 hover:text-white animate-bounce" aria-label="Scroll Down">
+                                <svg className="w-7 h-7 mx-auto" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </section>
+
+                    {/* আমার সম্পর্কে */}
+                    <section id="about" className="max-w-6xl mx-auto px-4 py-16 md:py-24">
+                        <Reveal>
+                            <div className="text-center mb-12">
+                                <h2 className="text-3xl md:text-4xl font-bold text-slate-900">আমার সম্পর্কে</h2>
+                                <div className="w-16 h-1 bg-blue-600 mx-auto mt-3 rounded-full"></div>
+                            </div>
+                        </Reveal>
+
+                        <div className="grid md:grid-cols-2 gap-8 items-center">
+                            <Reveal delay={100}>
+                                <div className="space-y-4">
+                                    <h3 className="text-2xl font-semibold text-blue-700">শিক্ষার্থী & টেক-উৎসাহী</h3>
+                                    <p className="text-slate-600 leading-relaxed text-lg">
+                                        আমার নাম <strong>MD. WAKILUZZAMAN</strong>। আমি একজন নিয়মিত শিক্ষার্থী এবং আমার সবচেয়ে বড় শখ হলো আধুনিক প্রযুক্তি নিয়ে জানা। নতুন সফটওয়্যার, ওয়েব ডেভেলপমেন্ট (যেমন: React, Tailwind CSS), এবং ভবিষ্যতের প্রযুক্তি কীভাবে কাজ করে তা জানতে আমার দারুণ লাগে।
+                                    </p>
+                                    <div className="flex flex-wrap gap-2 pt-2">
+                                        {['প্রযুক্তি নিয়ে জানা', 'React & Tailwind', 'নতুন কিছু শেখা'].map((tag, i) => (
+                                            <span key={i} className="px-4 py-1.5 bg-blue-100 text-blue-800 rounded-full text-sm font-medium hover:bg-blue-600 hover:text-white transition cursor-default">
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+                            </Reveal>
+
+                            <Reveal delay={250}>
+                                <div className="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-blue-100 hover:shadow-xl hover:shadow-blue-500/10 transition duration-300">
+                                    <ul className="space-y-4 text-slate-700">
+                                        <li className="flex justify-between border-b border-slate-100 pb-3">
+                                            <span className="font-semibold text-blue-900">নাম:</span>
+                                            <span>MD. WAKILUZZAMAN</span>
+                                        </li>
+                                        <li className="flex justify-between border-b border-slate-100 pb-3">
+                                            <span className="font-semibold text-blue-900">পরিচয়:</span>
+                                            <span>শিক্ষার্থী (Student)</span>
+                                        </li>
+                                        <li className="flex justify-between border-b border-slate-100 pb-3">
+                                            <span className="font-semibold text-blue-900">পছন্দ ও শখ:</span>
+                                            <span>প্রযুক্তি নিয়ে জানা</span>
+                                        </li>
+                                        <li className="flex justify-between">
+                                            <span className="font-semibold text-blue-900">পছন্দের রং:</span>
+                                            <span className="inline-flex items-center gap-2">
+                                                নীল <span className="w-4 h-4 rounded-full bg-blue-600 inline-block animate-pulse"></span>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </Reveal>
+                        </div>
+                    </section>
+
+                    {/* পোর্টফোলিও সেকশন */}
+                    <section id="portfolio" className="bg-blue-50/70 py-16 md:py-24 px-4">
+                        <div className="max-w-6xl mx-auto">
+                            <Reveal>
+                                <div className="text-center mb-8">
+                                    <h2 className="text-3xl md:text-4xl font-bold text-slate-900">Portfolio</h2>
+                                    <div className="w-16 h-1 bg-blue-600 mx-auto mt-3 rounded-full"></div>
+                                    <p className="text-slate-600 mt-3">আমার কাজ ও প্রযুক্তি-ভিত্তিক প্রজেক্টসমূহ</p>
+                                </div>
+                            </Reveal>
+
+                            {/* ফিল্টার বাটন */}
+                            <Reveal delay={100}>
+                                <div className="flex justify-center gap-3 mb-10">
+                                    {['সব', 'ওয়েব', 'প্রযুক্তি'].map(category => (
+                                        <button
+                                            key={category}
+                                            onClick={() => setActiveFilter(category)}
+                                            className={`px-6 py-2 rounded-full font-medium transition-all duration-300 transform active:scale-95 ${
+                                                activeFilter === category
+                                                    ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30 scale-105'
+                                                    : 'bg-white text-slate-600 hover:bg-blue-100'
+                                            }`}
+                                        >
+                                            {category}
+                                        </button>
+                                    ))}
+                                </div>
+                            </Reveal>
+
+                            <div className="grid md:grid-cols-3 gap-6">
+                                {filteredProjects.map((project, idx) => (
+                                    <div
+                                        key={`${activeFilter}-${project.id}`}
+                                        style={{ animationDelay: `${idx * 100}ms` }}
+                                        className="animate-fade-up bg-white p-7 rounded-2xl shadow-sm border border-blue-100 hover:shadow-xl hover:shadow-blue-500/15 hover:-translate-y-2 transition-all duration-300 group"
+                                    >
+                                        <div className="flex items-center justify-between mb-4">
+                                            <span className="text-3xl group-hover:scale-125 group-hover:rotate-6 transition-transform duration-300">
+                                                {project.icon}
+                                            </span>
+                                            <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
+                                                {project.category}
+                                            </span>
+                                        </div>
+                                        <h3 className="text-xl font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition">
+                                            {project.title}
+                                        </h3>
+                                        <p className="text-slate-600 text-sm leading-relaxed">{project.desc}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* গ্যালারি সেকশন */}
+                    <section id="gallery" className="max-w-6xl mx-auto px-4 py-16 md:py-24">
+                        <Reveal>
+                            <div className="text-center mb-12">
+                                <h2 className="text-3xl md:text-4xl font-bold text-slate-900">Gallery</h2>
+                                <div className="w-16 h-1 bg-blue-600 mx-auto mt-3 rounded-full"></div>
+                                <p className="text-slate-600 mt-3">ছবিতে ক্লিক করে অ্যানিমেটেড প্রিভিউ দেখুন</p>
+                            </div>
+                        </Reveal>
+
+                        <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-5">
+                            {galleryItems.map((item, idx) => (
+                                <Reveal key={item.id} delay={idx * 100}>
+                                    <div
+                                        onClick={() => setSelectedImage(item)}
+                                        className={`group relative cursor-pointer h-56 rounded-2xl bg-gradient-to-br ${item.color} p-5 flex flex-col justify-end text-white shadow-md hover:shadow-2xl hover:shadow-blue-600/30 hover:-translate-y-2 transition-all duration-300 overflow-hidden`}
+                                    >
+                                        {/* হোভার করলে ব্যাকগ্রাউন্ডে হালকা জুম ইফেক্ট */}
+                                        <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                        <div className="relative z-10 transform group-hover:translate-x-1 transition-transform duration-300">
+                                            <h4 className="font-bold text-lg">{item.title}</h4>
+                                            <p className="text-blue-100 text-sm">{item.subtitle}</p>
+                                        </div>
+                                    </div>
+                                </Reveal>
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* গ্যালারি পপ-আপ মডাল */}
+                    {selectedImage && (
+                        <div
+                            className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+                            onClick={() => setSelectedImage(null)}
+                        >
+                            <div
+                                className="animate-modal-pop bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl"
+                                onClick={(e) => e.stopPropagation()}
+                            >
+                                <div className={`h-56 rounded-xl bg-gradient-to-br ${selectedImage.color} flex items-center justify-center text-white mb-4 shadow-inner`}>
+                                    <span className="text-2xl font-bold">{selectedImage.title}</span>
+                                </div>
+                                <p className="text-slate-600 mb-5">{selectedImage.subtitle}</p>
+                                <button
+                                    onClick={() => setSelectedImage(null)}
+                                    className="btn-shine px-6 py-2 bg-blue-600 text-white rounded-full font-medium hover:bg-blue-700 transition"
+                                >
+                                    বন্ধ করুন
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* যোগাযোগ (Contact) সেকশন */}
+                    <section id="contact" className="bg-blue-50/70 py-16 md:py-24 px-4">
+                        <div className="max-w-2xl mx-auto">
+                            <Reveal>
+                                <div className="text-center mb-10">
+                                    <h2 className="text-3xl md:text-4xl font-bold text-slate-900">Contact</h2>
+                                    <div className="w-16 h-1 bg-blue-600 mx-auto mt-3 rounded-full"></div>
+                                    <p className="text-slate-600 mt-3">যেকোনো প্রয়োজনে বা প্রযুক্তি নিয়ে আলোচনা করতে বার্তা পাঠান</p>
+                                </div>
+                            </Reveal>
+
+                            <Reveal delay={150}>
+                                <div className="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-blue-100">
+                                    {formSubmitted && (
+                                        <div className="animate-modal-pop mb-5 p-4 bg-blue-50 border border-blue-200 text-blue-800 rounded-xl text-center font-medium">
+                                            ধন্যবাদ! আপনার বার্তাটি সফলভাবে গৃহীত হয়েছে।
+                                        </div>
+                                    )}
+
+                                    <form onSubmit={handleFormSubmit} className="space-y-4">
+                                        <div>
+                                            <label className="block text-sm font-medium text-slate-700 mb-1">আপনার নাম</label>
+                                            <input
+                                                type="text"
+                                                required
+                                                placeholder="আপনার নাম লিখুন"
+                                                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-sm font-medium text-slate-700 mb-1">ইমেইল</label>
+                                            <input
+                                                type="email"
+                                                required
+                                                placeholder="example@email.com"
+                                                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-sm font-medium text-slate-700 mb-1">বার্তা</label>
+                                            <textarea
+                                                rows="4"
+                                                required
+                                                placeholder="আপনার বার্তা লিখুন..."
+                                                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                                            ></textarea>
+                                        </div>
+                                        <button
+                                            type="submit"
+                                            className="btn-shine w-full py-3.5 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/30 transition transform active:scale-[0.98]"
+                                        >
+                                            বার্তা পাঠান
+                                        </button>
+                                    </form>
+
+                                    {/* আপনার সোশ্যাল মিডিয়া লিংক এখানে যোগ করুন */}
+                                    <div className="mt-8 pt-6 border-t border-slate-100 text-center text-sm text-slate-500">
+                                        {/* উদাহরণ: <a href="লিঙ্ক" className="text-blue-600 hover:underline">Facebook</a> */}
+                                        <p>সরাসরি যোগাযোগের লিংক এখানে যুক্ত করা হবে</p>
+                                    </div>
+                                </div>
+                            </Reveal>
+                        </div>
+                    </section>
+
+                    {/* ফুটার */}
+                    <footer className="bg-blue-950 text-blue-200 text-center py-6 mt-auto">
+                        <p className="text-sm">© ২০২৬ MD. WAKILUZZAMAN | সর্বস্বত্ব সংরক্ষিত</p>
+                    </footer>
+
+                    {/* ফ্লোটিং Back-to-Top বাটন */}
+                    <button
+                        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                        aria-label="Back to top"
+                        className={`fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-blue-600 text-white shadow-lg shadow-blue-600/40 flex items-center justify-center hover:bg-blue-700 hover:-translate-y-1 transition-all duration-300 ${
+                            showTopBtn ? 'opacity-100 scale-100' : 'opacity-0 scale-0 pointer-events-none'
+                        }`}
+                    >
+                        ↑
+                    </button>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

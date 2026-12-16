@@ -1,0 +1,3967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anniversary — OurMoments Interactive Gift Studio</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Playfair Display, Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            script: ['"Dancing Script"', 'cursive'],
+          },
+          colors: {
+            blush: '#FAF4F1',
+            cream: '#FBF6F3',
+            wine: '#7A2E3F',
+            wineDark: '#5E202E',
+            roseMuted: '#A95668',
+            roseSoft: '#EEDADF',
+            charcoal: '#221A1D',
+            taupe: '#6E5E63',
+            bkash: '#E2136E',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-blush: #FAF4F1;
+      --bg-cream: #FBF6F3;
+      --card-bg: #FFFFFF;
+      --border-rose: #EEDADF;
+      --accent-wine: #7A2E3F;
+      --accent-wine-dark: #5B1E2C;
+      --accent-rose: #A95668;
+      --text-main: #221A1D;
+      --text-muted: #6E5E63;
+      --bkash-pink: #E2136E;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #EFE5E0;
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Subtle romantic grid & petal canvas feel */
+    .app-shell {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(233, 180, 193, 0.22) 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(214, 152, 168, 0.16) 0%, transparent 42%),
+        linear-gradient(180deg, #FBF6F3 0%, #FAF4F1 55%, #F6ECE7 100%);
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      box-shadow: 0 24px 70px rgba(58, 22, 31, 0.14);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-handwriting {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Heartbeat line splash animation */
+    .heartbeat-path {
+      stroke-dasharray: 520;
+      stroke-dashoffset: 520;
+      animation: drawHeartbeat 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes drawHeartbeat {
+      0% {
+        stroke-dashoffset: 520;
+        opacity: 0.3;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+
+    /* Shake animation for invalid PIN or required field */
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .animate-shake {
+      animation: shakeX 0.36s ease-in-out;
+    }
+
+    /* Floating hearts / balloons */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    /* Hand-drawn annotation stroke animation */
+    .draw-stroke-circle {
+      stroke-dasharray: 460;
+      stroke-dashoffset: 460;
+      animation: drawStroke 1.1s ease-out forwards;
+    }
+
+    .draw-stroke-line {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      animation: drawStroke 0.75s ease-out 0.35s forwards;
+    }
+
+    @keyframes drawStroke {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Pink grid background for greeting screen */
+    .pink-grid-bg {
+      background-color: #D92B6B;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        radial-gradient(circle at 50% 35%, rgba(255, 194, 218, 0.35), transparent 70%);
+      background-size: 28px 28px, 28px 28px, 100% 100%;
+    }
+
+    /* Night sky fireworks background */
+    .night-sky-bg {
+      background: radial-gradient(circle at 50% 25%, #2B1738 0%, #150C21 58%, #0B0612 100%);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(122, 46, 63, 0.22);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Root Mount Container (React/Next.js-style reactive state engine in standalone single-file HTML) -->
+  <div id="app" class="app-shell"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * ANNIVERSARY GIFT BUILDER & INTERACTIVE PREVIEW ENGINE
+     * Single-file standalone web app with localStorage persistence, Web Audio API
+     * ambient melody + SFX, MediaRecorder microphone voice note capture/playback,
+     * interactive bow-and-arrow mini-game, tree growth animation, then/now slider,
+     * 3x3 puzzle, balloon pop reasons, 3D tilt keepsake card, and bKash checkout.
+     * =========================================================================
+     */
+
+    const STORAGE_KEY = 'ourmoments_anniversary_gift_v1';
+    const ORDERS_KEY = 'ourmoments_bkash_orders_v1';
+    const BKASH_NUMBER = '01799615706';
+    const GIFT_PRICE_BDT = 199;
+
+    // Preset sparks & promises from the video
+    const PRESET_REASONS = [
+      'The way you laugh with your whole heart',
+      'You feel like home',
+      'You choose me on the hard days too',
+      'The whole world is softer with you in it',
+      'Your hand always finds mine',
+      'You make an ordinary Tuesday feel special',
+    ];
+
+    const LETTER_STARTERS = [
+      "Another year with you, and I'd choose you again...",
+      'The day we met, I never imagined...',
+      'My favourite place in the world is beside you...',
+    ];
+
+    const PRESET_PROMISES = [
+      'I will still plan our dates',
+      'Chai in bed, every Sunday',
+      'One new city every year',
+      'No phones at dinner',
+      'I will choose you on the hard days too',
+      'I will listen before I fix',
+      'I will say sorry first',
+      'Our anniversary is always a day off',
+    ];
+
+    const WRAPPING_STEPS = [
+      'Winding up your time-together counter',
+      'Laying out memories',
+      'Lining up then and now',
+      'Filling hearts with your words',
+      'Marking your letter by hand',
+      'Tucking your voice under the letter',
+      'Tying the bow',
+    ];
+
+    // Default initial state matching the video walkthrough
+    function getDefaultState() {
+      return {
+        // Screen views:
+        // 'splash' | 'builder' | 'wrapping' | 'pin_lock' | 'preview' | 'checkout'
+        screen: 'splash',
+        builderStep: 1, // 1..7 are steps 01/07..07/07, 8 is 08/08 Lock your gift
+        previewScene: 0, // 0..11 interactive scenes
+        soundEnabled: true,
+
+        // Step 01/07: The two of you
+        partnerName: 'Ananya',
+        senderName: 'Rahul',
+        firstMessage: '',
+
+        // Step 02/07: Special dates
+        anniversaryDate: '2018-12-15',
+        firstMetDate: '2026-12-17',
+
+        // Step 03/07: Photos & Then/Now
+        photos: [], // { id, dataUrl, caption, dateLabel } up to 8
+        thenNow: {
+          oldPhoto: '',
+          recentPhoto: '',
+          oldDate: 'March 2021',
+          recentDate: 'Today',
+          oldCaption: 'Our first trip',
+          recentCaption: 'Still us',
+        },
+
+        // Step 04/07: Reasons & Letter
+        reasons: [
+          'The way you laugh with your whole heart',
+          'You feel like home',
+          'You choose me on the hard days too',
+          'The whole world is softer with you in it',
+          'Your hand always finds mine',
+        ],
+        letter: "Another year with you, and I'd choose you again...",
+
+        // Step 05/07: Voice note
+        voiceNote: {
+          audioDataUrl: '',
+          durationSec: 0,
+        },
+
+        // Step 06/07: Promises
+        promises: [], // up to 5
+
+        // Step 08/08: PIN Lock
+        pinLength: 4, // 4 or 6
+        pin: '1234',
+        pinHint: 'When we first meet',
+
+        // Checkout / bKash state
+        checkout: {
+          senderBkashNumber: '',
+          txnId: '',
+          whatsappNumber: '',
+          email: '',
+          sendWhatsappLink: false,
+          lastConfirmedOrder: null,
+        },
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getDefaultState(),
+          ...parsed,
+          thenNow: { ...getDefaultState().thenNow, ...(parsed.thenNow || {}) },
+          voiceNote: { ...getDefaultState().voiceNote, ...(parsed.voiceNote || {}) },
+          checkout: { ...getDefaultState().checkout, ...(parsed.checkout || {}) },
+        };
+      } catch (err) {
+        console.warn('Failed to parse saved state, using default:', err);
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        // Avoid storing transient splash screen unless desired; persist everything cleanly
+        const toSave = {
+          ...state,
+          screen: state.screen === 'splash' ? 'builder' : state.screen,
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (err) {
+        // If localStorage quota is exceeded (e.g. too many large photos/audio), handle gracefully
+        showToast('Storage full: some large media could not be saved locally.', 'error');
+      }
+    }
+
+    function loadOrders() {
+      try {
+        return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveOrderToHistory(order) {
+      try {
+        const orders = loadOrders();
+        orders.unshift(order);
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(orders.slice(0, 20)));
+      } catch (err) {
+        console.warn('Order history save error:', err);
+      }
+    }
+
+    let state = loadState();
+    let toastTimer = null;
+    let liveCounterInterval = null;
+    let wrappingInterval = null;
+    let redrawCounter = 0;
+
+    // MediaRecorder runtime variables
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let recordingTimerInterval = null;
+    let recordingElapsedSec = 0;
+    let isRecording = false;
+    let micErrorMessage = '';
+
+    // Preview audio player runtime state
+    let previewAudioEl = null;
+    let isPlayingVoiceNote = false;
+    let voiceCurrentTime = 0;
+    let voiceDuration = 0;
+
+    // Puzzle runtime state
+    let puzzleTiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let selectedPuzzleIdx = null;
+    let puzzlePeekActive = false;
+
+    // Balloon pop runtime state
+    let poppedBalloonIndices = [];
+
+    // Forever meter runtime state
+    let foreverMeter = 0;
+    let foreverNoted = false;
+    let showFireworks = false;
+
+    /**
+     * =========================================================================
+     * ROMANTIC WEB AUDIO API SYNTHESIZER (NO EXTERNAL AUDIO FILES NEEDED)
+     * Generates gentle soft chimes, step clicks, pops, and ambient background chords
+     * =========================================================================
+     */
+    const SoundEngine = (() => {
+      let ctx = null;
+      let ambientTimer = null;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function playTone(freq = 523.25, duration = 0.25, type = 'sine', gainVal = 0.06, delay = 0) {
+        if (!state.soundEnabled) return;
+        const c = ensureCtx();
+        if (!c) return;
+
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(c.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.03);
+      }
+
+      function playTap() {
+        playTone(587.33, 0.11, 'sine', 0.045, 0);
+      }
+
+      function playStepAdvance() {
+        playTone(523.25, 0.18, 'triangle', 0.05, 0);
+        playTone(659.25, 0.22, 'triangle', 0.045, 0.07);
+      }
+
+      function playPop() {
+        if (!state.soundEnabled) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.09);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      }
+
+      function playUnlockChord() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => playTone(n, 0.7, 'sine', 0.055, idx * 0.09));
+      }
+
+      function startAmbient() {
+        stopAmbient();
+        if (!state.soundEnabled) return;
+        // Soft romantic arpeggio loop (Cmaj7 -> Am7 -> Fmaj7 -> G6)
+        const chords = [
+          [261.63, 329.63, 392.0, 493.88],
+          [220.0, 261.63, 329.63, 392.0],
+          [174.61, 220.0, 261.63, 349.23],
+          [196.0, 246.94, 293.66, 392.0],
+        ];
+        let step = 0;
+        const tick = () => {
+          if (!state.soundEnabled || state.screen === 'splash') return;
+          const chord = chords[step % chords.length];
+          chord.forEach((freq, idx) => {
+            playTone(freq, 1.35, 'sine', 0.022, idx * 0.26);
+          });
+          step++;
+        };
+        tick();
+        ambientTimer = setInterval(tick, 1550);
+      }
+
+      function stopAmbient() {
+        if (ambientTimer) {
+          clearInterval(ambientTimer);
+          ambientTimer = null;
+        }
+      }
+
+      return {
+        ensureCtx,
+        playTone,
+        playTap,
+        playStepAdvance,
+        playPop,
+        playUnlockChord,
+        startAmbient,
+        stopAmbient,
+      };
+    })();
+
+    /**
+     * =========================================================================
+     * NON-BLOCKING TOAST / MESSAGE BOX (NEVER USES alert() OR confirm())
+     * =========================================================================
+     */
+    function showToast(msg, variant = 'info') {
+      const existing = document.getElementById('custom-toast-box');
+      if (existing) existing.remove();
+
+      const el = document.createElement('div');
+      el.id = 'custom-toast-box';
+      const bgClass =
+        variant === 'error'
+          ? 'bg-[#6B1D2F] text-white border-[#9B344C]'
+          : variant === 'success'
+          ? 'bg-[#214E34] text-white border-[#3B7A55]'
+          : 'bg-[#221A1D] text-white border-[#49383E]';
+
+      el.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-[999] max-w-[400px] w-[90%] px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all ${bgClass}`;
+      el.innerHTML = `<span>${escapeHtml(msg)}</span><button type="button" onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100 text-xs font-bold px-1.5">✕</button>`;
+      document.body.appendChild(el);
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        if (el && el.parentElement) el.remove();
+      }, 3600);
+    }
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function copyToClipboardFallback(text, successMsg = 'Copied to clipboard!') {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, text.length);
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('Could not copy automatically. Please copy manually.', 'error');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * DATE & ANNIVERSARY CALCULATION HELPERS
+     * =========================================================================
+     */
+    function getAnniversaryStats(annivStr, metStr) {
+      const start = new Date(annivStr + 'T00:00:00');
+      const validStart = isNaN(start.getTime()) ? new Date('2018-12-15T00:00:00') : start;
+      const now = new Date();
+
+      const diffMs = Math.max(0, now.getTime() - validStart.getTime());
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const totalMinutes = Math.floor(totalSeconds / 60);
+      const totalHours = Math.floor(totalMinutes / 60);
+      const totalDays = Math.floor(totalHours / 24);
+      const weekends = Math.floor(totalDays / 7);
+
+      let years = now.getFullYear() - validStart.getFullYear();
+      let months = now.getMonth() - validStart.getMonth();
+      let days = now.getDate() - validStart.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthLastDay = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthLastDay;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+      years = Math.max(0, years);
+      months = Math.max(0, months);
+      days = Math.max(0, days);
+
+      const hours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+
+      // Next anniversary calculation
+      let nextAnniv = new Date(now.getFullYear(), validStart.getMonth(), validStart.getDate());
+      if (nextAnniv < new Date(now.getFullYear(), now.getMonth(), now.getDate())) {
+        nextAnniv = new Date(now.getFullYear() + 1, validStart.getMonth(), validStart.getDate());
+      }
+      const daysUntilNext = Math.max(
+        0,
+        Math.ceil((nextAnniv.getTime() - new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) / 86400000)
+      );
+
+      const nthNumber = Math.max(1, years + 1);
+      const ordinal = getOrdinal(nthNumber);
+      const nextOrdinal = getOrdinal(nthNumber + 1);
+
+      const formattedDate = validStart.toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      });
+
+      let formattedMetDate = '';
+      if (metStr) {
+        const m = new Date(metStr + 'T00:00:00');
+        if (!isNaN(m.getTime())) {
+          formattedMetDate = m.toLocaleDateString('en-GB', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          });
+        }
+      }
+
+      return {
+        years,
+        months,
+        days,
+        hours,
+        minutes,
+        seconds,
+        weekends,
+        totalDays,
+        daysUntilNext,
+        nthNumber,
+        ordinal,
+        nextOrdinal,
+        formattedDate,
+        formattedMetDate,
+      };
+    }
+
+    function getOrdinal(n) {
+      const s = ['th', 'st', 'nd', 'rd'];
+      const v = n % 100;
+      return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
+    /**
+     * =========================================================================
+     * IMAGE COMPRESSION TO BASE64 DATA URL FOR LOCALSTORAGE
+     * =========================================================================
+     */
+    function readImageCompressed(file, maxDim = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          reject(new Error('Please select a valid JPG or PNG image.'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => reject(new Error('Could not load image file.'));
+          img.src = e.target.result;
+        };
+        reader.onerror = () => reject(new Error('Failed to read image file.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * MICROPHONE RECORDING (MediaRecorder + getUserMedia)
+     * =========================================================================
+     */
+    async function startVoiceRecording() {
+      micErrorMessage = '';
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        micErrorMessage = 'Microphone API is not supported in this browser.';
+        render();
+        return;
+      }
+
+      try {
+        SoundEngine.ensureCtx();
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordedChunks = [];
+
+        const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+          ? 'audio/webm;codecs=opus'
+          : MediaRecorder.isTypeSupported('audio/mp4')
+          ? 'audio/mp4'
+          : '';
+
+        mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+
+        mediaRecorder.ondataavailable = (event) => {
+          if (event.data && event.data.size > 0) {
+            recordedChunks.push(event.data);
+          }
+        };
+
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          const blobType = mediaRecorder.mimeType || 'audio/webm';
+          const blob = new Blob(recordedChunks, { type: blobType });
+          const finalSec = Math.max(1, recordingElapsedSec);
+
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            state.voiceNote = {
+              audioDataUrl: reader.result,
+              durationSec: finalSec,
+            };
+            saveState();
+            render();
+            showToast(`Voice note saved (${formatSec(finalSec)})!`, 'success');
+          };
+          reader.readAsDataURL(blob);
+        };
+
+        recordingElapsedSec = 0;
+        isRecording = true;
+        mediaRecorder.start(250);
+        render();
+
+        recordingTimerInterval = setInterval(() => {
+          recordingElapsedSec++;
+          const timerEl = document.getElementById('rec-live-timer');
+          if (timerEl) {
+            timerEl.textContent = formatSec(recordingElapsedSec);
+          }
+          if (recordingElapsedSec >= 45) {
+            stopVoiceRecording();
+          }
+        }, 1000);
+      } catch (err) {
+        isRecording = false;
+        if (recordingTimerInterval) clearInterval(recordingTimerInterval);
+        micErrorMessage =
+          err && err.name === 'NotAllowedError'
+            ? 'Microphone permission was blocked. Please allow mic access or skip the voice note.'
+            : 'Unable to access microphone right now. You can still skip or continue.';
+        render();
+      }
+    }
+
+    function stopVoiceRecording() {
+      if (recordingTimerInterval) {
+        clearInterval(recordingTimerInterval);
+        recordingTimerInterval = null;
+      }
+      isRecording = false;
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      } else {
+        render();
+      }
+    }
+
+    function deleteVoiceNote() {
+      stopPreviewVoicePlayback();
+      state.voiceNote = { audioDataUrl: '', durationSec: 0 };
+      saveState();
+      render();
+      showToast('Voice note removed.');
+    }
+
+    function formatSec(sec = 0) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${m}:${rem < 10 ? '0' : ''}${rem}`;
+    }
+
+    /**
+     * =========================================================================
+     * SHARED TOP BAR & SOUND TOGGLE
+     * =========================================================================
+     */
+    function renderTopBar({ showBack = false, backAction = '', centerBadge = '', showCheckoutShortcut = false }) {
+      const muteIcon = state.soundEnabled
+        ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`
+        : `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+
+      return `
+        <header class="sticky top-0 z-40 px-4 py-3 bg-[#FAF4F1]/90 backdrop-blur-md border-b border-[#EEDADF] flex items-center justify-between">
+          <div class="flex items-center gap-2 min-w-[74px]">
+            ${
+              showBack
+                ? `<button type="button" onclick="${backAction}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#EEDADF] text-[#221A1D] text-xs font-semibold shadow-2xs hover:bg-[#FDF7F5] active:scale-95 transition">
+                    <span>←</span><span>Back</span>
+                   </button>`
+                : `<button type="button" onclick="goToBuilderStep(1)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/80 border border-[#EEDADF] text-[#7A2E3F] text-xs font-bold">
+                    <span>💍</span><span>Anniversary</span>
+                   </button>`
+            }
+          </div>
+
+          <div class="flex items-center justify-center">
+            ${centerBadge || ''}
+          </div>
+
+          <div class="flex items-center justify-end gap-1.5 min-w-[74px]">
+            ${
+              showCheckoutShortcut
+                ? `<button type="button" onclick="openCheckout()" title="bKash Checkout" class="px-2.5 py-1.5 rounded-full bg-[#FCE8F1] border border-[#F5B8D2] text-[#E2136E] text-[11px] font-bold hover:bg-[#FAD6E6] active:scale-95 transition">
+                    bKash
+                   </button>`
+                : ''
+            }
+            <button
+              type="button"
+              onclick="toggleSound()"
+              aria-label="Toggle Sound"
+              class="w-9 h-9 rounded-full bg-white border border-[#EEDADF] text-[#221A1D] flex items-center justify-center shadow-2xs hover:bg-[#FDF7F5] active:scale-95 transition"
+            >
+              ${muteIcon}
+            </button>
+          </div>
+        </header>
+      `;
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      if (state.soundEnabled) {
+        SoundEngine.ensureCtx();
+        SoundEngine.startAmbient();
+        SoundEngine.playTone(659.25, 0.2, 'sine', 0.05);
+        showToast('Sound enabled');
+      } else {
+        SoundEngine.stopAmbient();
+        showToast('Sound muted');
+      }
+      render();
+    }
+
+    /**
+     * =========================================================================
+     * 1. OPENING HEARTBEAT LINE SPLASH SCREEN
+     * =========================================================================
+     */
+    function renderSplashScreen() {
+      return `
+        <div class="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-[#FAF4F1] select-none">
+          <svg viewBox="0 0 360 110" class="w-full max-w-[330px] h-28 overflow-visible" fill="none">
+            <path
+              class="heartbeat-path"
+              d="M 10 62 C 65 62, 92 62, 126 62 C 142 62, 148 34, 166 34 C 181 34, 184 52, 184 52 C 184 52, 189 30, 206 30 C 224 30, 232 52, 212 72 C 195 88, 184 94, 184 94 C 184 94, 172 86, 156 70 C 148 62, 138 62, 126 62 M 222 62 C 260 62, 305 62, 350 62"
+              stroke="#B92538"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="10" cy="62" r="2.5" fill="#B92538" opacity="0.6" />
+            <circle cx="350" cy="62" r="3" fill="#B92538" />
+          </svg>
+          <p class="mt-2 font-handwriting text-xl text-[#7A2E3F]/80 tracking-wide">
+            ${escapeHtml(state.senderName || 'Rahul')} &amp; ${escapeHtml(state.partnerName || 'Ananya')}
+          </p>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 2. BUILDER STEPS (01/07 TO 07/07 SUMMARY + 08/08 PIN LOCK)
+     * =========================================================================
+     */
+    function goToBuilderStep(step) {
+      SoundEngine.playTap();
+      state.screen = 'builder';
+      state.builderStep = Math.min(8, Math.max(1, step));
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderBuilderScreen() {
+      const step = state.builderStep;
+      const stepCode = step === 8 ? '08' : `0${step}`;
+      const stepTotal = step === 8 ? '/ 08' : '/ 07';
+
+      const badgeHtml = `
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#EEDADF] text-xs font-semibold text-[#221A1D]">
+          <span>💍</span>
+          <span>Anniversary</span>
+        </div>
+      `;
+
+      const backAction =
+        step === 1
+          ? `goToBuilderStep(1)`
+          : step === 8
+          ? `goToBuilderStep(7)`
+          : `goToBuilderStep(${step - 1})`;
+
+      let bodyHtml = '';
+      if (step === 1) bodyHtml = renderStep01();
+      else if (step === 2) bodyHtml = renderStep02();
+      else if (step === 3) bodyHtml = renderStep03();
+      else if (step === 4) bodyHtml = renderStep04();
+      else if (step === 5) bodyHtml = renderStep05();
+      else if (step === 6) bodyHtml = renderStep06();
+      else if (step === 7) bodyHtml = renderStep07Summary();
+      else if (step === 8) bodyHtml = renderStep08Pin();
+
+      return `
+        ${renderTopBar({
+          showBack: step > 1,
+          backAction,
+          centerBadge: badgeHtml,
+          showCheckoutShortcut: true,
+        })}
+
+        <main class="flex-1 px-5 pt-4 pb-10">
+          <!-- Step Indicator -->
+          <div class="flex items-baseline gap-2 mb-1">
+            <span class="text-3xl font-extrabold tracking-tight text-[#7A2E3F] tabular-nums">${stepCode}</span>
+            <span class="text-sm font-semibold text-[#9B858C] tabular-nums">${stepTotal}</span>
+          </div>
+
+          ${bodyHtml}
+        </main>
+      `;
+    }
+
+    /* --- Step 01/07: The two of you --- */
+    function renderStep01() {
+      const pName = state.partnerName || 'Ananya';
+      const sName = state.senderName || 'Rahul';
+      const canBegin = state.partnerName.trim().length > 0 && state.senderName.trim().length > 0;
+
+      return `
+        <h1 class="font-serif-display text-3xl font-bold text-[#221A1D] tracking-tight mb-2">
+          The two of you
+        </h1>
+        <p class="text-sm text-[#6E5E63] leading-relaxed mb-6">
+          A private page they'll open again on every anniversary.
+        </p>
+
+        <div class="space-y-4">
+          <div class="bg-white rounded-2xl border border-[#EEDADF] p-4 shadow-2xs">
+            <label class="block text-xs font-bold text-[#8E3B4E] mb-2">Your partner's name</label>
+            <input
+              type="text"
+              value="${escapeHtml(state.partnerName)}"
+              placeholder="e.g. Ananya"
+              oninput="updateField('partnerName', this.value)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF4F1]/70 border border-[#EEDADF] text-[#221A1D] font-medium text-sm focus:outline-none focus:border-[#7A2E3F]"
+            />
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#EEDADF] p-4 shadow-2xs">
+            <label class="block text-xs font-bold text-[#8E3B4E] mb-2">Your name</label>
+            <input
+              type="text"
+              value="${escapeHtml(state.senderName)}"
+              placeholder="e.g. Rahul"
+              oninput="updateField('senderName', this.value)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF4F1]/70 border border-[#EEDADF] text-[#221A1D] font-medium text-sm focus:outline-none focus:border-[#7A2E3F]"
+            />
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#EEDADF] p-4 shadow-2xs">
+            <label class="block text-xs font-bold text-[#8E3B4E] mb-2">
+              The first thing they read <span class="font-normal text-[#8D7B81]">(inside the heart, optional)</span>
+            </label>
+            <input
+              type="text"
+              value="${escapeHtml(state.firstMessage)}"
+              placeholder="e.g. Five years ago today, I got lucky."
+              oninput="updateField('firstMessage', this.value)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF4F1]/70 border border-[#EEDADF] text-[#221A1D] text-sm focus:outline-none focus:border-[#7A2E3F]"
+            />
+          </div>
+        </div>
+
+        <div class="mt-7 text-center">
+          <p class="font-handwriting text-2xl text-[#8A394C] mb-4">
+            From ${escapeHtml(sName)}, for ${escapeHtml(pName)}
+          </p>
+          <button
+            type="button"
+            onclick="submitStep01()"
+            class="w-full py-3.5 px-6 rounded-2xl font-bold text-white text-base shadow-md transition active:scale-[0.99] flex items-center justify-center gap-2 ${
+              canBegin ? 'bg-[#7A2E3F] hover:bg-[#642332]' : 'bg-[#B98B95] cursor-not-allowed'
+            }"
+          >
+            <span>Begin</span>
+            <span>→</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function submitStep01() {
+      if (!state.partnerName.trim() || !state.senderName.trim()) {
+        showToast('Please enter both your name and your partner’s name.', 'error');
+        return;
+      }
+      SoundEngine.playStepAdvance();
+      goToBuilderStep(2);
+    }
+
+    /* --- Step 02/07: Your special dates --- */
+    function renderStep02() {
+      const stats = getAnniversaryStats(state.anniversaryDate, state.firstMetDate);
+
+      return `
+        <h1 class="font-serif-display text-3xl font-bold text-[#221A1D] tracking-tight mb-2">
+          Your special dates
+        </h1>
+        <p class="text-sm text-[#6E5E63] leading-relaxed mb-6">
+          The anniversary date powers a live counter that keeps ticking, every year after this one.
+        </p>
+
+        <div class="space-y-4">
+          <div class="bg-white rounded-2xl border border-[#EEDADF] p-4 shadow-2xs">
+            <label class="block text-xs font-bold text-[#8E3B4E] mb-2">Your anniversary date</label>
+            <input
+              type="date"
+              value="${escapeHtml(state.anniversaryDate)}"
+              onchange="updateField('anniversaryDate', this.value)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF4F1]/70 border border-[#EEDADF] text-[#221A1D] font-medium text-sm focus:outline-none focus:border-[#7A2E3F]"
+            />
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#EEDADF] p-4 shadow-2xs">
+            <label class="block text-xs font-bold text-[#8E3B4E] mb-2">
+              The day you first met <span class="font-normal text-[#8D7B81]">(optional)</span>
+            </label>
+            <input
+              type="date"
+              value="${escapeHtml(state.firstMetDate)}"
+              onchange="updateField('firstMetDate', this.value)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF4F1]/70 border border-[#EEDADF] text-[#221A1D] font-medium text-sm focus:outline-none focus:border-[#7A2E3F]"
+            />
+          </div>
+
+          <!-- Live Anniversary Calculation Card -->
+          <div class="rounded-2xl bg-[#F9ECEB] border border-[#ECCFD2] p-5 text-center">
+            <div class="font-serif-display text-2xl font-bold text-[#7A2E3F]">
+              ${stats.ordinal} anniversary
+            </div>
+            <div class="text-xs sm:text-sm font-medium text-[#6E5E63] mt-1 tabular-nums">
+              ${stats.years} ${stats.years === 1 ? 'year' : 'years'} together · ${stats.totalDays.toLocaleString()} days so far
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-7">
+          <button
+            type="button"
+            onclick="SoundEngine.playStepAdvance(); goToBuilderStep(3);"
+            class="w-full py-3.5 px-6 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-base shadow-md transition active:scale-[0.99] flex items-center justify-center gap-2"
+          >
+            <span>Continue</span>
+            <span>→</span>
+          </button>
+        </div>
+      `;
+    }
+
+    /* --- Step 03/07: Add your photos (optional) + Then and now --- */
+    function renderStep03() {
+      const pName = escapeHtml(state.partnerName || 'Ananya');
+      const tn = state.thenNow;
+
+      const photosHtml = state.photos
+        .map(
+          (ph, idx) => `
+          <div class="relative rounded-2xl bg-white border border-[#EEDADF] p-2.5 flex items-center gap-3 shadow-2xs">
+            <img
+              src="${ph.dataUrl}"
+              alt="Memory ${idx + 1}"
+              onerror="this.src='https://placehold.co/120x120/FAF4F1/7A2E3F?text=Photo'"
+              class="w-16 h-16 rounded-xl object-cover shrink-0 border border-[#EEDADF]"
+            />
+            <div class="flex-1 min-w-0">
+              <input
+                type="text"
+                value="${escapeHtml(ph.caption || '')}"
+                placeholder="Caption, e.g. Goa trip"
+                oninput="updateMemoryCaption(${idx}, this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF4F1] border border-[#EEDADF] text-xs font-medium text-[#221A1D] focus:outline-none focus:border-[#7A2E3F]"
+              />
+              <div class="text-[11px] text-[#8D7B81] mt-1">Memory #${idx + 1}</div>
+            </div>
+            <button
+              type="button"
+              onclick="removeMemoryPhoto(${idx})"
+              class="w-7 h-7 rounded-full bg-[#FDECEF] text-[#7A2E3F] font-bold text-xs flex items-center justify-center hover:bg-[#FAD7DF]"
+              title="Remove photo"
+            >
+              ✕
+            </button>
+          </div>
+        `
+        )
+        .join('');
+
+      return `
+        <h1 class="font-serif-display text-3xl font-bold text-[#221A1D] tracking-tight mb-2">
+          Add your photos <span class="font-sans text-lg font-semibold text-[#8D7B81]">(optional)</span>
+        </h1>
+        <p class="text-sm text-[#6E5E63] leading-relaxed mb-5">
+          Up to 8 memories from your years together. They become a photo deck, and one of them a puzzle.
+        </p>
+
+        <!-- Upload Box -->
+        <label class="block cursor-pointer rounded-2xl bg-white border-2 border-dashed border-[#E6C7D0] hover:border-[#7A2E3F] p-5 text-center transition mb-4">
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            onchange="handleMemoryPhotosUpload(this)"
+            class="hidden"
+          />
+          <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-[#F9ECEB] text-[#7A2E3F] flex items-center justify-center text-lg">
+            🖼️
+          </div>
+          <div class="text-sm font-bold text-[#221A1D]">
+            Tap to add photos (${state.photos.length}/8)
+          </div>
+          <div class="text-xs text-[#8D7B81] mt-0.5">JPG or PNG, auto-optimized for browser storage</div>
+        </label>
+
+        ${photosHtml ? `<div class="space-y-2.5 mb-6">${photosHtml}</div>` : ''}
+
+        <!-- Then and Now Card -->
+        <div class="bg-white rounded-3xl border border-[#EEDADF] p-4 shadow-2xs mb-6">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="font-serif-display text-xl font-bold text-[#221A1D]">Then and now</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#F9ECEB] text-[11px] font-bold text-[#7A2E3F]">Optional</span>
+          </div>
+          <p class="text-xs text-[#6E5E63] mb-3">
+            Add one old photo of you two and one recent photo. ${pName} slides between them to see how far you've come.
+          </p>
+
+          <!-- Mini Preview Box -->
+          <div class="relative h-36 rounded-2xl overflow-hidden border border-[#EEDADF] bg-[#F5E8E6] mb-4 flex items-center justify-center">
+            ${
+              tn.oldPhoto && tn.recentPhoto
+                ? `
+                  <img src="${tn.recentPhoto}" class="absolute inset-0 w-full h-full object-cover" alt="Now preview" />
+                  <img src="${tn.oldPhoto}" style="clip-path: inset(0 50% 0 0);" class="absolute inset-0 w-full h-full object-cover" alt="Then preview" />
+                  <div class="absolute inset-y-0 left-1/2 w-0.5 bg-white shadow"></div>
+                  <div class="relative z-10 w-8 h-8 rounded-full bg-white shadow-md flex items-center justify-center text-xs font-extrabold text-[#7A2E3F]">&lt;&gt;</div>
+                `
+                : `
+                  <div class="grid grid-cols-2 w-full h-full">
+                    <div class="bg-[#EED9D6] flex flex-col items-center justify-center p-2">
+                      ${tn.oldPhoto ? `<img src="${tn.oldPhoto}" class="w-full h-full object-cover" alt="Old" />` : `<span class="text-[11px] font-bold text-[#6E5E63] mb-1">Then</span><div class="w-10 h-10 rounded-full bg-[#D9C2BF]"></div>`}
+                    </div>
+                    <div class="bg-[#E4C5C8] flex flex-col items-center justify-center p-2">
+                      ${tn.recentPhoto ? `<img src="${tn.recentPhoto}" class="w-full h-full object-cover" alt="Now" />` : `<span class="text-[11px] font-bold text-[#6E5E63] mb-1">Now</span><div class="w-10 h-10 rounded-full bg-[#CFA8AC]"></div>`}
+                    </div>
+                  </div>
+                  <div class="absolute z-10 w-8 h-8 rounded-full bg-white shadow-md flex items-center justify-center text-xs font-extrabold text-[#7A2E3F]">&lt;&gt;</div>
+                `
+            }
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-3">
+            <!-- 1. Old photo -->
+            <div>
+              <div class="text-xs font-bold text-[#221A1D] mb-1.5">1. An old photo</div>
+              <label class="relative block h-28 rounded-2xl border border-dashed border-[#E2C3CC] bg-[#FAF4F1] overflow-hidden cursor-pointer flex flex-col items-center justify-center text-center">
+                <input type="file" accept="image/*" onchange="handleThenNowUpload('oldPhoto', this)" class="hidden" />
+                ${
+                  tn.oldPhoto
+                    ? `<img src="${tn.oldPhoto}" class="w-full h-full object-cover" alt="Old photo" />
+                       <button type="button" onclick="event.preventDefault(); event.stopPropagation(); clearThenNowPhoto('oldPhoto');" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/65 text-white text-xs font-bold">✕</button>`
+                    : `<span class="text-lg mb-1">🖼️+</span><span class="text-[11px] font-semibold text-[#6E5E63]">Tap to add</span>`
+                }
+              </label>
+            </div>
+
+            <!-- 2. Recent photo -->
+            <div>
+              <div class="text-xs font-bold text-[#221A1D] mb-1.5">2. A recent photo</div>
+              <label class="relative block h-28 rounded-2xl border border-dashed border-[#E2C3CC] bg-[#FAF4F1] overflow-hidden cursor-pointer flex flex-col items-center justify-center text-center">
+                <input type="file" accept="image/*" onchange="handleThenNowUpload('recentPhoto', this)" class="hidden" />
+                ${
+                  tn.recentPhoto
+                    ? `<img src="${tn.recentPhoto}" class="w-full h-full object-cover" alt="Recent photo" />
+                       <button type="button" onclick="event.preventDefault(); event.stopPropagation(); clearThenNowPhoto('recentPhoto');" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/65 text-white text-xs font-bold">✕</button>`
+                    : `<span class="text-lg mb-1">🖼️+</span><span class="text-[11px] font-semibold text-[#6E5E63]">Tap to add</span>`
+                }
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-[#6E5E63] mb-1">When was it taken?</label>
+              <input
+                type="text"
+                value="${escapeHtml(tn.oldDate)}"
+                placeholder="March 2021"
+                oninput="updateThenNowField('oldDate', this.value)"
+                class="w-full px-3 py-2 rounded-xl bg-[#FAF4F1] border border-[#EEDADF] text-xs font-medium text-[#221A1D]"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#6E5E63] mb-1">When was it taken?</label>
+              <input
+                type="text"
+                value="${escapeHtml(tn.recentDate)}"
+                placeholder="Today"
+                oninput="updateThenNowField('recentDate', this.value)"
+                class="w-full px-3 py-2 rounded-xl bg-[#FAF4F1] border border-[#EEDADF] text-xs font-medium text-[#221A1D]"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-[#6E5E63] mb-1">A short caption (optional)</label>
+              <input
+                type="text"
+                value="${escapeHtml(tn.oldCaption)}"
+                placeholder="Our first trip"
+                oninput="updateThenNowField('oldCaption', this.value)"
+                class="w-full px-3 py-2 rounded-xl bg-[#FAF4F1] border border-[#EEDADF] text-xs font-medium text-[#221A1D]"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#6E5E63] mb-1">A short caption (optional)</label>
+              <input
+                type="text"
+                value="${escapeHtml(tn.recentCaption)}"
+                placeholder="Still us"
+                oninput="updateThenNowField('recentCaption', this.value)"
+                class="w-full px-3 py-2 rounded-xl bg-[#FAF4F1] border border-[#EEDADF] text-xs font-medium text-[#221A1D]"
+              />
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="SoundEngine.playStepAdvance(); goToBuilderStep(4);"
+          class="w-full py-3.5 px-6 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-base shadow-md transition active:scale-[0.99] flex items-center justify-center gap-2"
+        >
+          <span>Continue</span>
+          <span>→</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="SoundEngine.playTap(); goToBuilderStep(4);"
+          class="w-full mt-3 py-2 text-xs font-semibold text-[#8D7B81] hover:text-[#7A2E3F] transition"
+        >
+          Skip photos for now
+        </button>
+      `;
+    }
+
+    async function handleMemoryPhotosUpload(input) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+
+      const remainingSlots = 8 - state.photos.length;
+      if (remainingSlots <= 0) {
+        showToast('Maximum 8 memory photos allowed.', 'error');
+        return;
+      }
+
+      const toProcess = files.slice(0, remainingSlots);
+      for (const file of toProcess) {
+        try {
+          const dataUrl = await readImageCompressed(file, 850, 0.76);
+          state.photos.push({
+            id: Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            dataUrl,
+            caption: '',
+            dateLabel: '',
+          });
+        } catch (e) {
+          showToast(e.message, 'error');
+        }
+      }
+      saveState();
+      render();
+      showToast(`Added ${toProcess.length} photo(s).`, 'success');
+    }
+
+    function updateMemoryCaption(index, value) {
+      if (state.photos[index]) {
+        state.photos[index].caption = value;
+        saveState();
+      }
+    }
+
+    function removeMemoryPhoto(index) {
+      state.photos.splice(index, 1);
+      saveState();
+      render();
+    }
+
+    async function handleThenNowUpload(key, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await readImageCompressed(file, 850, 0.76);
+        state.thenNow[key] = dataUrl;
+        saveState();
+        render();
+        showToast('Then & Now photo updated!', 'success');
+      } catch (e) {
+        showToast(e.message, 'error');
+      }
+    }
+
+    function clearThenNowPhoto(key) {
+      state.thenNow[key] = '';
+      saveState();
+      render();
+    }
+
+    function updateThenNowField(key, value) {
+      state.thenNow[key] = value;
+      saveState();
+    }
+
+    /* --- Step 04/07: Write from your heart --- */
+    function renderStep04() {
+      const pName = escapeHtml(state.partnerName || 'Ananya');
+
+      const reasonSlotsHtml = Array.from({ length: 5 }).map((_, idx) => {
+        const val = state.reasons[idx] || '';
+        const hasVal = val.trim().length > 0;
+        return `
+          <div class="flex items-center gap-2.5 bg-white rounded-2xl border ${
+            hasVal ? 'border-[#E6B8C3]' : 'border-[#EEDADF]'
+          } px-3.5 py-2.5 shadow-2xs">
+            <span class="text-base ${hasVal ? 'text-[#C83755]' : 'text-[#D6C3C8]'}">♥</span>
+            <input
+              type="text"
+              value="${escapeHtml(val)}"
+              placeholder="e.g. Why you still choose ${pName}..."
+              oninput="updateReasonAt(${idx}, this.value)"
+              class="flex-1 bg-transparent text-xs sm:text-sm text-[#221A1D] placeholder-[#A8969C] focus:outline-none"
+            />
+            ${
+              hasVal
+                ? `<button type="button" onclick="clearReasonAt(${idx})" class="text-xs text-[#9B858C] hover:text-[#7A2E3F] px-1">✕</button>`
+                : ''
+            }
+          </div>
+        `;
+      }).join('');
+
+      const presetSparksHtml = PRESET_REASONS.map((spark) => {
+        const alreadyAdded = state.reasons.some((r) => r.trim().toLowerCase() === spark.toLowerCase());
+        return `
+          <button
+            type="button"
+            onclick="togglePresetReason('${escapeHtml(spark.replace(/'/g, "\\'"))}')"
+            class="w-full py-2.5 px-4 rounded-2xl border text-xs sm:text-sm font-medium transition text-center ${
+              alreadyAdded
+                ? 'bg-[#FCE8ED] border-[#7A2E3F] text-[#7A2E3F] font-semibold'
+                : 'bg-white border-[#EEDADF] text-[#4A3B40] hover:border-[#C89AA6]'
+            }"
+          >
+            ${alreadyAdded ? '✓ ' : '+ '}${escapeHtml(spark)}
+          </button>
+        `;
+      }).join('');
+
+      const starterChipsHtml = LETTER_STARTERS.map((starter) => {
+        return `
+          <button
+            type="button"
+            onclick="applyLetterStarter('${escapeHtml(starter.replace(/'/g, "\\'"))}')"
+            class="text-left p-3 rounded-2xl bg-white border border-[#EEDADF] hover:border-[#7A2E3F] transition group"
+          >
+            <span class="inline-block text-xs font-bold text-[#7A2E3F] mr-1">+</span>
+            <span class="text-xs font-medium text-[#3B2E33] group-hover:text-[#7A2E3F]">${escapeHtml(starter)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const letterLen = (state.letter || '').length;
+
+      return `
+        <h1 class="font-serif-display text-3xl font-bold text-[#221A1D] tracking-tight mb-2">
+          Write from your heart
+        </h1>
+        <p class="text-sm text-[#6E5E63] leading-relaxed mb-6">
+          Up to five reasons, then your letter. ${pName} reads every word.
+        </p>
+
+        <!-- Reasons Section -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-[#7A2E3F]">
+              Why you still choose them (up to 5)
+            </h2>
+            <span class="text-xs font-bold text-[#6E5E63] tabular-nums">
+              ${state.reasons.filter((r) => r.trim()).length}/5
+            </span>
+          </div>
+
+          <div class="space-y-2.5 mb-4">
+            ${reasonSlotsHtml}
+          </div>
+
+          <div class="text-[11px] font-bold tracking-widest uppercase text-center text-[#8D7B81] mb-2.5">
+            NEED A SPARK? TAP TO USE
+          </div>
+
+          <div class="space-y-2">
+            ${presetSparksHtml}
+          </div>
+        </div>
+
+        <!-- Letter Section -->
+        <div class="bg-white rounded-3xl border border-[#EEDADF] p-4 shadow-2xs mb-6">
+          <h2 class="font-serif-display text-xl font-bold text-[#221A1D] mb-3">Your letter</h2>
+
+          <div class="grid grid-cols-1 gap-2 mb-3">
+            ${starterChipsHtml}
+          </div>
+
+          <textarea
+            id="heart-letter-textarea"
+            rows="5"
+            maxlength="1000"
+            placeholder="My love, write your anniversary letter here..."
+            oninput="updateLetterText(this.value)"
+            class="w-full p-3.5 rounded-2xl bg-[#FAF4F1] border border-[#EEDADF] text-sm text-[#221A1D] leading-relaxed focus:outline-none focus:border-[#7A2E3F]"
+          >${escapeHtml(state.letter)}</textarea>
+
+          <div class="flex items-center justify-between mt-2 text-xs text-[#6E5E63]">
+            <span class="font-handwriting text-base text-[#8A394C]">Keep going, this is beautiful</span>
+            <span id="letter-char-count" class="font-semibold tabular-nums">${letterLen} / 1000</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="SoundEngine.playStepAdvance(); goToBuilderStep(5);"
+          class="w-full py-3.5 px-6 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-base shadow-md transition active:scale-[0.99] flex items-center justify-center gap-2"
+        >
+          <span>Continue</span>
+          <span>→</span>
+        </button>
+      `;
+    }
+
+    function updateReasonAt(idx, val) {
+      state.reasons[idx] = val;
+      saveState();
+    }
+
+    function clearReasonAt(idx) {
+      state.reasons.splice(idx, 1);
+      saveState();
+      render();
+    }
+
+    function togglePresetReason(spark) {
+      SoundEngine.playTap();
+      const idx = state.reasons.findIndex((r) => r.trim().toLowerCase() === spark.toLowerCase());
+      if (idx >= 0) {
+        state.reasons.splice(idx, 1);
+        saveState();
+        render();
+        return;
+      }
+      const emptyIdx = state.reasons.findIndex((r) => !r.trim());
+      if (emptyIdx >= 0) {
+        state.reasons[emptyIdx] = spark;
+      } else if (state.reasons.length < 5) {
+        state.reasons.push(spark);
+      } else {
+        showToast('You can add up to 5 reasons. Remove one to add another.', 'error');
+        return;
+      }
+      saveState();
+      render();
+    }
+
+    function applyLetterStarter(starter) {
+      SoundEngine.playTap();
+      const current = (state.letter || '').trim();
+      if (!current) {
+        state.letter = starter;
+      } else if (!current.includes(starter)) {
+        state.letter = `${current}\n\n${starter}`;
+      }
+      saveState();
+      render();
+    }
+
+    function updateLetterText(val) {
+      state.letter = val.slice(0, 1000);
+      saveState();
+      const counter = document.getElementById('letter-char-count');
+      if (counter) counter.textContent = `${state.letter.length} / 1000`;
+    }
+
+    /* --- Step 05/07: Say it out loud (optional, up to 45s microphone recording) --- */
+    function renderStep05() {
+      const pName = escapeHtml(state.partnerName || 'Ananya');
+      const hasVoice = Boolean(state.voiceNote && state.voiceNote.audioDataUrl);
+
+      const barsHtml = Array.from({ length: 12 }).map((_, i) => {
+        const active = isRecording;
+        const hClass = active ? (i % 2 === 0 ? 'h-5 animate-pulse' : 'h-3 animate-bounce') : 'h-2.5';
+        return `<span class="w-2 rounded-sm ${active ? 'bg-[#C83755]' : 'bg-[#DFC7CE]'} ${hClass} transition-all"></span>`;
+      }).join('');
+
+      return `
+        <h1 class="font-serif-display text-3xl font-bold text-[#221A1D] tracking-tight mb-2">
+          Say it out loud
+        </h1>
+        <p class="text-sm text-[#6E5E63] leading-relaxed mb-6">
+          Optional, up to 45 seconds. ${pName} hears it right under your letter.
+        </p>
+
+        <div class="bg-white rounded-3xl border border-[#EEDADF] p-5 shadow-2xs mb-6">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            ${
+              !isRecording
+                ? `<button
+                    type="button"
+                    onclick="startVoiceRecording()"
+                    class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-sm shadow-sm active:scale-95 transition"
+                  >
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#FF6B8B]"></span>
+                    <span>${hasVoice ? 'Record again' : 'Record'}</span>
+                  </button>`
+                : `<button
+                    type="button"
+                    onclick="stopVoiceRecording()"
+                    class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#B92538] hover:bg-[#9C1D2D] text-white font-bold text-sm shadow-sm active:scale-95 transition"
+                  >
+                    <span class="w-2.5 h-2.5 rounded-sm bg-white"></span>
+                    <span>Stop</span>
+                  </button>`
+            }
+
+            <div class="flex items-center gap-1.5">
+              ${barsHtml}
+            </div>
+
+            <span id="rec-live-timer" class="text-xs font-bold text-[#6E5E63] tabular-nums">
+              ${isRecording ? formatSec(recordingElapsedSec) : 'up to 45s'}
+            </span>
+          </div>
+
+          ${
+            isRecording
+              ? `<p class="text-xs font-semibold text-[#B92538] text-center">Recording... tap Stop when you are done.</p>`
+              : hasVoice
+              ? `<div class="mt-3 p-3.5 rounded-2xl bg-[#FAF4F1] border border-[#EEDADF] space-y-2.5">
+                   <div class="flex items-center justify-between">
+                     <span class="text-xs font-bold text-[#7A2E3F]">✓ Recorded voice note (${formatSec(state.voiceNote.durationSec)})</span>
+                     <button type="button" onclick="deleteVoiceNote()" class="text-xs font-semibold text-[#9E2A3B] hover:underline">Delete</button>
+                   </div>
+                   <audio controls src="${state.voiceNote.audioDataUrl}" class="w-full h-9"></audio>
+                 </div>`
+              : `<p class="text-xs text-[#8D7B81] text-center">
+                   Nothing is recorded until you tap Record, and you can delete it any time.
+                 </p>`
+          }
+
+          ${
+            micErrorMessage
+              ? `<div class="mt-3 p-3 rounded-xl bg-[#FDECEF] border border-[#F5C2CE] text-xs font-medium text-[#7A2E3F]">
+                   ${escapeHtml(micErrorMessage)}
+                 </div>`
+              : ''
+          }
+        </div>
+
+        <button
+          type="button"
+          onclick="if(isRecording) stopVoiceRecording(); SoundEngine.playStepAdvance(); goToBuilderStep(6);"
+          class="w-full py-3.5 px-6 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-base shadow-md transition active:scale-[0.99] flex items-center justify-center gap-2"
+        >
+          <span>Continue</span>
+          <span>→</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="if(isRecording) stopVoiceRecording(); deleteVoiceNote(); goToBuilderStep(6);"
+          class="w-full mt-3 py-2 text-xs font-semibold text-[#8D7B81] hover:text-[#7A2E3F] transition"
+        >
+          Skip the voice note
+        </button>
+      `;
+    }
+
+    /* --- Step 06/07: Promises for the year ahead --- */
+    function renderStep06() {
+      const selectedCount = state.promises.length;
+
+      const chipsHtml = PRESET_PROMISES.map((promiseText) => {
+        const active = state.promises.includes(promiseText);
+        return `
+          <button
+            type="button"
+            onclick="togglePromiseChip('${escapeHtml(promiseText.replace(/'/g, "\\'"))}')"
+            class="w-full py-2.5 px-4 rounded-2xl border text-xs sm:text-sm font-medium transition ${
+              active
+                ? 'bg-[#FCE8ED] border-[#7A2E3F] text-[#7A2E3F] font-bold shadow-2xs'
+                : 'bg-white border-[#EEDADF] text-[#3B2E33] hover:border-[#C89AA6]'
+            }"
+          >
+            ${active ? '♥ ' : ''}${escapeHtml(promiseText)}
+          </button>
+        `;
+      }).join('');
+
+      // Any custom promises not in PRESET_PROMISES
+      const customPromises = state.promises.filter((p) => !PRESET_PROMISES.includes(p));
+
+      return `
+        <h1 class="font-serif-display text-3xl font-bold text-[#221A1D] tracking-tight mb-2">
+          Promises for the year ahead
+        </h1>
+        <p class="text-sm text-[#6E5E63] leading-relaxed mb-5">
+          Your promises — pick up to 5, or write your own. They tick each one they want kept.
+        </p>
+
+        <div class="space-y-2 mb-4">
+          ${chipsHtml}
+        </div>
+
+        <div class="text-xs font-bold text-center text-[#7A2E3F] mb-4 tabular-nums">
+          Pick up to 5 (${selectedCount}/5 selected)
+        </div>
+
+        <!-- Custom Promise Box -->
+        <div class="bg-white rounded-2xl border border-[#EEDADF] p-4 shadow-2xs mb-4">
+          <label class="block text-xs font-bold text-[#8E3B4E] mb-2">Write your own promise</label>
+          <div class="flex items-center gap-2">
+            <input
+              id="custom-promise-input"
+              type="text"
+              placeholder="e.g. I will plan our next trip"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomPromise();}"
+              class="flex-1 px-3 py-2.5 rounded-xl bg-[#FAF4F1] border border-[#EEDADF] text-xs sm:text-sm text-[#221A1D] focus:outline-none focus:border-[#7A2E3F]"
+            />
+            <button
+              type="button"
+              onclick="addCustomPromise()"
+              class="px-4 py-2.5 rounded-xl bg-white border border-[#EEDADF] hover:border-[#7A2E3F] text-xs sm:text-sm font-bold text-[#221A1D] active:scale-95 transition"
+            >
+              Add
+            </button>
+          </div>
+
+          ${
+            customPromises.length > 0
+              ? `<div class="mt-3 flex flex-wrap gap-1.5">
+                   ${customPromises
+                     .map(
+                       (cp) => `
+                       <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FCE8ED] text-[#7A2E3F] text-xs font-semibold">
+                         <span>${escapeHtml(cp)}</span>
+                         <button type="button" onclick="togglePromiseChip('${escapeHtml(cp.replace(/'/g, "\\'"))}')" class="font-bold">✕</button>
+                       </span>
+                     `
+                     )
+                     .join('')}
+                 </div>`
+              : ''
+          }
+        </div>
+
+        <button
+          type="button"
+          onclick="SoundEngine.playStepAdvance(); goToBuilderStep(7);"
+          class="w-full py-3.5 px-6 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-base shadow-md transition active:scale-[0.99] flex items-center justify-center gap-2"
+        >
+          <span>Continue</span>
+          <span>→</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="state.promises = []; saveState(); goToBuilderStep(7);"
+          class="w-full mt-3 py-2 text-xs font-semibold text-[#8D7B81] hover:text-[#7A2E3F] transition"
+        >
+          Skip the promises
+        </button>
+      `;
+    }
+
+    function togglePromiseChip(text) {
+      SoundEngine.playTap();
+      const idx = state.promises.indexOf(text);
+      if (idx >= 0) {
+        state.promises.splice(idx, 1);
+      } else {
+        if (state.promises.length >= 5) {
+          showToast('You can pick up to 5 promises.', 'error');
+          return;
+        }
+        state.promises.push(text);
+      }
+      saveState();
+      render();
+    }
+
+    function addCustomPromise() {
+      const input = document.getElementById('custom-promise-input');
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) return;
+      if (state.promises.length >= 5) {
+        showToast('You already picked 5 promises. Remove one to add another.', 'error');
+        return;
+      }
+      if (!state.promises.includes(val)) {
+        state.promises.push(val);
+        saveState();
+        SoundEngine.playTap();
+        render();
+      }
+    }
+
+    /* --- Step 07/07: It is ready (Summary) --- */
+    function renderStep07Summary() {
+      const pName = escapeHtml(state.partnerName || 'Ananya');
+      const sName = escapeHtml(state.senderName || 'Rahul');
+      const stats = getAnniversaryStats(state.anniversaryDate, state.firstMetDate);
+      const hasThenNow = Boolean(state.thenNow.oldPhoto || state.thenNow.recentPhoto) ? 'Yes' : 'No';
+      const reasonsCount = state.reasons.filter((r) => r.trim()).length;
+      const letterChars = (state.letter || '').length;
+      const hasVoice = Boolean(state.voiceNote && state.voiceNote.audioDataUrl) ? 'Yes' : 'No';
+      const promisesCount = state.promises.length;
+
+      const rows = [
+        ['For', pName],
+        ['From', sName],
+        ['Together since', stats.formattedDate],
+        ['Photos', String(state.photos.length)],
+        ['Then and now', hasThenNow],
+        ['Reasons', String(reasonsCount)],
+        ['Letter', `${letterChars} characters`],
+        ['Voice note', hasVoice],
+        ['Promises', String(promisesCount)],
+      ];
+
+      return `
+        <h1 class="font-serif-display text-3xl font-bold text-[#221A1D] tracking-tight mb-2">
+          It is ready
+        </h1>
+        <p class="text-sm text-[#6E5E63] leading-relaxed mb-6">
+          Walk through it yourself first. This is exactly what ${pName} will see.
+        </p>
+
+        <div class="bg-white rounded-3xl border border-[#EEDADF] divide-y divide-[#F4E7EB] shadow-2xs mb-7 overflow-hidden">
+          ${rows
+            .map(
+              ([label, value]) => `
+              <div class="px-5 py-3.5 flex items-center justify-between text-sm">
+                <span class="text-[#6E5E63] font-medium">${label}</span>
+                <span class="font-bold text-[#221A1D] tabular-nums">${escapeHtml(value)}</span>
+              </div>
+            `
+            )
+            .join('')}
+        </div>
+
+        <button
+          type="button"
+          onclick="SoundEngine.playStepAdvance(); goToBuilderStep(8);"
+          class="w-full py-3.5 px-6 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-base shadow-md transition active:scale-[0.99] flex items-center justify-center gap-2"
+        >
+          <span>See what you made</span>
+          <span>→</span>
+        </button>
+      `;
+    }
+
+    /* --- Step 08/08: Lock your gift (PIN setup) --- */
+    let hidePinDigitsInBuilder = false;
+
+    function renderStep08Pin() {
+      const pName = escapeHtml(state.partnerName || 'Ananya');
+      const len = state.pinLength === 6 ? 6 : 4;
+      const digits = Array.from({ length: len }, (_, i) => state.pin[i] || '');
+      const isComplete = digits.every((d) => /\d/.test(d));
+
+      const boxesHtml = digits
+        .map((d, idx) => {
+          const displayVal = hidePinDigitsInBuilder && d ? '•' : d;
+          return `
+            <input
+              id="builder-pin-${idx}"
+              type="tel"
+              inputmode="numeric"
+              maxlength="1"
+              value="${escapeHtml(displayVal)}"
+              onfocus="this.select()"
+              oninput="handleBuilderPinInput(${idx}, this.value)"
+              onkeydown="handleBuilderPinKeydown(event, ${idx})"
+              class="w-12 h-14 sm:w-14 sm:h-16 rounded-2xl border-2 ${
+                d ? 'border-[#7A2E3F] bg-[#FFF8F9]' : 'border-[#E5CBD2] bg-white'
+              } text-center text-xl font-extrabold text-[#221A1D] focus:outline-none focus:border-[#7A2E3F] transition"
+            />
+          `;
+        })
+        .join('');
+
+      return `
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${
+          isComplete ? 'bg-[#E9F7EF] text-[#1E6B42]' : 'bg-[#FDECEF] text-[#7A2E3F]'
+        } text-xs font-bold mb-2">
+          <span>${isComplete ? '🔒' : '🔓'}</span>
+          <span>${isComplete ? 'Locked' : 'Not locked yet'}</span>
+        </div>
+
+        <h1 class="font-serif-display text-3xl font-bold text-[#221A1D] tracking-tight mb-1">
+          Lock your gift
+        </h1>
+        <p class="text-sm text-[#6E5E63] mb-5">
+          Only ${pName} can open it, with this PIN.
+        </p>
+
+        <div class="bg-white rounded-3xl border border-[#EEDADF] p-4 shadow-2xs mb-4">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-[#8E3B4E]">Gift PIN</span>
+            <div class="flex rounded-xl bg-[#FAF4F1] p-1 border border-[#EEDADF]">
+              <button
+                type="button"
+                onclick="setPinLength(4)"
+                class="px-3 py-1 rounded-lg text-xs font-bold transition ${
+                  len === 4 ? 'bg-[#7A2E3F] text-white' : 'text-[#6E5E63]'
+                }"
+              >
+                4 digits
+              </button>
+              <button
+                type="button"
+                onclick="setPinLength(6)"
+                class="px-3 py-1 rounded-lg text-xs font-bold transition ${
+                  len === 6 ? 'bg-[#7A2E3F] text-white' : 'text-[#6E5E63]'
+                }"
+              >
+                6 digits
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-2 my-3">
+            ${boxesHtml}
+          </div>
+
+          <div class="flex items-center justify-between mt-2">
+            <button
+              type="button"
+              onclick="hidePinDigitsInBuilder = !hidePinDigitsInBuilder; render();"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF4F1] border border-[#EEDADF] text-xs font-bold text-[#6E5E63] hover:text-[#7A2E3F]"
+            >
+              <span>${hidePinDigitsInBuilder ? '👁' : '🙈'}</span>
+              <span>${hidePinDigitsInBuilder ? 'Show' : 'Hide'}</span>
+            </button>
+            <span class="text-[11px] text-[#8D7B81]">Easy to remember. Want more security? Pick 6.</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#EEDADF] p-4 shadow-2xs mb-4">
+          <label class="block text-xs font-bold text-[#8E3B4E] mb-2">
+            Hint for ${pName} <span class="font-normal text-[#8D7B81]">optional</span>
+          </label>
+          <input
+            type="text"
+            value="${escapeHtml(state.pinHint)}"
+            placeholder="e.g. the day we first met"
+            oninput="updateField('pinHint', this.value)"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF4F1] border border-[#EEDADF] text-sm text-[#221A1D] focus:outline-none focus:border-[#7A2E3F]"
+          />
+        </div>
+
+        <div class="rounded-2xl bg-[#F9ECEB] border border-[#ECCFD2] p-3.5 text-xs text-[#6E5E63] mb-6 flex items-start gap-2.5">
+          <span class="text-[#7A2E3F] font-bold mt-0.5">🔒</span>
+          <span>${pName} will type this PIN to open the gift. You will see it again with your link.</span>
+        </div>
+
+        <button
+          type="button"
+          onclick="startWrappingSequence()"
+          class="w-full py-3.5 px-6 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-base shadow-md transition active:scale-[0.99] flex items-center justify-center gap-2"
+        >
+          <span>See the preview</span>
+          <span>→</span>
+        </button>
+      `;
+    }
+
+    function setPinLength(newLen) {
+      SoundEngine.playTap();
+      state.pinLength = newLen;
+      state.pin = (state.pin || '').slice(0, newLen);
+      saveState();
+      render();
+    }
+
+    function handleBuilderPinInput(idx, rawVal) {
+      const digit = rawVal.replace(/\D/g, '').slice(-1);
+      const arr = Array.from({ length: state.pinLength }, (_, i) => state.pin[i] || '');
+      arr[idx] = digit;
+      state.pin = arr.join('');
+      saveState();
+      SoundEngine.playTap();
+
+      render();
+      if (digit && idx < state.pinLength - 1) {
+        setTimeout(() => {
+          const nextEl = document.getElementById(`builder-pin-${idx + 1}`);
+          if (nextEl) nextEl.focus();
+        }, 15);
+      }
+    }
+
+    function handleBuilderPinKeydown(e, idx) {
+      if (e.key === 'Backspace' && !state.pin[idx] && idx > 0) {
+        const prevEl = document.getElementById(`builder-pin-${idx - 1}`);
+        if (prevEl) prevEl.focus();
+      }
+    }
+
+    function updateField(key, value) {
+      state[key] = value;
+      saveState();
+    }
+
+    /**
+     * =========================================================================
+     * 3. WRAPPING LOADING SCREEN ("Wrapping [Partner]'s anniversary...")
+     * =========================================================================
+     */
+    let wrappingCompletedCount = 0;
+
+    function startWrappingSequence() {
+      const cleanPin = (state.pin || '').replace(/\D/g, '');
+      if (cleanPin.length < state.pinLength) {
+        state.pin = '1234'.slice(0, state.pinLength);
+        showToast(`Default PIN set to ${state.pin} so you can test the preview right away.`);
+      }
+      saveState();
+      SoundEngine.playStepAdvance();
+
+      state.screen = 'wrapping';
+      wrappingCompletedCount = 0;
+      render();
+
+      if (wrappingInterval) clearInterval(wrappingInterval);
+      wrappingInterval = setInterval(() => {
+        wrappingCompletedCount++;
+        SoundEngine.playTone(440 + wrappingCompletedCount * 55, 0.16, 'sine', 0.04);
+        render();
+
+        if (wrappingCompletedCount >= WRAPPING_STEPS.length) {
+          clearInterval(wrappingInterval);
+          wrappingInterval = null;
+          setTimeout(() => {
+            state.screen = 'pin_lock';
+            saveState();
+            render();
+          }, 420);
+        }
+      }, 420);
+    }
+
+    function renderWrappingScreen() {
+      const pName = escapeHtml(state.partnerName || 'Ananya');
+      const pct = Math.round((wrappingCompletedCount / WRAPPING_STEPS.length) * 100);
+
+      const itemsHtml = WRAPPING_STEPS.map((label, idx) => {
+        const done = idx < wrappingCompletedCount;
+        const active = idx === wrappingCompletedCount;
+        return `
+          <div class="flex items-center gap-3 py-1.5 transition-all ${
+            done ? 'opacity-100' : active ? 'opacity-95' : 'opacity-45'
+          }">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+              done
+                ? 'bg-[#2E8B57] text-white'
+                : active
+                ? 'bg-[#FCE8ED] text-[#7A2E3F] border border-[#E2B8C3]'
+                : 'bg-[#F3E6E9] text-[#A89298]'
+            }">
+              ${done ? '✓' : '✦'}
+            </span>
+            <span class="text-xs sm:text-sm ${
+              done ? 'font-semibold text-[#221A1D]' : 'font-medium text-[#6E5E63]'
+            }">${escapeHtml(label)}</span>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="flex-1 flex flex-col items-center justify-center px-6 py-10">
+          <div class="w-full bg-white rounded-3xl border border-[#EEDADF] p-6 shadow-sm text-center">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-[#FCE8ED] text-[#C83755] flex items-center justify-center text-2xl animate-float-slow">
+              💞
+            </div>
+            <h1 class="font-serif-display text-2xl font-bold text-[#221A1D] mb-5">
+              Wrapping ${pName}'s anniversary...
+            </h1>
+
+            <div class="text-left space-y-1 mb-6">
+              ${itemsHtml}
+            </div>
+
+            <div class="w-full h-2 rounded-full bg-[#F3E6E9] overflow-hidden">
+              <div
+                class="h-full bg-[#7A2E3F] rounded-full transition-all duration-300"
+                style="width: ${pct}%;"
+              ></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 4. PIN LOCK PREVIEW SCREEN
+     * =========================================================================
+     */
+    let lockEnteredDigits = [];
+    let lockErrorShake = false;
+
+    function renderPinLockScreen() {
+      const pName = escapeHtml(state.partnerName || 'Ananya');
+      const sName = escapeHtml(state.senderName || 'Rahul');
+      const len = state.pinLength === 6 ? 6 : 4;
+      const hint = (state.pinHint || '').trim();
+
+      const badgeHtml = `
+        <span class="px-3 py-1 rounded-full bg-[#F6ECE7] border border-[#E5D3CE] text-[11px] font-extrabold tracking-wider text-[#6E5E63] uppercase">
+          PREVIEW
+        </span>
+      `;
+
+      const boxesHtml = Array.from({ length: len }, (_, idx) => {
+        const d = lockEnteredDigits[idx] || '';
+        return `
+          <input
+            id="lock-pin-box-${idx}"
+            type="tel"
+            inputmode="numeric"
+            maxlength="1"
+            value="${escapeHtml(d)}"
+            onfocus="this.select()"
+            oninput="handleLockPinInput(${idx}, this.value)"
+            onkeydown="handleLockPinKeydown(event, ${idx})"
+            class="w-12 h-14 sm:w-14 sm:h-16 rounded-2xl border-2 ${
+              lockErrorShake
+                ? 'border-[#C83755] bg-[#FFF2F5]'
+                : d
+                ? 'border-[#7A2E3F] bg-[#FFF9FA]'
+                : 'border-[#E6CCD3] bg-white'
+            } text-center text-xl font-extrabold text-[#221A1D] focus:outline-none focus:border-[#7A2E3F] transition"
+          />
+        `;
+      }).join('');
+
+      return `
+        ${renderTopBar({
+          showBack: false,
+          centerBadge: badgeHtml,
+          showCheckoutShortcut: true,
+        })}
+
+        <main class="flex-1 flex flex-col items-center justify-center px-6 py-8 text-center">
+          <!-- Envelope with Lock Badge -->
+          <div class="relative w-20 h-16 rounded-2xl bg-white border-2 border-[#EEDADF] shadow-sm flex items-center justify-center mb-5">
+            <div class="w-10 h-10 rounded-xl bg-[#7A2E3F] text-white flex items-center justify-center text-base shadow">
+              🔒
+            </div>
+          </div>
+
+          <div class="text-[11px] font-extrabold tracking-[0.18em] text-[#8D7B81] uppercase mb-1.5">
+            A PRIVATE GIFT
+          </div>
+
+          <h1 class="font-serif-display text-4xl font-bold text-[#221A1D] mb-2">
+            For ${pName}
+          </h1>
+
+          <p class="text-sm text-[#6E5E63] max-w-[300px] mx-auto mb-6">
+            ${sName} locked this gift. Enter the ${len}-digit PIN to open it.
+          </p>
+
+          <div class="flex items-center justify-center gap-2.5 mb-3 ${lockErrorShake ? 'animate-shake' : ''}">
+            ${boxesHtml}
+          </div>
+
+          <div class="text-xs text-[#8D7B81] mb-4">
+            Ask ${sName} if you do not have it.
+            <button
+              type="button"
+              onclick="fillDemoPin()"
+              class="ml-1 underline font-semibold text-[#7A2E3F] hover:text-[#5E202E]"
+            >
+              (Fill PIN: ${escapeHtml(state.pin || '1234')})
+            </button>
+          </div>
+
+          ${
+            hint
+              ? `<div class="w-full max-w-[330px] rounded-2xl bg-white border border-[#EEDADF] px-4 py-3 mb-5 flex items-center justify-center gap-2 text-xs text-[#6E5E63] shadow-2xs">
+                   <span>💡</span>
+                   <span><strong class="text-[#221A1D]">Hint from ${sName}:</strong> ${escapeHtml(hint)}</span>
+                 </div>`
+              : ''
+          }
+
+          <button
+            type="button"
+            onclick="verifyLockPinAndOpen()"
+            class="w-full max-w-[330px] py-3.5 px-6 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-base shadow-md transition active:scale-[0.99] mb-4"
+          >
+            Open the gift
+          </button>
+
+          <div class="flex items-center justify-center gap-6 text-xs font-bold text-[#6E5E63]">
+            <button type="button" onclick="goToBuilderStep(7)" class="hover:text-[#7A2E3F] transition">
+              Back to edit
+            </button>
+            <button type="button" onclick="goToBuilderStep(8)" class="hover:text-[#7A2E3F] transition">
+              Change PIN
+            </button>
+          </div>
+        </main>
+      `;
+    }
+
+    function handleLockPinInput(idx, val) {
+      lockErrorShake = false;
+      const digit = val.replace(/\D/g, '').slice(-1);
+      lockEnteredDigits[idx] = digit;
+      SoundEngine.playTap();
+      render();
+
+      if (digit && idx < state.pinLength - 1) {
+        setTimeout(() => {
+          const el = document.getElementById(`lock-pin-box-${idx + 1}`);
+          if (el) el.focus();
+        }, 15);
+      }
+    }
+
+    function handleLockPinKeydown(e, idx) {
+      if (e.key === 'Backspace' && !lockEnteredDigits[idx] && idx > 0) {
+        const el = document.getElementById(`lock-pin-box-${idx - 1}`);
+        if (el) el.focus();
+      } else if (e.key === 'Enter') {
+        verifyLockPinAndOpen();
+      }
+    }
+
+    function fillDemoPin() {
+      const target = (state.pin || '1234').padEnd(state.pinLength, '0');
+      lockEnteredDigits = target.split('').slice(0, state.pinLength);
+      lockErrorShake = false;
+      SoundEngine.playTap();
+      render();
+    }
+
+    function verifyLockPinAndOpen() {
+      const entered = lockEnteredDigits.join('');
+      const expected = (state.pin || '1234').slice(0, state.pinLength);
+
+      if (entered !== expected) {
+        lockErrorShake = true;
+        SoundEngine.playTone(220, 0.25, 'sawtooth', 0.05);
+        showToast(`Incorrect PIN. Expected ${state.pinLength} digits (hint: ${expected}).`, 'error');
+        render();
+        return;
+      }
+
+      lockErrorShake = false;
+      SoundEngine.playUnlockChord();
+      SoundEngine.startAmbient();
+      enterPreviewScene(0);
+    }
+
+    /**
+     * =========================================================================
+     * 5. INTERACTIVE GIFT PREVIEW EXPERIENCE (12 SCENES)
+     * =========================================================================
+     */
+    function enterPreviewScene(sceneIdx) {
+      stopPreviewVoicePlayback();
+      if (liveCounterInterval) {
+        clearInterval(liveCounterInterval);
+        liveCounterInterval = null;
+      }
+
+      state.screen = 'preview';
+      state.previewScene = Math.max(0, Math.min(11, sceneIdx));
+
+      // Reset per-scene transient animations
+      if (state.previewScene === 8) {
+        puzzleTiles = [0, 1, 2, 3, 4, 5, 6, 7, 8].sort(() => Math.random() - 0.5);
+        if (puzzleTiles.every((v, i) => v === i)) {
+          puzzleTiles = [2, 1, 0, 4, 3, 5, 7, 6, 8];
+        }
+        selectedPuzzleIdx = null;
+        puzzlePeekActive = false;
+      }
+      if (state.previewScene === 9) {
+        poppedBalloonIndices = [];
+      }
+      if (state.previewScene === 11) {
+        foreverMeter = 0;
+        foreverNoted = false;
+        showFireworks = false;
+      }
+
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Live ticking timer on Scene 6 (Time Together Counter)
+      if (state.previewScene === 6) {
+        liveCounterInterval = setInterval(() => {
+          updateLiveCounterDom();
+        }, 1000);
+      }
+    }
+
+    function nextPreviewScene() {
+      SoundEngine.playStepAdvance();
+      enterPreviewScene(state.previewScene + 1);
+    }
+
+    function backFromPreview() {
+      stopPreviewVoicePlayback();
+      if (liveCounterInterval) {
+        clearInterval(liveCounterInterval);
+        liveCounterInterval = null;
+      }
+      if (state.previewScene > 0) {
+        enterPreviewScene(state.previewScene - 1);
+      } else {
+        state.screen = 'pin_lock';
+        saveState();
+        render();
+      }
+    }
+
+    function renderPreviewScreen() {
+      const badgeHtml = `
+        <span class="px-3 py-1 rounded-full bg-[#F6ECE7] border border-[#E5D3CE] text-[11px] font-extrabold tracking-wider text-[#6E5E63] uppercase">
+          PREVIEW
+        </span>
+      `;
+
+      const scene = state.previewScene;
+      let sceneHtml = '';
+
+      if (scene === 0) sceneHtml = renderScene00HeartParticlesUnlock();
+      else if (scene === 1) sceneHtml = renderScene01HeroCard();
+      else if (scene === 2) sceneHtml = renderScene02CupidBowGame();
+      else if (scene === 3) sceneHtml = renderScene03PinkGridGreeting();
+      else if (scene === 4) sceneHtml = renderScene04GrowingHeartTree();
+      else if (scene === 5) sceneHtml = renderScene05HeartOutlineReveal();
+      else if (scene === 6) sceneHtml = renderScene06LiveCounter();
+      else if (scene === 7) sceneHtml = renderScene07PolaroidDeck();
+      else if (scene === 8) sceneHtml = renderScene08ThenAndNowSlider();
+      else if (scene === 9) sceneHtml = renderScene09PhotoPuzzle();
+      else if (scene === 10) sceneHtml = renderScene10BalloonReasons();
+      else if (scene === 11) sceneHtml = renderScene11LetterAndVoiceNote();
+      else if (scene === 12) sceneHtml = renderScene12ForeverAndKeepsake();
+
+      return `
+        ${renderTopBar({
+          showBack: true,
+          backAction: 'backFromPreview()',
+          centerBadge: badgeHtml,
+          showCheckoutShortcut: true,
+        })}
+        <main class="flex-1 flex flex-col">
+          ${sceneHtml}
+        </main>
+      `;
+    }
+
+    // Because we have 13 rich scenes (0..12), let's make sure enterPreviewScene clamps up to 12
+    const origEnterPreviewScene = enterPreviewScene;
+    enterPreviewScene = function (sceneIdx) {
+      const clamped = Math.max(0, Math.min(12, sceneIdx));
+      stopPreviewVoicePlayback();
+      if (liveCounterInterval) {
+        clearInterval(liveCounterInterval);
+        liveCounterInterval = null;
+      }
+      state.screen = 'preview';
+      state.previewScene = clamped;
+      if (clamped === 9) {
+        puzzleTiles = [0, 1, 2, 3, 4, 5, 6, 7, 8].sort(() => Math.random() - 0.5);
+        if (puzzleTiles.every((v, i) => v === i)) puzzleTiles = [2, 1, 0, 4, 3, 5, 7, 6, 8];
+        selectedPuzzleIdx = null;
+        puzzlePeekActive = false;
+      }
+      if (clamped === 10) {
+        poppedBalloonIndices = [];
+      }
+      if (clamped === 12) {
+        foreverMeter = 0;
+        foreverNoted = false;
+        showFireworks = false;
+      }
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (clamped === 6) {
+        liveCounterInterval = setInterval(updateLiveCounterDom, 1000);
+      }
+    };
+
+    /* --- Scene 0: Particle Heart & Unlocked Lock Screen --- */
+    let scene0UnlockedStage = true;
+    function renderScene00HeartParticlesUnlock() {
+      const pName = escapeHtml(state.partnerName || 'Ananya');
+
+      // Generate deterministic heart-shaped particle dots
+      const dots = [];
+      const totalDots = 240;
+      for (let i = 0; i < totalDots; i++) {
+        const t = (i / totalDots) * Math.PI * 2;
+        const r = 0.25 + ((i * 37) % 100) / 135;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        const cx = 150 + hx * 6.2 * r;
+        const cy = 115 + hy * 6.2 * r;
+        const color = i % 3 === 0 ? '#8B2635' : i % 3 === 1 ? '#C85A6B' : '#D4AF37';
+        dots.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(1.4 + (i % 3) * 0.7).toFixed(1)}" fill="${color}" opacity="0.82" />`);
+      }
+
+      return `
+        <div
+          id="sparkle-tap-zone"
+          onclick="spawnTapSparkle(event)"
+          class="relative flex-1 flex flex-col items-center justify-center px-6 py-10 text-center cursor-pointer overflow-hidden select-none"
+        >
+          <svg viewBox="0 0 300 220" class="w-64 h-44 mb-2">
+            ${dots.join('')}
+          </svg>
+
+          <div class="font-handwriting text-3xl text-[#8A394C] mb-1">
+            for ${pName}
+          </div>
+          <div class="text-xs font-medium text-[#6E5E63] mb-7">
+            Opening your gift
+          </div>
+
+          <div class="w-16 h-16 rounded-2xl bg-[#7A2E3F] text-white flex items-center justify-center text-2xl shadow-md mb-3">
+            🔓
+          </div>
+          <div class="text-[11px] font-bold tracking-widest uppercase text-[#8D7B81]">
+            ONLY FOR YOU
+          </div>
+          <h2 class="font-serif-display text-3xl font-bold text-[#221A1D] mt-0.5">
+            Unlocked, ${pName}
+          </h2>
+          <p class="text-xs text-[#6E5E63] mt-1.5 mb-6">
+            Tap anywhere and watch it sparkle
+          </p>
+
+          <button
+            type="button"
+            onclick="event.stopPropagation(); nextPreviewScene();"
+            class="px-6 py-2.5 rounded-full bg-white border border-[#EEDADF] text-xs font-bold text-[#7A2E3F] shadow-2xs hover:bg-[#FFF8F9]"
+          >
+            Continue →
+          </button>
+        </div>
+      `;
+    }
+
+    function spawnTapSparkle(e) {
+      SoundEngine.playTone(780 + Math.random() * 260, 0.16, 'sine', 0.04);
+      const zone = document.getElementById('sparkle-tap-zone');
+      if (!zone) return;
+      const rect = zone.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      for (let i = 0; i < 8; i++) {
+        const spark = document.createElement('span');
+        const angle = (i / 8) * Math.PI * 2;
+        const dist = 28 + Math.random() * 24;
+        spark.textContent = i % 2 === 0 ? '✦' : '♥';
+        spark.className = 'pointer-events-none absolute text-xs text-[#C83755] font-bold transition-all duration-500';
+        spark.style.left = `${x}px`;
+        spark.style.top = `${y}px`;
+        spark.style.opacity = '1';
+        zone.appendChild(spark);
+
+        requestAnimationFrame(() => {
+          spark.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(1.3)`;
+          spark.style.opacity = '0';
+        });
+
+        setTimeout(() => spark.remove(), 550);
+      }
+    }
+
+    /* --- Scene 1: Hero Anniversary Card ("Open it") --- */
+    function renderScene01HeroCard() {
+      const pName = escapeHtml(state.partnerName || 'Ananya');
+      const sName = escapeHtml(state.senderName || 'Rahul');
+      const stats = getAnniversaryStats(state.anniversaryDate, state.firstMetDate);
+
+      return `
+        <div class="relative flex-1 flex items-center justify-center px-5 py-10 overflow-hidden bg-gradient-to-b from-[#FAF4F1] to-[#F3E5E7]">
+          <!-- Decorative floating hearts -->
+          <div class="pointer-events-none absolute top-10 left-8 text-3xl text-[#7A2E3F]/25 rotate-[-15deg]">♥</div>
+          <div class="pointer-events-none absolute top-20 right-10 text-4xl text-[#C5A059]/35 rotate-[18deg]">♥</div>
+          <div class="pointer-events-none absolute bottom-16 left-10 text-4xl text-[#7A2E3F]/20 rotate-[12deg]">♥</div>
+          <div class="pointer-events-none absolute bottom-20 right-8 text-3xl text-[#7A2E3F]/25 rotate-[-12deg]">♥</div>
+
+          <div class="relative z-10 w-full max-w-[360px] bg-white rounded-3xl border border-[#EEDADF] p-7 text-center shadow-lg">
+            <div class="text-xs font-semibold text-[#8D7B81] mb-2">
+              For your ${stats.ordinal} anniversary
+            </div>
+
+            <h1 class="font-serif-display text-4xl font-bold text-[#7A2E3F] mb-3">
+              ${pName}
+            </h1>
+
+            <p class="text-sm text-[#6E5E63] leading-relaxed mb-7">
+              ${sName} made something for you. Turn your sound up, then open it.
+            </p>
+
+            <button
+              type="button"
+              onclick="SoundEngine.playUnlockChord(); nextPreviewScene();"
+              class="w-full py-3.5 px-6 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-base shadow-md transition active:scale-[0.98] flex items-center justify-center gap-2"
+            >
+              <span>♥</span>
+              <span>Open it</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- Scene 2: Cupid Bow & Arrow Mini-Game --- */
+    let bowShotFired = false;
+
+    function renderScene02CupidBowGame() {
+      const stats = getAnniversaryStats(state.anniversaryDate, state.firstMetDate);
+      const yearsLabel = stats.years === 1 ? 'One year' : `${stats.years} years`;
+
+      return `
+        <div
+          onclick="if(!bowShotFired) shootCupidArrow()"
+          class="flex-1 flex flex-col items-center justify-between px-6 py-10 text-center bg-gradient-to-b from-[#FDECE8] via-[#FAF0EC] to-[#F7E5E2] cursor-pointer select-none"
+        >
+          <p class="font-serif-display text-xl text-[#6E5E63]">
+            ${escapeHtml(yearsLabel)} together. Aim for the heart.
+          </p>
+
+          <!-- Target Heart & Bow -->
+          <div class="relative w-full flex-1 flex flex-col items-center justify-center my-4">
+            <div
+              id="cupid-target-heart"
+              class="w-28 h-28 rounded-full bg-gradient-to-tr from-[#FF6B8B]/20 to-[#FF9EBB]/30 flex items-center justify-center transition-transform duration-300"
+            >
+              <span class="text-7xl drop-shadow-md">🩷</span>
+            </div>
+
+            <div id="cupid-hit-burst" class="hidden mt-2 font-handwriting text-2xl text-[#7A2E3F]">
+              Bullseye! Right in the heart ♥
+            </div>
+
+            <!-- Bow & Arrow SVG -->
+            <div
+              id="cupid-bow-unit"
+              class="mt-10 transition-all duration-500"
+            >
+              <svg viewBox="0 0 140 110" class="w-36 h-28 mx-auto overflow-visible">
+                <!-- Bowstring -->
+                <line x1="22" y1="22" x2="70" y2="62" stroke="#9C7A68" stroke-width="1.5" stroke-dasharray="3 2" />
+                <line x1="118" y1="22" x2="70" y2="62" stroke="#9C7A68" stroke-width="1.5" stroke-dasharray="3 2" />
+                <!-- Wooden Bow Arc -->
+                <path d="M 20 20 Q 70 52 120 20" stroke="#7A4933" stroke-width="4.5" fill="none" stroke-linecap="round" />
+                <!-- Arrow -->
+                <g id="cupid-arrow-group">
+                  <line x1="70" y1="95" x2="70" y2="28" stroke="#8A4B32" stroke-width="3" stroke-linecap="round" />
+                  <polygon points="70,18 63,31 77,31" fill="#D94E6A" />
+                  <polygon points="70,96 65,86 70,90 75,86" fill="#E87A90" />
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-[11px] font-extrabold tracking-[0.16em] text-[#8D7B81] uppercase">
+              PULL &amp; LET GO
+            </div>
+            <button
+              type="button"
+              onclick="event.stopPropagation(); shootCupidArrow();"
+              class="text-sm font-bold text-[#7A2E3F] underline hover:text-[#5E202E]"
+            >
+              Or tap to shoot
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function shootCupidArrow() {
+      if (bowShotFired) return;
+      bowShotFired = true;
+      SoundEngine.playPop();
+
+      const arrow = document.getElementById('cupid-arrow-group');
+      const heart = document.getElementById('cupid-target-heart');
+      const burst = document.getElementById('cupid-hit-burst');
+
+      if (arrow) {
+        arrow.style.transition = 'transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1)';
+        arrow.style.transform = 'translateY(-135px) scale(0.85)';
+      }
+      if (heart) {
+        setTimeout(() => {
+          heart.style.transform = 'scale(1.25)';
+          SoundEngine.playUnlockChord();
+        }, 240);
+      }
+      if (burst) {
+        setTimeout(() => burst.classList.remove('hidden'), 280);
+      }
+
+      setTimeout(() => {
+        bowShotFired = false;
+        nextPreviewScene();
+      }, 1050);
+    }
+
+    /* --- Scene 3: Pink Grid Greeting Screen --- */
+    function renderScene03PinkGridGreeting() {
+      const pName = escapeHtml(state.partnerName || 'Ananya');
+      const stats = getAnniversaryStats(state.anniversaryDate, state.firstMetDate);
+
+      return `
+        <div
+          onclick="nextPreviewScene()"
+          class="relative flex-1 flex flex-col items-center justify-center px-6 py-12 text-center text-white pink-grid-bg cursor-pointer select-none overflow-hidden"
+        >
+          <p class="font-handwriting text-2xl text-white/90 mb-2">
+            this one is for you...
+          </p>
+
+          <h1 class="font-handwriting text-5xl sm:text-6xl font-bold leading-tight drop-shadow-sm mb-4">
+            Happy ${stats.ordinal}<br />
+            anniversary,<br />
+            ${pName}
+          </h1>
+
+          <div class="w-36 h-1 rounded-full bg-amber-300/80 mb-5"></div>
+
+          <p class="text-xs sm:text-sm font-medium text-white/90">
+            ${escapeHtml(stats.formattedDate)}, and every day since
+          </p>
+
+          <button
+            type="button"
+            onclick="event.stopPropagation(); nextPreviewScene();"
+            class="mt-8 px-5 py-2 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-bold backdrop-blur-xs transition"
+          >
+            Continue →
+          </button>
+        </div>
+      `;
+    }
+
+    /* --- Scene 4: Growing Heart-Leaf Tree Animation --- */
+    function renderScene04GrowingHeartTree() {
+      const sName = escapeHtml(state.senderName || 'Rahul');
+      const stats = getAnniversaryStats(state.anniversaryDate, state.firstMetDate);
+      const yearsWord = stats.years === 1 ? 'year' : 'years';
+
+      // Create heart-shaped cluster of small heart leaves around upper crown
+      const leaves = [];
+      const count = 88;
+      for (let i = 0; i < count; i++) {
+        const t = (i / count) * Math.PI * 2;
+        const r = 0.25 + ((i * 29) % 100) / 130;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        const lx = 160 + hx * 4.7 * r;
+        const ly = 115 + hy * 4.7 * r;
+        const fill = i % 3 === 0 ? '#E85D75' : i % 3 === 1 ? '#F4978E' : '#F6BD60';
+        leaves.push(
+          `<path d="M ${lx.toFixed(1)} ${(ly + 3).toFixed(1)} C ${(lx - 4).toFixed(1)} ${(ly - 2).toFixed(1)}, ${(lx - 7).toFixed(1)} ${(ly + 2).toFixed(1)}, ${lx.toFixed(1)} ${(ly + 8).toFixed(1)} C ${(lx + 7).toFixed(1)} ${(ly + 2).toFixed(1)}, ${(lx + 4).toFixed(1)} ${(ly - 2).toFixed(1)}, ${lx.toFixed(1)} ${(ly + 3).toFixed(1)} Z" fill="${fill}" opacity="0.92" />`
+        );
+      }
+
+      return `
+        <div
+          onclick="nextPreviewScene()"
+          class="flex-1 flex flex-col justify-between px-6 py-8 bg-gradient-to-b from-[#FCEAE4] via-[#FAF0EC] to-[#F7E8E4] cursor-pointer select-none"
+        >
+          <div class="pt-2">
+            <div class="font-handwriting text-xl text-[#8A394C]">
+              made for you, by ${sName}
+            </div>
+            <h2 class="font-serif-display text-3xl font-bold text-[#7A2E3F] mt-1">
+              ${stats.years} ${yearsWord} of us
+            </h2>
+            <p class="font-handwriting text-2xl text-[#6E5E63] mt-1">
+              and I'd choose you all over again
+            </p>
+          </div>
+
+          <div class="my-2 flex justify-center">
+            <svg viewBox="0 0 320 260" class="w-full max-w-[310px] h-64 overflow-visible">
+              <!-- Sunburst rays -->
+              <g stroke="#E9C46A" stroke-width="1.2" opacity="0.35">
+                <line x1="160" y1="115" x2="160" y2="10" />
+                <line x1="160" y1="115" x2="70" y2="25" />
+                <line x1="160" y1="115" x2="250" y2="25" />
+                <line x1="160" y1="115" x2="30" y2="75" />
+                <line x1="160" y1="115" x2="290" y2="75" />
+              </g>
+              <!-- Trunk & Branches -->
+              <path d="M 160 250 L 160 140" stroke="#5A382E" stroke-width="5.5" stroke-linecap="round" />
+              <path d="M 160 175 Q 125 145 110 120" stroke="#5A382E" stroke-width="3.5" fill="none" stroke-linecap="round" />
+              <path d="M 160 170 Q 195 140 212 118" stroke="#5A382E" stroke-width="3.5" fill="none" stroke-linecap="round" />
+              <path d="M 160 150 Q 142 118 135 95" stroke="#5A382E" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <path d="M 160 150 Q 178 118 186 95" stroke="#5A382E" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <!-- Heart leaves canopy -->
+              ${leaves.join('')}
+            </svg>
+          </div>
+
+          <div class="text-center text-xs text-[#8D7B81]">
+            tap anywhere to keep going
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- Scene 5: Heart Outline Reveal ("What was inside the heart") --- */
+    function renderScene05HeartOutlineReveal() {
+      const pName = escapeHtml(state.partnerName || 'Ananya');
+      const sName = escapeHtml(state.senderName || 'Rahul');
+      const customInside = (state.firstMessage || '').trim();
+
+      return `
+        <div class="flex-1 flex flex-col items-center justify-between px-6 py-10 text-center bg-[#FAF4F1]">
+          <div class="text-xs font-medium text-[#8D7B81]">
+            What was inside the heart
+          </div>
+
+          <div class="relative w-full max-w-[310px] my-4 flex items-center justify-center">
+            <svg viewBox="0 0 280 250" class="w-full h-64">
+              <path
+                d="M 140 226 C 140 226, 26 154, 26 78 C 26 40, 56 16, 90 16 C 114 16, 132 30, 140 48 C 148 30, 166 16, 190 16 C 224 16, 254 40, 254 78 C 254 154, 140 226, 140 226 Z"
+                fill="#FFF8F9"
+                stroke="#8B2635"
+                stroke-width="2.2"
+              />
+              <path
+                d="M 140 214 C 140 214, 38 148, 38 80 C 38 48, 63 28, 92 28 C 112 28, 130 40, 140 58 C 150 40, 168 28, 188 28 C 217 28, 242 48, 242 80 C 242 148, 140 214, 140 214 Z"
+                fill="none"
+                stroke="#C87D8B"
+                stroke-width="1.2"
+                stroke-dasharray="5 5"
+              />
+            </svg>
+
+            <div class="absolute inset-0 flex flex-col items-center justify-center px-10 pb-3">
+              ${
+                customInside
+                  ? `<p class="font-handwriting text-xl text-[#7A2E3F] leading-snug mb-2">${escapeHtml(customInside)}</p>`
+                  : `<p class="font-handwriting text-2xl text-[#7A2E3F] leading-snug">Happy anniversary,</p>
+                     <p class="font-handwriting text-2xl text-[#7A2E3F] leading-snug mb-1">${pName}.</p>`
+              }
+              <p class="font-handwriting text-xl text-[#8A394C] mt-1">${sName}</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="nextPreviewScene()"
+            class="w-full max-w-[330px] py-3.5 px-6 rounded-2xl bg-white border border-[#EEDADF] hover:border-[#7A2E3F] text-[#221A1D] font-bold text-sm shadow-2xs transition active:scale-[0.99]"
+          >
+            Keep going
+          </button>
+        </div>
+      `;
+    }
+
+    /* --- Scene 6: Live Ticking Time-Together Counter --- */
+    function renderScene06LiveCounter() {
+      const stats = getAnniversaryStats(state.anniversaryDate, state.firstMetDate);
+
+      return `
+        <div class="flex-1 flex flex-col justify-between px-5 py-7 bg-[#FAF4F1]">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-medium text-[#8D7B81]">
+                Together since ${escapeHtml(stats.formattedDate)}
+              </span>
+              <span class="w-8 h-8 rounded-full bg-white border border-[#EEDADF] text-[#7A2E3F] flex items-center justify-center text-sm font-bold shadow-2xs">
+                ✓
+              </span>
+            </div>
+
+            <div class="text-center my-4">
+              <div id="live-years-big" class="font-serif-display text-6xl font-bold text-[#7A2E3F] tabular-nums">
+                ${stats.years}
+              </div>
+              <div class="font-serif-display text-xl text-[#221A1D] mt-1">
+                ${stats.years === 1 ? 'year, and counting' : 'years, and counting'}
+              </div>
+            </div>
+
+            <!-- 6-cell Grid: Months, Days, Hours, Minutes, Seconds, Weekends -->
+            <div class="grid grid-cols-3 gap-2.5 mb-3">
+              <div class="bg-white rounded-2xl border border-[#EEDADF] p-3 text-center shadow-2xs">
+                <div id="live-months" class="text-xl font-extrabold text-[#221A1D] tabular-nums">${stats.months}</div>
+                <div class="text-[11px] text-[#8D7B81] mt-0.5">months</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#EEDADF] p-3 text-center shadow-2xs">
+                <div id="live-days" class="text-xl font-extrabold text-[#221A1D] tabular-nums">${stats.days}</div>
+                <div class="text-[11px] text-[#8D7B81] mt-0.5">days</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#EEDADF] p-3 text-center shadow-2xs">
+                <div id="live-hours" class="text-xl font-extrabold text-[#221A1D] tabular-nums">${stats.hours}</div>
+                <div class="text-[11px] text-[#8D7B81] mt-0.5">hours</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#EEDADF] p-3 text-center shadow-2xs">
+                <div id="live-minutes" class="text-xl font-extrabold text-[#221A1D] tabular-nums">${stats.minutes}</div>
+                <div class="text-[11px] text-[#8D7B81] mt-0.5">minutes</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#EEDADF] p-3 text-center shadow-2xs">
+                <div id="live-seconds" class="text-xl font-extrabold text-[#221A1D] tabular-nums">${stats.seconds}</div>
+                <div class="text-[11px] text-[#8D7B81] mt-0.5">seconds</div>
+              </div>
+              <div class="bg-white rounded-2xl border border-[#EEDADF] p-3 text-center shadow-2xs">
+                <div id="live-weekends" class="text-xl font-extrabold text-[#221A1D] tabular-nums">${stats.weekends}</div>
+                <div class="text-[11px] text-[#8D7B81] mt-0.5">weekends</div>
+              </div>
+            </div>
+
+            <div class="text-center text-xs text-[#6E5E63] mb-3 tabular-nums">
+              <span id="live-total-days" class="font-bold text-[#7A2E3F]">${stats.totalDays.toLocaleString()}</span> days in all
+            </div>
+
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-full bg-white border border-[#EEDADF] text-[11px] font-semibold text-[#6E5E63] tabular-nums">
+                ${stats.daysUntilNext} days to your ${stats.nextOrdinal}
+              </span>
+              ${
+                stats.formattedMetDate
+                  ? `<span class="px-3 py-1 rounded-full bg-white border border-[#EEDADF] text-[11px] font-semibold text-[#6E5E63]">
+                       Met ${escapeHtml(stats.formattedMetDate)}
+                     </span>`
+                  : ''
+              }
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="nextPreviewScene()"
+            class="w-full mt-6 py-3.5 px-6 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-base shadow-md transition active:scale-[0.99]"
+          >
+            Keep going
+          </button>
+        </div>
+      `;
+    }
+
+    function updateLiveCounterDom() {
+      if (state.screen !== 'preview' || state.previewScene !== 6) return;
+      const stats = getAnniversaryStats(state.anniversaryDate, state.firstMetDate);
+      const map = {
+        'live-years-big': stats.years,
+        'live-months': stats.months,
+        'live-days': stats.days,
+        'live-hours': stats.hours,
+        'live-minutes': stats.minutes,
+        'live-seconds': stats.seconds,
+        'live-weekends': stats.weekends,
+        'live-total-days': stats.totalDays.toLocaleString(),
+      };
+      Object.entries(map).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      });
+    }
+
+    /* --- Scene 7: Polaroid Photo Deck --- */
+    let polaroidIdx = 0;
+    let polaroidSwipeStartX = null;
+    let polaroidOffsetX = 0;
+
+    function renderScene07PolaroidDeck() {
+      const stats = getAnniversaryStats(state.anniversaryDate, state.firstMetDate);
+      const deck = state.photos.length > 0
+        ? state.photos
+        : [
+            {
+              dataUrl: 'https://placehold.co/400x440/F4E4E7/7A2E3F?text=Our+Memory',
+              caption: 'Add photos in Step 03/07 to see your full deck',
+              dateLabel: stats.formattedDate,
+            },
+          ];
+
+      if (polaroidIdx >= deck.length) polaroidIdx = 0;
+      if (polaroidIdx < 0) polaroidIdx = deck.length - 1;
+      const current = deck[polaroidIdx];
+
+      return `
+        <div class="flex-1 flex flex-col justify-between px-5 py-7 bg-[#FAF4F1]">
+          <div>
+            <div class="text-xs text-[#8D7B81] mb-1">
+              Swipe a photo away to see the next
+            </div>
+            <h2 class="font-serif-display text-3xl font-bold text-[#221A1D] mb-5">
+              ${stats.years} ${stats.years === 1 ? 'year' : 'years'} in <span class="italic text-[#7A2E3F]">pictures</span>
+            </h2>
+
+            <!-- Draggable / Swipeable Polaroid Card -->
+            <div
+              id="polaroid-card"
+              onmousedown="polaroidStart(event.clientX)"
+              onmousemove="if(polaroidSwipeStartX!==null) polaroidMove(event.clientX)"
+              onmouseup="polaroidEnd()"
+              onmouseleave="if(polaroidSwipeStartX!==null) polaroidEnd()"
+              ontouchstart="polaroidStart(event.touches[0].clientX)"
+              ontouchmove="polaroidMove(event.touches[0].clientX)"
+              ontouchend="polaroidEnd()"
+              class="mx-auto w-full max-w-[310px] bg-white rounded-3xl p-4 pb-6 border border-[#EEDADF] shadow-md cursor-grab active:cursor-grabbing select-none transition-transform duration-150"
+            >
+              <div class="aspect-square rounded-2xl overflow-hidden bg-[#F7ECEB] mb-3.5">
+                <img
+                  src="${current.dataUrl}"
+                  alt="Memory ${polaroidIdx + 1}"
+                  onerror="this.src='https://placehold.co/400x400/F4E4E7/7A2E3F?text=Memory+Photo'"
+                  class="w-full h-full object-cover pointer-events-none"
+                />
+              </div>
+              <div class="text-center">
+                <div class="font-handwriting text-2xl text-[#221A1D]">
+                  ${escapeHtml(current.caption || 'A favourite moment together')}
+                </div>
+                ${current.dateLabel ? `<div class="text-xs text-[#8D7B81] mt-1">${escapeHtml(current.dateLabel)}</div>` : ''}
+              </div>
+            </div>
+
+            <!-- Prev / Counter / Next Controls -->
+            <div class="flex items-center justify-center gap-6 mt-5">
+              <button
+                type="button"
+                onclick="polaroidIdx = (polaroidIdx - 1 + ${deck.length}) % ${deck.length}; SoundEngine.playTap(); render();"
+                class="w-10 h-10 rounded-full bg-white border border-[#EEDADF] flex items-center justify-center text-sm font-bold text-[#221A1D] hover:border-[#7A2E3F]"
+              >
+                ←
+              </button>
+              <span class="text-xs font-bold text-[#6E5E63] tabular-nums">
+                ${polaroidIdx + 1} of ${deck.length}
+              </span>
+              <button
+                type="button"
+                onclick="polaroidIdx = (polaroidIdx + 1) % ${deck.length}; SoundEngine.playTap(); render();"
+                class="w-10 h-10 rounded-full bg-white border border-[#EEDADF] flex items-center justify-center text-sm font-bold text-[#221A1D] hover:border-[#7A2E3F]"
+              >
+                →
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="nextPreviewScene()"
+            class="w-full mt-6 py-3.5 px-6 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-base shadow-md transition active:scale-[0.99]"
+          >
+            Keep going
+          </button>
+        </div>
+      `;
+    }
+
+    function polaroidStart(x) {
+      polaroidSwipeStartX = x;
+      polaroidOffsetX = 0;
+    }
+
+    function polaroidMove(x) {
+      if (polaroidSwipeStartX === null) return;
+      polaroidOffsetX = x - polaroidSwipeStartX;
+      const card = document.getElementById('polaroid-card');
+      if (card) {
+        card.style.transform = `translateX(${polaroidOffsetX}px) rotate(${polaroidOffsetX * 0.04}deg)`;
+      }
+    }
+
+    function polaroidEnd() {
+      if (polaroidSwipeStartX === null) return;
+      const delta = polaroidOffsetX;
+      polaroidSwipeStartX = null;
+      polaroidOffsetX = 0;
+      const card = document.getElementById('polaroid-card');
+      if (card) card.style.transform = '';
+
+      if (Math.abs(delta) > 55) {
+        SoundEngine.playTap();
+        polaroidIdx = delta < 0 ? polaroidIdx + 1 : polaroidIdx - 1;
+        render();
+      }
+    }
+
+    /* --- Scene 8: Interactive "Then, and now" Split Slider --- */
+    let splitPercent = 52;
+    let isDraggingSplit = false;
+
+    function renderScene08ThenAndNowSlider() {
+      const tn = state.thenNow;
+      const oldImg = tn.oldPhoto || 'https://placehold.co/420x460/E9D5D2/5E3A40?text=Then';
+      const nowImg = tn.recentPhoto || 'https://placehold.co/420x460/F3E2D8/7A2E3F?text=Now';
+
+      return `
+        <div class="flex-1 flex flex-col justify-between px-5 py-7 bg-[#FAF4F1]">
+          <div>
+            <div class="text-xs text-[#8D7B81] mb-1">
+              Drag the line to see then and now
+            </div>
+            <h2 class="font-serif-display text-3xl font-bold text-[#221A1D] mb-4">
+              Then, and <span class="italic text-[#7A2E3F]">now</span>
+            </h2>
+
+            <div
+              id="then-now-stage"
+              onmousedown="isDraggingSplit = true; updateSplitFromClientX(event.clientX)"
+              onmousemove="if(isDraggingSplit) updateSplitFromClientX(event.clientX)"
+              onmouseup="isDraggingSplit = false"
+              onmouseleave="isDraggingSplit = false"
+              ontouchstart="isDraggingSplit = true; updateSplitFromClientX(event.touches[0].clientX)"
+              ontouchmove="if(isDraggingSplit) updateSplitFromClientX(event.touches[0].clientX)"
+              ontouchend="isDraggingSplit = false"
+              class="relative w-full h-80 rounded-3xl overflow-hidden border border-[#EEDADF] bg-[#EFE3E0] shadow-sm select-none cursor-ew-resize touch-none"
+            >
+              <!-- Recent / Now layer -->
+              <img
+                src="${nowImg}"
+                alt="Now"
+                onerror="this.src='https://placehold.co/420x460/F3E2D8/7A2E3F?text=Now'"
+                class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+              />
+
+              <!-- Old / Then clipped layer -->
+              <img
+                id="then-now-old-img"
+                src="${oldImg}"
+                alt="Then"
+                onerror="this.src='https://placehold.co/420x460/E9D5D2/5E3A40?text=Then'"
+                style="clip-path: inset(0 ${100 - splitPercent}% 0 0);"
+                class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+              />
+
+              <!-- Top Badges -->
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/55 text-white text-[11px] font-bold backdrop-blur-xs">
+                Then
+              </span>
+              <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-white/80 text-[#221A1D] text-[11px] font-bold backdrop-blur-xs">
+                Now
+              </span>
+
+              <!-- Divider Line & Handle -->
+              <div
+                id="then-now-divider"
+                style="left: ${splitPercent}%;"
+                class="absolute inset-y-0 -translate-x-1/2 w-0.5 bg-white shadow-[0_0_8px_rgba(0,0,0,0.4)] flex items-center justify-center"
+              >
+                <div class="w-9 h-9 rounded-full bg-white text-[#221A1D] shadow-lg flex items-center justify-center text-xs font-extrabold border border-[#EEDADF]">
+                  &lt;&gt;
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between mt-3 px-1">
+              <div>
+                <div class="text-xs font-bold text-[#221A1D]">${escapeHtml(tn.oldDate || 'March 2021')}</div>
+                <div class="font-handwriting text-lg text-[#7A2E3F]">${escapeHtml(tn.oldCaption || 'Our first trip')}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs font-bold text-[#221A1D]">${escapeHtml(tn.recentDate || 'Today')}</div>
+                <div class="font-handwriting text-lg text-[#7A2E3F]">${escapeHtml(tn.recentCaption || 'Still us')}</div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="nextPreviewScene()"
+            class="w-full mt-6 py-3.5 px-6 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-base shadow-md transition active:scale-[0.99]"
+          >
+            Keep going
+          </button>
+        </div>
+      `;
+    }
+
+    function updateSplitFromClientX(clientX) {
+      const stage = document.getElementById('then-now-stage');
+      if (!stage) return;
+      const rect = stage.getBoundingClientRect();
+      const pct = Math.max(6, Math.min(94, ((clientX - rect.left) / rect.width) * 100));
+      splitPercent = pct;
+
+      const oldImg = document.getElementById('then-now-old-img');
+      const divider = document.getElementById('then-now-divider');
+      if (oldImg) oldImg.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      if (divider) divider.style.left = `${pct}%`;
+    }
+
+    /* --- Scene 9: 3x3 Photo Puzzle --- */
+    function renderScene09PhotoPuzzle() {
+      const puzzleSourceImg =
+        (state.photos[0] && state.photos[0].dataUrl) ||
+        state.thenNow.recentPhoto ||
+        state.thenNow.oldPhoto ||
+        'https://placehold.co/450x450/F6DCE2/7A2E3F?text=Our+Memory';
+
+      const isSolved = puzzleTiles.every((tileVal, idx) => tileVal === idx);
+
+      const tilesHtml = puzzleTiles
+        .map((pieceId, gridIdx) => {
+          const srcRow = Math.floor(pieceId / 3);
+          const srcCol = pieceId % 3;
+          const posX = srcCol * 50;
+          const posY = srcRow * 50;
+          const isSelected = selectedPuzzleIdx === gridIdx;
+
+          return `
+            <button
+              type="button"
+              onclick="handlePuzzleTileTap(${gridIdx})"
+              style="
+                background-image: url('${puzzleSourceImg}');
+                background-size: 300% 300%;
+                background-position: ${posX}% ${posY}%;
+              "
+              class="aspect-square rounded-lg border-2 ${
+                isSelected ? 'border-[#7A2E3F] scale-[0.96] ring-2 ring-[#7A2E3F]/40' : 'border-white/80'
+              } bg-cover shadow-2xs transition active:scale-95"
+            ></button>
+          `;
+        })
+        .join('');
+
+      return `
+        <div class="flex-1 flex flex-col justify-between px-5 py-6 bg-[#FAF4F1]">
+          <div>
+            <div class="text-xs text-[#8D7B81] mb-1">
+              One memory, nine pieces
+            </div>
+            <div class="flex items-start justify-between gap-2 mb-4">
+              <h2 class="font-serif-display text-3xl font-bold text-[#221A1D] leading-tight">
+                Put our day<br />back <span class="italic text-[#7A2E3F]">together</span>
+              </h2>
+              <span class="w-9 h-9 rounded-xl bg-white border border-[#EEDADF] flex items-center justify-center text-base shadow-2xs shrink-0">
+                🧩
+              </span>
+            </div>
+
+            ${
+              puzzlePeekActive
+                ? `<div class="aspect-square rounded-3xl overflow-hidden border-2 border-[#7A2E3F] shadow-md mb-3">
+                     <img src="${puzzleSourceImg}" alt="Full photo peek" class="w-full h-full object-cover" />
+                   </div>`
+                : `<div class="grid grid-cols-3 gap-1.5 bg-white p-2 rounded-3xl border border-[#EEDADF] shadow-sm mb-3">
+                     ${tilesHtml}
+                   </div>`
+            }
+
+            <div class="flex items-center justify-between text-xs text-[#6E5E63] mt-2">
+              <span>${isSolved ? '🎉 Puzzle completed!' : 'Drag a piece onto another, or tap two'}</span>
+              <button
+                type="button"
+                onmousedown="puzzlePeekActive = true; render();"
+                onmouseup="puzzlePeekActive = false; render();"
+                ontouchstart="puzzlePeekActive = true; render();"
+                ontouchend="puzzlePeekActive = false; render();"
+                onclick="puzzlePeekActive = !puzzlePeekActive; render();"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#EEDADF] font-bold text-[#221A1D] hover:border-[#7A2E3F]"
+              >
+                <span>👁</span>
+                <span>${puzzlePeekActive ? 'Hide' : 'Peek'}</span>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="nextPreviewScene()"
+            class="w-full mt-6 py-3.5 px-6 rounded-2xl ${
+              isSolved ? 'bg-[#7A2E3F] text-white' : 'bg-[#EADCE0] text-[#5E4D53] hover:bg-[#DFCCD2]'
+            } font-bold text-base transition active:scale-[0.99]"
+          >
+            ${isSolved ? 'Keep going →' : 'Skip'}
+          </button>
+        </div>
+      `;
+    }
+
+    function handlePuzzleTileTap(idx) {
+      SoundEngine.playTap();
+      if (selectedPuzzleIdx === null) {
+        selectedPuzzleIdx = idx;
+        render();
+        return;
+      }
+      if (selectedPuzzleIdx === idx) {
+        selectedPuzzleIdx = null;
+        render();
+        return;
+      }
+
+      const temp = puzzleTiles[selectedPuzzleIdx];
+      puzzleTiles[selectedPuzzleIdx] = puzzleTiles[idx];
+      puzzleTiles[idx] = temp;
+      selectedPuzzleIdx = null;
+
+      if (puzzleTiles.every((v, i) => v === i)) {
+        SoundEngine.playUnlockChord();
+        showToast('You put our memory back together!', 'success');
+      }
+      render();
+    }
+
+    /* --- Scene 10: Balloon Pop Reasons ("Why I still choose you") --- */
+    function renderScene10BalloonReasons() {
+      const activeReasons = state.reasons.filter((r) => r.trim().length > 0);
+      const list = activeReasons.length > 0 ? activeReasons : PRESET_REASONS.slice(0, 5);
+      const remaining = list.length - poppedBalloonIndices.length;
+
+      const latestPoppedText =
+        poppedBalloonIndices.length > 0
+          ? list[poppedBalloonIndices[poppedBalloonIndices.length - 1]]
+          : `${list.length} reasons, out of thousands`;
+
+      const balloonsHtml = list
+        .map((reason, idx) => {
+          const popped = poppedBalloonIndices.includes(idx);
+          const colorClass =
+            idx % 3 === 0 ? 'text-[#8B2635]' : idx % 3 === 1 ? 'text-[#A95668]' : 'text-[#C59B43]';
+
+          if (popped) {
+            return `
+              <div class="w-12 h-20 flex flex-col items-center justify-start pt-2 opacity-35">
+                <span class="text-[11px] font-handwriting text-[#7A2E3F]">✦</span>
+              </div>
+            `;
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="popReasonBalloon(${idx})"
+              class="flex flex-col items-center group focus:outline-none animate-float-slow"
+              style="animation-delay: ${idx * 0.25}s;"
+              title="Tap to pop"
+            >
+              <span class="text-4xl sm:text-5xl ${colorClass} drop-shadow-xs group-hover:scale-110 transition-transform">
+                ♥
+              </span>
+              <span class="w-px h-7 bg-[#C5A8AF] mt-0.5"></span>
+            </button>
+          `;
+        })
+        .join('');
+
+      return `
+        <div class="flex-1 flex flex-col justify-between px-5 py-7 bg-[#FAF4F1]">
+          <div>
+            <div class="text-xs text-[#8D7B81] mb-1">
+              Tap each one to pop it (${remaining} left)
+            </div>
+            <h2 class="font-serif-display text-3xl font-bold text-[#221A1D] mb-6">
+              Why I still <span class="italic text-[#7A2E3F]">choose you</span>
+            </h2>
+
+            <!-- Floating Heart Balloons Row -->
+            <div class="min-h-[140px] flex items-center justify-center gap-3 sm:gap-4 my-4 flex-wrap">
+              ${balloonsHtml}
+            </div>
+
+            <!-- Revealed Reason Card -->
+            <div class="bg-white rounded-3xl border border-[#EEDADF] p-6 text-center shadow-2xs min-h-[110px] flex items-center justify-center">
+              <p class="font-handwriting text-2xl sm:text-3xl text-[#221A1D] leading-snug">
+                ${escapeHtml(latestPoppedText)}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="nextPreviewScene()"
+            class="w-full mt-6 py-3.5 px-6 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-base shadow-md transition active:scale-[0.99]"
+          >
+            Keep going
+          </button>
+        </div>
+      `;
+    }
+
+    function popReasonBalloon(idx) {
+      if (poppedBalloonIndices.includes(idx)) return;
+      poppedBalloonIndices.push(idx);
+      SoundEngine.playPop();
+      render();
+    }
+
+    /* --- Scene 11: Handwritten-style Letter & Voice Note Player --- */
+    function renderScene11LetterAndVoiceNote() {
+      const sName = escapeHtml(state.senderName || 'Rahul');
+      const letterText = (state.letter || "Another year with you, and I'd choose you again...").trim();
+      const hasVoice = Boolean(state.voiceNote && state.voiceNote.audioDataUrl);
+      const totalVoiceSec = state.voiceNote.durationSec || Math.round(voiceDuration) || 8;
+
+      const waveBars = Array.from({ length: 28 }).map((_, i) => {
+        const heights = [12, 24, 16, 30, 20, 28, 14, 32, 18, 26, 12, 24, 16, 30, 22, 14, 28, 18, 26, 12, 24, 16, 28, 20, 14, 22, 16, 12];
+        const h = heights[i % heights.length];
+        const active = isPlayingVoiceNote && i % 2 === 0;
+        return `<span style="height: ${h}px;" class="w-1 rounded-full ${active ? 'bg-[#C83755] animate-pulse' : 'bg-[#D9A7B2]'} transition-all"></span>`;
+      }).join('');
+
+      return `
+        <div class="flex-1 flex flex-col justify-between px-5 py-6 bg-[#FAF4F1]">
+          <div>
+            <div class="text-xs text-[#8D7B81] mb-1">
+              A letter from ${sName}
+            </div>
+            <h2 class="font-serif-display text-3xl font-bold text-[#221A1D] mb-4">
+              Marked by <span class="italic text-[#7A2E3F]">hand</span>
+            </h2>
+
+            <!-- Letter Card with Hand-Drawn SVG Overlay -->
+            <div key="${redrawCounter}" class="relative bg-white rounded-3xl border border-[#EEDADF] p-6 shadow-2xs mb-4 overflow-hidden">
+              <svg viewBox="0 0 320 180" class="pointer-events-none absolute inset-0 w-full h-full" fill="none">
+                <!-- Hand-drawn red loop around first line -->
+                <path
+                  class="draw-stroke-circle"
+                  d="M 22 44 C 20 16, 290 14, 296 42 C 300 66, 36 68, 30 46"
+                  stroke="#D63A54"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                />
+                <!-- Hand-drawn underline -->
+                <path
+                  class="draw-stroke-line"
+                  d="M 45 78 Q 130 70 210 77"
+                  stroke="#E5A93C"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <p class="relative z-10 font-handwriting text-2xl sm:text-[26px] text-[#221A1D] leading-relaxed whitespace-pre-line">
+                ${escapeHtml(letterText)}
+              </p>
+
+              <div class="relative z-10 mt-5 flex items-center justify-end gap-2 font-handwriting text-2xl text-[#8A394C]">
+                <span>♥</span>
+                <span>${sName}</span>
+              </div>
+            </div>
+
+            <!-- Real Audio Voice Note Player -->
+            ${
+              hasVoice
+                ? `<div class="bg-white rounded-2xl border border-[#EEDADF] p-3.5 shadow-2xs mb-3 flex items-center gap-3">
+                     <button
+                       type="button"
+                       onclick="togglePreviewVoicePlayback()"
+                       class="w-10 h-10 rounded-full bg-[#C83755] hover:bg-[#A82A43] text-white flex items-center justify-center text-sm font-bold shrink-0 shadow-xs active:scale-95 transition"
+                     >
+                       ${isPlayingVoiceNote ? '❚❚' : '▶'}
+                     </button>
+                     <div class="flex-1 flex items-center justify-between gap-1 overflow-hidden">
+                       ${waveBars}
+                     </div>
+                     <span id="voice-play-time" class="text-xs font-bold text-[#6E5E63] tabular-nums shrink-0">
+                       ${formatSec(voiceCurrentTime || totalVoiceSec)}
+                     </span>
+                     <audio
+                       id="preview-voice-audio-el"
+                       src="${state.voiceNote.audioDataUrl}"
+                       onloadedmetadata="voiceDuration = this.duration || ${totalVoiceSec};"
+                       ontimeupdate="voiceCurrentTime = this.currentTime; const t = document.getElementById('voice-play-time'); if(t) t.textContent = formatSec(this.currentTime);"
+                       onended="isPlayingVoiceNote = false; voiceCurrentTime = 0; render();"
+                       class="hidden"
+                     ></audio>
+                   </div>`
+                : ''
+            }
+
+            <button
+              type="button"
+              onclick="redrawCounter++; SoundEngine.playTap(); render();"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white border border-[#EEDADF] text-xs font-bold text-[#221A1D] hover:border-[#7A2E3F]"
+            >
+              <span>✎</span>
+              <span>Redraw</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="stopPreviewVoicePlayback(); nextPreviewScene();"
+            class="w-full mt-6 py-3.5 px-6 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-base shadow-md transition active:scale-[0.99]"
+          >
+            Keep going
+          </button>
+        </div>
+      `;
+    }
+
+    function togglePreviewVoicePlayback() {
+      const audio = document.getElementById('preview-voice-audio-el');
+      if (!audio) return;
+      if (isPlayingVoiceNote) {
+        audio.pause();
+        isPlayingVoiceNote = false;
+      } else {
+        audio.play().then(() => {
+          isPlayingVoiceNote = true;
+          render();
+        }).catch(() => {
+          showToast('Tap again to play recorded audio.', 'error');
+        });
+      }
+      render();
+    }
+
+    function stopPreviewVoicePlayback() {
+      const audio = document.getElementById('preview-voice-audio-el');
+      if (audio) {
+        try { audio.pause(); } catch {}
+      }
+      isPlayingVoiceNote = false;
+      voiceCurrentTime = 0;
+    }
+
+    /* --- Scene 12: Forever Meter, Fireworks & Keepsake Card --- */
+    let tiltRx = 0;
+    let tiltRy = 0;
+    let tiltShineX = 50;
+    let tiltShineY = 50;
+
+    function renderScene12ForeverAndKeepsake() {
+      const pName = escapeHtml(state.partnerName || 'Ananya');
+      const sName = escapeHtml(state.senderName || 'Rahul');
+      const stats = getAnniversaryStats(state.anniversaryDate, state.firstMetDate);
+      const reasonsCount = state.reasons.filter((r) => r.trim()).length;
+      const promisesCount = state.promises.length;
+      const photosCount = state.photos.length;
+
+      // View A: Forever Question
+      if (!foreverNoted && !showFireworks) {
+        return `
+          <div class="flex-1 flex flex-col items-center justify-center px-6 py-10 bg-[#FAF4F1]">
+            <div class="w-full bg-white rounded-3xl border border-[#EEDADF] p-6 shadow-sm">
+              <div class="text-xs font-medium text-[#8D7B81] mb-1.5">
+                One question, ${pName}
+              </div>
+              <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#221A1D] leading-snug mb-6">
+                Will you keep choosing me, for every year after this one?
+              </h2>
+
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-bold text-[#7A2E3F]">Forever meter</span>
+                <span class="text-[#8D7B81] tabular-nums">${foreverMeter}%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-[#F3E6E9] overflow-hidden mb-1.5">
+                <div
+                  class="h-full bg-gradient-to-r from-[#7A2E3F] to-[#D63A54] transition-all duration-300"
+                  style="width: ${foreverMeter}%;"
+                ></div>
+              </div>
+              <div class="text-[11px] text-[#8D7B81] mb-6">Take your time.</div>
+
+              <button
+                type="button"
+                onclick="triggerForeverAlways()"
+                class="w-full py-3.5 px-6 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-base shadow-md transition active:scale-[0.98] flex items-center justify-center gap-2 mb-3"
+              >
+                <span>♥</span>
+                <span>Always</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="nudgeForeverMeter()"
+                class="w-full py-2.5 px-4 rounded-xl bg-white border border-[#EEDADF] text-xs font-semibold text-[#6E5E63] hover:border-[#7A2E3F]"
+              >
+                Not yet
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // View B: Night Sky Fireworks Celebration
+      if (foreverNoted && !showFireworks) {
+        return `
+          <div class="flex-1 flex flex-col items-center justify-between px-6 py-10 text-center text-white night-sky-bg relative overflow-hidden">
+            <div class="text-xs font-medium text-white/75">
+              Forever. Noted.
+            </div>
+
+            <!-- Cute Rose Bear Sticker & Fireworks SVG -->
+            <div class="my-4 flex flex-col items-center">
+              <svg viewBox="0 0 280 180" class="w-64 h-44 mb-2">
+                <circle cx="65" cy="52" r="3" fill="#FF758F" />
+                <line x1="65" y1="52" x2="45" y2="30" stroke="#FF758F" stroke-width="1.5" />
+                <line x1="65" y1="52" x2="88" y2="32" stroke="#FFB3C1" stroke-width="1.5" />
+                <line x1="65" y1="52" x2="65" y2="22" stroke="#FFE5EC" stroke-width="1.5" />
+
+                <circle cx="215" cy="48" r="3" fill="#FFD166" />
+                <line x1="215" y1="48" x2="195" y2="26" stroke="#FFD166" stroke-width="1.5" />
+                <line x1="215" y1="48" x2="236" y2="28" stroke="#FF758F" stroke-width="1.5" />
+                <line x1="215" y1="48" x2="215" y2="18" stroke="#FFFFFF" stroke-width="1.5" />
+              </svg>
+
+              <div class="px-4 py-2 rounded-2xl bg-white/95 text-[#221A1D] shadow-lg inline-flex items-center gap-2 -mt-20 mb-14">
+                <span class="text-2xl">🐻‍❄️🌹</span>
+                <span class="font-handwriting text-2xl text-[#7A2E3F]">for you</span>
+              </div>
+            </div>
+
+            <div class="relative z-10 w-full max-w-[330px]">
+              <div class="font-handwriting text-2xl text-amber-200/90 mb-1">
+                Forever, noted.
+              </div>
+              <h2 class="font-serif-display text-3xl font-bold text-white mb-1.5">
+                Happy anniversary
+              </h2>
+              <p class="text-xs text-white/75 mb-6">
+                Here's to year ${stats.nthNumber}, and every one after it.
+              </p>
+
+              <button
+                type="button"
+                onclick="SoundEngine.playStepAdvance(); showFireworks = true; render();"
+                class="w-full py-3.5 px-6 rounded-2xl bg-[#8A3246] hover:bg-[#732638] text-white font-bold text-sm shadow-lg transition active:scale-[0.98] flex items-center justify-center gap-2"
+              >
+                <span>🎁</span>
+                <span>See your keepsake</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // View C: Final Keepsake Card ("Tilt it in the light")
+      return `
+        <div class="flex-1 flex flex-col justify-between px-5 py-7 bg-[#FAF4F1]">
+          <div>
+            <div class="text-xs text-[#8D7B81] mb-1">
+              Tilt it in the light
+            </div>
+            <h2 class="font-serif-display text-3xl font-bold text-[#221A1D] mb-5">
+              A <span class="italic text-[#7A2E3F]">keepsake</span>
+            </h2>
+
+            <!-- 3D Tilt Keepsake Card -->
+            <div
+              id="keepsake-tilt-card"
+              onmousemove="handleKeepsakeTilt(event)"
+              onmouseleave="resetKeepsakeTilt()"
+              ontouchmove="if(event.touches[0]) handleKeepsakeTilt(event.touches[0])"
+              ontouchend="resetKeepsakeTilt()"
+              style="
+                transform: perspective(800px) rotateX(${tiltRx}deg) rotateY(${tiltRy}deg);
+                background: radial-gradient(circle at ${tiltShineX}% ${tiltShineY}%, rgba(255,250,240,0.95), #F3E3DC 72%);
+              "
+              class="relative mx-auto w-full max-w-[320px] rounded-2xl border-2 border-[#D4B475] p-6 shadow-xl transition-transform duration-150 select-none"
+            >
+              <div class="border border-[#E5CFA2] rounded-xl p-5 text-center">
+                <div class="text-[11px] tracking-widest uppercase text-[#8D7B81] mb-2">
+                  A keepsake for
+                </div>
+
+                <div class="font-serif-display text-2xl font-bold text-[#221A1D]">
+                  ${pName}
+                </div>
+                <div class="font-handwriting text-xl text-[#8A394C] my-0.5">
+                  and
+                </div>
+                <div class="font-serif-display text-2xl font-bold text-[#221A1D] mb-3">
+                  ${sName}
+                </div>
+
+                <div class="text-xs text-[#6E5E63] mb-5">
+                  ${stats.years} ${stats.years === 1 ? 'year' : 'years'}, since ${escapeHtml(stats.formattedDate)}
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 border-t border-b border-[#EEDADF] py-3 mb-4 tabular-nums">
+                  <div>
+                    <div class="text-base font-extrabold text-[#221A1D]">${photosCount}</div>
+                    <div class="text-[11px] text-[#8D7B81]">photos</div>
+                  </div>
+                  <div>
+                    <div class="text-base font-extrabold text-[#221A1D]">${promisesCount}</div>
+                    <div class="text-[11px] text-[#8D7B81]">promises</div>
+                  </div>
+                  <div>
+                    <div class="text-base font-extrabold text-[#221A1D]">${reasonsCount}</div>
+                    <div class="text-[11px] text-[#8D7B81]">reasons</div>
+                  </div>
+                </div>
+
+                <div class="font-handwriting text-2xl text-[#8A394C]">
+                  ${sName}
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="enterPreviewScene(0)"
+              class="w-full mt-5 py-3 px-4 rounded-2xl bg-white border border-[#EEDADF] hover:border-[#7A2E3F] text-xs font-bold text-[#221A1D] shadow-2xs transition"
+            >
+              Watch it again
+            </button>
+          </div>
+
+          <!-- "Send it" CTA (only visible in preview/builder flow) -->
+          <button
+            type="button"
+            onclick="openCheckout()"
+            class="w-full mt-5 py-3.5 px-6 rounded-2xl bg-[#7A2E3F] hover:bg-[#642332] text-white font-bold text-base shadow-md transition active:scale-[0.99]"
+          >
+            Send it
+          </button>
+        </div>
+      `;
+    }
+
+    function nudgeForeverMeter() {
+      SoundEngine.playTap();
+      foreverMeter = Math.min(90, foreverMeter + 35);
+      render();
+      showToast('The forever meter went up! Tap Always whenever you are ready.');
+    }
+
+    function triggerForeverAlways() {
+      SoundEngine.playUnlockChord();
+      foreverMeter = 100;
+      foreverNoted = true;
+      render();
+    }
+
+    function handleKeepsakeTilt(pt) {
+      const card = document.getElementById('keepsake-tilt-card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const px = ((pt.clientX - rect.left) / rect.width) * 100;
+      const py = ((pt.clientY - rect.top) / rect.height) * 100;
+      tiltShineX = Math.max(0, Math.min(100, px));
+      tiltShineY = Math.max(0, Math.min(100, py));
+      tiltRy = ((px - 50) / 50) * 10;
+      tiltRx = -((py - 50) / 50) * 10;
+
+      card.style.transform = `perspective(800px) rotateX(${tiltRx.toFixed(1)}deg) rotateY(${tiltRy.toFixed(1)}deg)`;
+      card.style.background = `radial-gradient(circle at ${tiltShineX.toFixed(0)}% ${tiltShineY.toFixed(0)}%, rgba(255,252,244,0.98), #F3E3DC 72%)`;
+    }
+
+    function resetKeepsakeTilt() {
+      tiltRx = 0;
+      tiltRy = 0;
+      tiltShineX = 50;
+      tiltShineY = 50;
+      const card = document.getElementById('keepsake-tilt-card');
+      if (card) {
+        card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg)';
+        card.style.background = 'radial-gradient(circle at 50% 50%, rgba(255,250,240,0.95), #F3E3DC 72%)';
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 6. PAYMENT / CHECKOUT SCREEN (bKash + 01799615706 + TxnID)
+     * =========================================================================
+     */
+    function openCheckout() {
+      stopPreviewVoicePlayback();
+      SoundEngine.playStepAdvance();
+      state.screen = 'checkout';
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCheckoutScreen() {
+      const pName = escapeHtml(state.partnerName || 'Ananya');
+      const sName = escapeHtml(state.senderName || 'Rahul');
+      const co = state.checkout;
+      const stats = getAnniversaryStats(state.anniversaryDate, state.firstMetDate);
+      const savedOrders = loadOrders();
+
+      return `
+        ${renderTopBar({
+          showBack: true,
+          backAction: 'enterPreviewScene(12)',
+          centerBadge: `<span class="text-xs font-bold text-[#7A2E3F]">bKash Checkout</span>`,
+          showCheckoutShortcut: false,
+        })}
+
+        <main class="flex-1 px-5 pt-4 pb-12 space-y-4">
+          <!-- Gift Summary Header Card -->
+          <div class="bg-white rounded-3xl border border-[#EEDADF] p-4 shadow-2xs flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-[#FCE8ED] text-[#7A2E3F] flex items-center justify-center text-xl">
+                💍
+              </div>
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#8D7B81]">Your gift</div>
+                <div class="font-serif-display text-lg font-bold text-[#221A1D]">
+                  Anniversary surprise for ${pName}
+                </div>
+                <div class="text-[11px] text-[#6E5E63]">
+                  From ${sName} · ${stats.ordinal} anniversary
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="enterPreviewScene(12)"
+              class="w-8 h-8 rounded-full bg-[#FAF4F1] text-[#6E5E63] hover:text-[#221A1D] font-bold text-xs flex items-center justify-center"
+              title="Back to keepsake"
+            >
+              ✕
+            </button>
+          </div>
+
+          <!-- Offer & Price Breakdown -->
+          <div class="bg-white rounded-3xl border border-[#EEDADF] p-4 shadow-2xs">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#FDECEF] text-[#7A2E3F] text-[11px] font-bold">
+                Launch offer · 60% off
+              </span>
+              <span class="text-xs font-semibold text-[#6E5E63]">
+                <s class="text-[#A8969C] mr-1.5">৳499</s> -৳300
+              </span>
+            </div>
+
+            <div class="flex items-baseline justify-between mb-3">
+              <span class="text-sm font-bold text-[#221A1D]">To pay</span>
+              <span class="text-2xl font-extrabold text-[#221A1D] tabular-nums">৳${GIFT_PRICE_BDT}</span>
+            </div>
+
+            <ul class="space-y-1.5 text-xs text-[#4A3B40] border-t border-[#F4E7EB] pt-3">
+              <li class="flex items-center gap-2"><span class="text-[#2E8B57] font-bold">✓</span><span>A private page made only for ${pName}</span></li>
+              <li class="flex items-center gap-2"><span class="text-[#2E8B57] font-bold">✓</span><span>Opens on any phone, no app needed</span></li>
+              <li class="flex items-center gap-2"><span class="text-[#2E8B57] font-bold">✓</span><span>Stays live for 90 days</span></li>
+            </ul>
+          </div>
+
+          <!-- bKash Payment Card (#E2136E & 01799615706) -->
+          <div class="rounded-3xl bg-white border-2 border-[#E2136E]/40 overflow-hidden shadow-sm">
+            <div class="bg-[#E2136E] text-white px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-white text-[#E2136E] font-extrabold text-sm flex items-center justify-center">
+                  b
+                </span>
+                <div>
+                  <div class="text-sm font-extrabold leading-tight">bKash Payment</div>
+                  <div class="text-[11px] text-white/85">Send Money / Payment in Bangladesh</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold">
+                ৳${GIFT_PRICE_BDT} BDT
+              </span>
+            </div>
+
+            <div class="p-4 space-y-4">
+              <!-- Merchant/Personal bKash Number Box -->
+              <div class="rounded-2xl bg-[#FFF4F9] border border-[#F7C2DA] p-3.5 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-bold text-[#E2136E] uppercase tracking-wider">
+                    bKash Account Number
+                  </div>
+                  <div class="text-lg font-extrabold text-[#221A1D] tabular-nums tracking-wide mt-0.5">
+                    ${BKASH_NUMBER}
+                  </div>
+                  <div class="text-[11px] text-[#6E5E63] mt-0.5">
+                    Send <strong>৳${GIFT_PRICE_BDT}</strong> to this number, then enter your sender number &amp; TxnID below.
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="copyToClipboardFallback('${BKASH_NUMBER}', 'bKash number ${BKASH_NUMBER} copied!')"
+                  class="px-3 py-2 rounded-xl bg-[#E2136E] hover:bg-[#C60F5E] text-white text-xs font-bold shrink-0 active:scale-95 transition"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <!-- Step-by-step instructions -->
+              <div class="text-xs text-[#5A4A50] bg-[#FAF4F1] rounded-2xl p-3 space-y-1 border border-[#EEDADF]">
+                <div class="font-bold text-[#221A1D]">How to pay via bKash:</div>
+                <div>1. Open your bKash App or dial <strong>*247#</strong></div>
+                <div>2. Choose <strong>Send Money</strong> and enter <strong>${BKASH_NUMBER}</strong></div>
+                <div>3. Enter amount <strong>৳${GIFT_PRICE_BDT}</strong> &amp; complete with your PIN</div>
+                <div>4. Copy the <strong>TxnID</strong> from confirmation and paste below</div>
+              </div>
+
+              <!-- Sender bKash Number Input -->
+              <div>
+                <label class="block text-xs font-bold text-[#221A1D] mb-1.5">
+                  Your bKash Account Number (যে নম্বর থেকে টাকা পাঠিয়েছেন) <span class="text-[#E2136E]">*</span>
+                </label>
+                <input
+                  type="tel"
+                  value="${escapeHtml(co.senderBkashNumber)}"
+                  placeholder="e.g. 017XXXXXXXX"
+                  oninput="updateCheckoutField('senderBkashNumber', this.value)"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF4F1] border border-[#E5CBD2] text-sm font-semibold text-[#221A1D] focus:outline-none focus:border-[#E2136E]"
+                />
+              </div>
+
+              <!-- Transaction ID (TxnID) Input -->
+              <div>
+                <label class="block text-xs font-bold text-[#221A1D] mb-1.5">
+                  bKash Transaction ID (TxnID) <span class="text-[#E2136E]">*</span>
+                </label>
+                <input
+                  type="text"
+                  value="${escapeHtml(co.txnId)}"
+                  placeholder="e.g. B8K4M92XYZ"
+                  oninput="updateCheckoutField('txnId', this.value.toUpperCase())"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF4F1] border border-[#E5CBD2] text-sm font-bold uppercase text-[#221A1D] tracking-wider focus:outline-none focus:border-[#E2136E]"
+                />
+              </div>
+
+              <!-- Optional WhatsApp & Email -->
+              <div class="grid grid-cols-1 gap-3 pt-1">
+                <div>
+                  <label class="block text-xs font-bold text-[#6E5E63] mb-1">Your WhatsApp number (optional)</label>
+                  <input
+                    type="tel"
+                    value="${escapeHtml(co.whatsappNumber)}"
+                    placeholder="+880 17XXXXXXXX"
+                    oninput="updateCheckoutField('whatsappNumber', this.value)"
+                    class="w-full px-3.5 py-2 rounded-xl bg-[#FAF4F1] border border-[#EEDADF] text-xs text-[#221A1D] focus:outline-none focus:border-[#7A2E3F]"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#6E5E63] mb-1">Email (optional)</label>
+                  <input
+                    type="email"
+                    value="${escapeHtml(co.email)}"
+                    placeholder="you@example.com"
+                    oninput="updateCheckoutField('email', this.value)"
+                    class="w-full px-3.5 py-2 rounded-xl bg-[#FAF4F1] border border-[#EEDADF] text-xs text-[#221A1D] focus:outline-none focus:border-[#7A2E3F]"
+                  />
+                </div>
+              </div>
+
+              <label class="flex items-start gap-2.5 text-xs text-[#5A4A50] cursor-pointer pt-1">
+                <input
+                  type="checkbox"
+                  ${co.sendWhatsappLink ? 'checked' : ''}
+                  onchange="updateCheckoutField('sendWhatsappLink', this.checked)"
+                  class="mt-0.5 rounded accent-[#E2136E]"
+                />
+                <span>Send my OurMoments Anniversary gift link on WhatsApp</span>
+              </label>
+
+              <button
+                type="button"
+                onclick="confirmBkashOrder()"
+                class="w-full py-3.5 px-5 rounded-2xl bg-[#E2136E] hover:bg-[#C60F5E] text-white font-extrabold text-sm sm:text-base shadow-md transition active:scale-[0.99]"
+              >
+                Confirm Payment &amp; Generate Link · ৳${GIFT_PRICE_BDT}
+              </button>
+            </div>
+          </div>
+
+          <!-- Confirmed Receipt Card -->
+          ${
+            co.lastConfirmedOrder
+              ? `<div class="rounded-3xl bg-[#F2FBF5] border border-[#A8DFBC] p-4 space-y-2 shadow-2xs">
+                   <div class="flex items-center justify-between">
+                     <span class="text-xs font-extrabold text-[#1E6B42] uppercase tracking-wider">✓ Payment Submitted</span>
+                     <span class="text-[11px] font-bold text-[#1E6B42]">${escapeHtml(co.lastConfirmedOrder.createdAt)}</span>
+                   </div>
+                   <div class="text-xs text-[#221A1D] space-y-1">
+                     <div><strong>To bKash:</strong> ${BKASH_NUMBER} (৳${GIFT_PRICE_BDT})</div>
+                     <div><strong>From bKash:</strong> ${escapeHtml(co.lastConfirmedOrder.senderBkashNumber)}</div>
+                     <div><strong>TxnID:</strong> <span class="font-extrabold text-[#7A2E3F]">${escapeHtml(co.lastConfirmedOrder.txnId)}</span></div>
+                     <div><strong>Gift PIN:</strong> <span class="font-bold">${escapeHtml(co.lastConfirmedOrder.pin)}</span></div>
+                   </div>
+                   <div class="pt-1 flex items-center gap-2">
+                     <button
+                       type="button"
+                       onclick="copyToClipboardFallback('Gift for ${pName} | PIN: ${co.lastConfirmedOrder.pin} | bKash TxnID: ${co.lastConfirmedOrder.txnId}', 'Gift & TxnID summary copied!')"
+                       class="px-3 py-1.5 rounded-xl bg-[#1E6B42] text-white text-xs font-bold"
+                     >
+                       Copy Summary
+                     </button>
+                     <button
+                       type="button"
+                       onclick="state.screen = 'pin_lock'; lockEnteredDigits = []; saveState(); render();"
+                       class="px-3 py-1.5 rounded-xl bg-white border border-[#A8DFBC] text-[#1E6B42] text-xs font-bold"
+                     >
+                       Test PIN Lock
+                     </button>
+                   </div>
+                 </div>`
+              : ''
+          }
+
+          ${
+            savedOrders.length > 0
+              ? `<div class="bg-white rounded-2xl border border-[#EEDADF] p-3.5 text-xs text-[#6E5E63]">
+                   <div class="font-bold text-[#221A1D] mb-1.5">Saved bKash Submissions (${savedOrders.length})</div>
+                   <div class="space-y-1.5 max-h-32 overflow-y-auto">
+                     ${savedOrders
+                       .map(
+                         (ord) => `
+                         <div class="flex items-center justify-between py-1 border-b border-[#F7ECEB] last:border-0">
+                           <span>From <strong>${escapeHtml(ord.senderBkashNumber)}</strong> · TxnID: <strong class="text-[#E2136E]">${escapeHtml(ord.txnId)}</strong></span>
+                           <span class="text-[11px] text-[#8D7B81]">৳${ord.amount}</span>
+                         </div>
+                       `
+                       )
+                       .join('')}
+                   </div>
+                 </div>`
+              : ''
+          }
+        </main>
+      `;
+    }
+
+    function updateCheckoutField(key, val) {
+      state.checkout[key] = val;
+      saveState();
+    }
+
+    function confirmBkashOrder() {
+      const senderNum = (state.checkout.senderBkashNumber || '').trim();
+      const txn = (state.checkout.txnId || '').trim().toUpperCase();
+
+      if (!senderNum || senderNum.length < 10) {
+        showToast('Please enter the bKash number you sent money from.', 'error');
+        return;
+      }
+      if (!txn || txn.length < 4) {
+        showToast('Please enter a valid bKash Transaction ID (TxnID).', 'error');
+        return;
+      }
+
+      const orderRecord = {
+        id: 'ORD_' + Date.now().toString(36).toUpperCase(),
+        partnerName: state.partnerName || 'Ananya',
+        senderName: state.senderName || 'Rahul',
+        toBkashNumber: BKASH_NUMBER,
+        senderBkashNumber: senderNum,
+        txnId: txn,
+        amount: GIFT_PRICE_BDT,
+        pin: state.pin || '1234',
+        createdAt: new Date().toLocaleString(),
+      };
+
+      state.checkout.txnId = txn;
+      state.checkout.lastConfirmedOrder = orderRecord;
+      saveOrderToHistory(orderRecord);
+      saveState();
+
+      SoundEngine.playUnlockChord();
+      showToast(`bKash payment recorded! TxnID: ${txn}`, 'success');
+      render();
+    }
+
+    /**
+     * =========================================================================
+     * MAIN RENDER DISPATCHER & INITIALIZATION
+     * =========================================================================
+     */
+    function render() {
+      const appEl = document.getElementById('app');
+      if (!appEl) return;
+
+      if (state.screen === 'splash') {
+        appEl.innerHTML = renderSplashScreen();
+      } else if (state.screen === 'builder') {
+        appEl.innerHTML = renderBuilderScreen();
+      } else if (state.screen === 'wrapping') {
+        appEl.innerHTML = renderWrappingScreen();
+      } else if (state.screen === 'pin_lock') {
+        appEl.innerHTML = renderPinLockScreen();
+      } else if (state.screen === 'preview') {
+        appEl.innerHTML = renderPreviewScreen();
+      } else if (state.screen === 'checkout') {
+        appEl.innerHTML = renderCheckoutScreen();
+      } else {
+        appEl.innerHTML = renderBuilderScreen();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+
+      // Brief opening heartbeat line animation leading into Step 01/07
+      setTimeout(() => {
+        if (state.screen === 'splash') {
+          state.screen = 'builder';
+          state.builderStep = 1;
+          saveState();
+          render();
+        }
+      }, 1750);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+{
+  "entities": {
+    "Gift": {
+      "title": "Gift",
+      "description": "Publicly shareable digital gift experience payload without PII.",
+      "type": "object",
+      "properties": {
+        "occasion": {
+          "type": "string",
+          "enum": [
+            "Birthday",
+            "Girlfriend",
+            "Best Friend",
+            "Anniversary",
+            "Proposal",
+            "Apology",
+            "Photo Puzzle"
+          ],
+          "description": "The gift occasion template."
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Recipient display name."
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Sender display name."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Personal letter or message inside the gift."
+        },
+        "pin": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 6,
+          "pattern": "^[0-9]{4,6}$",
+          "description": "4 or 6 digit PIN code protecting the gift."
+        },
+        "pinHint": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional hint for the recipient."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "description": "Approval status managed by admin."
+        },
+        "customerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the authenticated user who created the gift."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "occasion",
+        "recipientName",
+        "senderName",
+        "message",
+        "pin",
+        "status",
+        "customerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Private payment verification record containing bKash TrxID and customer contact details.",
+      "type": "object",
+      "properties": {
+        "giftId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Linked Gift document ID."
+        },
+        "occasion": {
+          "type": "string",
+          "enum": [
+            "Birthday",
+            "Girlfriend",
+            "Best Friend",
+            "Anniversary",
+            "Proposal",
+            "Apology",
+            "Photo Puzzle"
+          ],
+          "description": "The gift occasion template."
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Recipient display name."
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Sender display name."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Order amount in BDT."
+        },
+        "bkashSender": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 20,
+          "description": "Sender bKash phone number."
+        },
+        "trxId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "bKash transaction ID."
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Optional WhatsApp number for link delivery."
+        },
+        "customerEmail": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Customer email from auth or form."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "description": "Order verification status."
+        },
+        "customerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the customer who placed the order."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "giftId",
+        "occasion",
+        "recipientName",
+        "senderName",
+        "amount",
+        "bkashSender",
+        "trxId",
+        "status",
+        "customerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Role marker document granting admin dashboard privileges.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Verified admin email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp."
+        }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/gifts/{giftId}": {
+      "schema": { "$ref": "#/entities/Gift" },
+      "description": "Stores shareable digital gift payloads without PII."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Stores bKash payment verification orders and contact PII restricted to owner and admin."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role directory."
+    }
+  }
+}

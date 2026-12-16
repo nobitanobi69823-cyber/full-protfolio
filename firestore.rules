@@ -1,0 +1,220 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isSignedInVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isSignedInVerified() && (
+        request.auth.token.email == 'wakilzzman@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidOccasion(occ) {
+      return occ is string && occ in [
+        'Birthday',
+        'Girlfriend',
+        'Best Friend',
+        'Anniversary',
+        'Proposal',
+        'Apology',
+        'Photo Puzzle'
+      ];
+    }
+
+    function isValidGift(data) {
+      return data.keys().hasAll([
+        'occasion',
+        'recipientName',
+        'senderName',
+        'message',
+        'pin',
+        'status',
+        'customerUid',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'occasion',
+        'recipientName',
+        'senderName',
+        'message',
+        'pin',
+        'pinHint',
+        'status',
+        'customerUid',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidOccasion(data.occasion) &&
+      data.recipientName is string && data.recipientName.size() >= 1 && data.recipientName.size() <= 40 &&
+      data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 40 &&
+      data.message is string && data.message.size() >= 1 && data.message.size() <= 2000 &&
+      data.pin is string && data.pin.size() >= 4 && data.pin.size() <= 6 && data.pin.matches('^[0-9]{4,6}$') &&
+      (!('pinHint' in data) || (data.pinHint is string && data.pinHint.size() <= 120)) &&
+      data.status is string && data.status in ['pending', 'approved', 'rejected'] &&
+      data.customerUid is string && isValidId(data.customerUid) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+        'giftId',
+        'occasion',
+        'recipientName',
+        'senderName',
+        'amount',
+        'bkashSender',
+        'trxId',
+        'status',
+        'customerUid',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'giftId',
+        'occasion',
+        'recipientName',
+        'senderName',
+        'amount',
+        'bkashSender',
+        'trxId',
+        'whatsapp',
+        'customerEmail',
+        'status',
+        'customerUid',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidId(data.giftId) &&
+      isValidOccasion(data.occasion) &&
+      data.recipientName is string && data.recipientName.size() >= 1 && data.recipientName.size() <= 40 &&
+      data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 40 &&
+      data.amount is number && data.amount >= 1 && data.amount <= 100000 &&
+      data.bkashSender is string && data.bkashSender.size() >= 6 && data.bkashSender.size() <= 20 &&
+      data.trxId is string && data.trxId.size() >= 4 && data.trxId.size() <= 30 && data.trxId.matches('^[a-zA-Z0-9_\\-]+$') &&
+      (!('whatsapp' in data) || (data.whatsapp is string && data.whatsapp.size() <= 20)) &&
+      (!('customerEmail' in data) || (data.customerEmail is string && data.customerEmail.size() <= 120)) &&
+      data.status is string && data.status in ['pending', 'approved', 'rejected'] &&
+      data.customerUid is string && isValidId(data.customerUid) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'createdAt']) &&
+      data.keys().hasOnly(['email', 'createdAt']) &&
+      data.email is string && data.email.size() >= 3 && data.email.size() <= 120 &&
+      data.createdAt is timestamp;
+    }
+
+    // Connection check document
+    match /test/connection {
+      allow get: if isSignedIn();
+    }
+
+    // Publicly shareable gift cards (no PII stored here)
+    match /gifts/{giftId} {
+      allow get: if isValidId(giftId) && (
+        resource.data.status == 'approved' ||
+        isAdmin() ||
+        isOwner(resource.data.customerUid)
+      );
+      allow list: if isAdmin() || (isSignedIn() && resource.data.customerUid == request.auth.uid);
+      allow create: if isSignedInVerified() &&
+        isValidId(giftId) &&
+        isValidGift(incoming()) &&
+        incoming().customerUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isSignedInVerified() &&
+        isValidId(giftId) &&
+        isValidGift(incoming()) &&
+        incoming().customerUid == existing().customerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            isOwner(existing().customerUid) &&
+            existing().status == 'pending' &&
+            incoming().status == 'pending' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'recipientName',
+              'senderName',
+              'message',
+              'pin',
+              'pinHint',
+              'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(giftId) && isAdmin();
+    }
+
+    // Private bKash orders & customer contact PII
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && (
+        isAdmin() ||
+        isOwner(resource.data.customerUid)
+      );
+      allow list: if isAdmin() || (isSignedIn() && resource.data.customerUid == request.auth.uid);
+      allow create: if isSignedInVerified() &&
+        isValidId(orderId) &&
+        isValidOrder(incoming()) &&
+        incoming().customerUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/gifts/$(incoming().giftId));
+      allow update: if isSignedInVerified() &&
+        isValidId(orderId) &&
+        isValidOrder(incoming()) &&
+        isAdmin() &&
+        incoming().customerUid == existing().customerUid &&
+        incoming().giftId == existing().giftId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    // Admin directory
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(adminUid) && isAdmin() && isValidAdminUser(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(adminUid) && isAdmin() && isValidAdminUser(incoming()) && incoming().createdAt == existing().createdAt && incoming().diff(existing()).affectedKeys().hasOnly(['email']);
+      allow delete: if isValidId(adminUid) && isAdmin();
+    }
+  }
+}

@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Surprise — Our Moments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-main: #d82964;
+      --pink-dark: #b81d52;
+      --pink-soft: #fde8ef;
+      --pink-bg: #fff5f8;
+      --pink-border: #f7c6d7;
+      --bkash-pink: #e2136e;
+      --text-dark: #1c191a;
+      --text-muted: #786c70;
+      --card-bg: #ffffff;
+      --shadow-soft: 0 12px 32px rgba(216, 41, 100, 0.08);
+      --shadow-card: 0 8px 24px rgba(28, 25, 26, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #fff6f9 0%, #ffeef4 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #fff8fa 0%, #fff0f5 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(0,0,0,0.05);
+      overflow-x: hidden;
+    }
+
+    /* Intro Heart Line Animation */
+    #screen-intro {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, #fff7f9 0%, #ffedf3 100%);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #screen-intro.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .heart-path {
+      stroke-dasharray: 650;
+      stroke-dashoffset: 650;
+      animation: drawHeart 2.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes drawHeart {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Top Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 8px;
+      position: relative;
+      z-index: 5;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .back-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #f0dde3;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-dark);
+      font-size: 16px;
+      transition: transform 0.15s;
+    }
+    .back-btn:active { transform: scale(0.92); }
+    .badge-surprise {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid #f5d3df;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pink-main);
+      box-shadow: 0 2px 8px rgba(216,41,100,0.06);
+    }
+    .sound-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-dark);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    /* Builder Step Screens */
+    .step-container {
+      padding: 8px 22px 32px;
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      position: relative;
+      z-index: 2;
+      animation: fadeSlide 0.32s ease;
+    }
+    .step-container.active {
+      display: flex;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-counter {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .step-num {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--pink-main);
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+    .step-total {
+      font-size: 15px;
+      font-weight: 600;
+      color: #a39599;
+    }
+    .step-title {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-top: 8px;
+      letter-spacing: -0.4px;
+    }
+    .step-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+
+    /* Cards & Inputs */
+    .white-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid #faebf0;
+      margin-bottom: 14px;
+    }
+    .field-pill {
+      display: inline-block;
+      background: var(--pink-soft);
+      color: var(--pink-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .text-input {
+      width: 100%;
+      border: 1.5px solid #f0e1e6;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-family: inherit;
+      font-weight: 600;
+      color: var(--text-dark);
+      background: #fffcfd;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .text-input:focus {
+      border-color: var(--pink-main);
+      box-shadow: 0 0 0 3px rgba(216, 41, 100, 0.12);
+      background: #fff;
+    }
+    .text-input::placeholder {
+      color: #b5a7ac;
+      font-weight: 500;
+    }
+
+    /* Primary CTA Button */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 24px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      color: #fff;
+      background: linear-gradient(135deg, #e0316d 0%, #c81e56 100%);
+      box-shadow: 0 8px 20px rgba(216, 41, 100, 0.28);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      margin-top: auto;
+    }
+    .btn-primary:disabled {
+      background: linear-gradient(135deg, #f3a6bf 0%, #eb8fad 100%);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .btn-primary:not(:disabled):active {
+      transform: scale(0.98);
+    }
+
+    /* Step 2: Relation Grid */
+    .relation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 6px;
+    }
+    .relation-card {
+      background: #ffffff;
+      border: 2px solid #faebf0;
+      border-radius: 20px;
+      padding: 24px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.03);
+      transition: all 0.18s ease;
+    }
+    .relation-card:hover, .relation-card.selected {
+      border-color: var(--pink-main);
+      background: #fff5f8;
+      transform: translateY(-2px);
+    }
+    .relation-emoji { font-size: 32px; }
+    .relation-label { font-size: 15px; font-weight: 700; color: var(--text-dark); }
+
+    /* Step 3: Questions */
+    .for-banner {
+      align-self: center;
+      background: var(--pink-soft);
+      color: var(--pink-main);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .question-option {
+      background: #ffffff;
+      border: 1.5px solid #f7dce5;
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.18s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .question-option.selected {
+      background: #fff2f6;
+      border-color: var(--pink-main);
+      color: var(--pink-dark);
+    }
+    .question-option .check-mark {
+      margin-left: auto;
+      color: var(--pink-main);
+      font-weight: 800;
+      display: none;
+    }
+    .question-option.selected .check-mark { display: inline; }
+
+    /* Step 4: Love Cards & Photos */
+    .media-box {
+      background: #fff;
+      border-radius: 22px;
+      padding: 16px;
+      border: 2px solid #faebf0;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s;
+    }
+    .media-box.active-choice { border-color: var(--pink-main); }
+    .media-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .media-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .selected-badge {
+      background: var(--pink-main);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: none;
+    }
+    .media-box.active-choice .selected-badge { display: inline-block; }
+
+    .gif-carousel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #fff8fa;
+      border-radius: 16px;
+      padding: 14px;
+      min-height: 195px;
+      border: 1px solid #f7dce5;
+      cursor: pointer;
+    }
+    .gif-card-display { text-align: center; width: 100%; }
+    .gif-art {
+      font-size: 64px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      animation: pulseLove 1.8s infinite ease-in-out;
+    }
+    @keyframes pulseLove {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .gif-caption { font-size: 18px; font-weight: 800; color: var(--pink-main); letter-spacing: 0.4px; }
+    .carousel-arrows {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .arrow-mini {
+      background: #fff;
+      border: 1px solid #f0d3dd;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pink-main);
+      cursor: pointer;
+    }
+    .curated-note { font-size: 12px; color: var(--text-muted); text-align: center; }
+
+    .photo-dropzone {
+      border: 1.5px dashed #ebb6c8;
+      border-radius: 16px;
+      padding: 20px 14px;
+      text-align: center;
+      background: #fffafc;
+      margin-bottom: 12px;
+    }
+    .photo-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .photo-thumb-wrap {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #f0d3dd;
+    }
+    .photo-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .remove-photo {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      border: none;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .upload-btn {
+      width: 100%;
+      background: var(--pink-main);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Step 5: Letter */
+    .letter-textarea {
+      width: 100%;
+      min-height: 145px;
+      border: 1.5px solid #f2dce3;
+      border-radius: 18px;
+      padding: 16px;
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-dark);
+      background: #fff;
+      resize: none;
+      outline: none;
+    }
+    .letter-textarea:focus { border-color: var(--pink-main); }
+    .word-count-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 8px 4px 16px;
+      font-weight: 600;
+    }
+    .lang-tabs { display: flex; gap: 8px; margin: 8px 0 12px; }
+    .lang-tab {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #ecd4dc;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+    .lang-tab.active {
+      background: var(--pink-main);
+      color: #fff;
+      border-color: var(--pink-main);
+    }
+    .template-card {
+      background: #ffffff;
+      border: 1px solid #f7dce5;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--pink-dark);
+      font-weight: 600;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .template-card:hover { border-color: var(--pink-main); transform: translateY(-1px); }
+
+    /* Step 6: PIN Lock */
+    .pin-toggle {
+      display: inline-flex;
+      background: #f8e6ec;
+      padding: 4px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .pin-len-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .pin-len-btn.active { background: var(--pink-main); color: #fff; }
+    .pin-boxes {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .pin-box {
+      width: 54px;
+      height: 58px;
+      border: 2px solid #ecd3dc;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-dark);
+      background: #fff;
+      outline: none;
+    }
+    .pin-box.six-mode { width: 42px; height: 50px; font-size: 19px; }
+    .pin-box:focus {
+      border-color: var(--pink-main);
+      box-shadow: 0 0 0 3px rgba(216,41,100,0.12);
+    }
+    .hide-pin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #ecd3dc;
+      background: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .lock-info-note {
+      background: #fff3f7;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    /* Weaving / Loading Screen */
+    #screen-weaving {
+      display: none;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    #screen-weaving.active { display: flex; }
+    .weaving-card {
+      background: #fff;
+      border-radius: 26px;
+      padding: 32px 24px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #f7dce5;
+    }
+    .spool-icon {
+      font-size: 46px;
+      display: inline-block;
+      animation: wobble 1.2s infinite ease-in-out;
+      margin-bottom: 10px;
+    }
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+    .weaving-list {
+      list-style: none;
+      text-align: left;
+      margin-top: 22px;
+      border-top: 1px solid #f6e6ec;
+      padding-top: 16px;
+    }
+    .weaving-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      padding: 8px 0;
+      color: #a39599;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .weaving-item.done { color: var(--pink-main); font-weight: 700; }
+    .weaving-item.current { color: var(--text-dark); font-weight: 600; }
+
+    /* Preview Unlock Screen */
+    #screen-unlock {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding: 16px 22px 32px;
+    }
+    #screen-unlock.active { display: flex; }
+    .preview-tag {
+      background: #1c191a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      align-self: flex-start;
+      margin-bottom: 18px;
+    }
+    .envelope-badge {
+      width: 82px;
+      height: 62px;
+      background: #fff;
+      border: 2px solid #f2ceda;
+      border-radius: 14px;
+      margin: 12px auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(216,41,100,0.12);
+    }
+    .envelope-lock {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--pink-main);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .unlock-center {
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .private-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: var(--pink-main);
+      margin-bottom: 6px;
+    }
+    .unlock-for-title { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
+    .hint-box {
+      background: #fff;
+      border: 1px solid #f4d6e0;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin: 14px 0 18px;
+    }
+    .unlock-links { display: flex; justify-content: center; gap: 24px; margin-top: 16px; }
+    .text-link-btn {
+      background: none;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .pin-error {
+      color: #d91e36;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      min-height: 18px;
+    }
+
+    /* Proposal Screen */
+    #screen-proposal {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding: 16px 20px 28px;
+      background: linear-gradient(180deg, #ffdce8 0%, #fff4f8 50%, #ffe6ef 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    #screen-proposal.active { display: flex; }
+    .proposal-top { display: flex; justify-content: space-between; align-items: center; }
+    .pill-back {
+      background: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--pink-main);
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    }
+    .yellow-preview-pill {
+      align-self: center;
+      background: #fde047;
+      color: #422006;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin: 14px 0 18px;
+    }
+    .proposal-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
+      padding: 36px 22px 44px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(216, 41, 100, 0.14);
+      position: relative;
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .big-sparkle-heart {
+      font-size: 56px;
+      margin-bottom: 14px;
+      animation: heartbeat 1.4s infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.12); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.08); }
+    }
+    .proposal-name { font-size: 32px; font-weight: 800; color: var(--pink-main); margin-bottom: 8px; }
+    .proposal-question {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 28px;
+      line-height: 1.35;
+    }
+    .yes-btn {
+      background: linear-gradient(135deg, #f43f5e 0%, #d82964 100%);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 46px;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(216, 41, 100, 0.35);
+      transition: transform 0.2s ease;
+      z-index: 3;
+    }
+    .no-btn-wrap {
+      margin-top: 22px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .no-btn {
+      background: #f5f3f4;
+      color: #574e51;
+      border: 1px solid #e5dfe1;
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 4;
+    }
+    .plea-text {
+      margin-top: 20px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--pink-main);
+      min-height: 20px;
+    }
+
+    /* Celebration & Letter Screen */
+    #screen-celebrate {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding: 16px 20px 32px;
+      background: linear-gradient(180deg, #ffd6e5 0%, #fff2f6 55%, #ffe6ef 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+    #screen-celebrate.active { display: flex; }
+    .confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 20; }
+    .yay-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--pink-main);
+      text-align: center;
+      line-height: 1.25;
+    }
+    .knew-sub {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 8px 0 22px;
+    }
+
+    .sealed-envelope-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 34px 20px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(216, 41, 100, 0.12);
+      border: 1px solid #f7d2df;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .sealed-envelope-card:active { transform: scale(0.98); }
+    .opened-letter-card {
+      display: none;
+      background: #fffdf9;
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: 0 14px 36px rgba(216, 41, 100, 0.14);
+      border: 1.5px solid #f7d2df;
+      position: relative;
+      margin-top: 8px;
+    }
+    .letter-top-seal {
+      width: 34px;
+      height: 26px;
+      background: #fff;
+      border: 1.5px solid #f0c2d2;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: -38px auto 14px;
+      font-size: 14px;
+    }
+    .letter-dear {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--pink-main);
+      margin-bottom: 12px;
+    }
+    .letter-body-text {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #2b2628;
+      white-space: pre-wrap;
+      min-height: 80px;
+    }
+    .letter-sign {
+      text-align: right;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--pink-main);
+      margin-top: 16px;
+    }
+    .see-photos-btn {
+      margin: 22px auto 0;
+      background: #fff;
+      border: 1.5px solid #f0c2d2;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+
+    #polaroid-section {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeSlide 0.35s ease;
+    }
+    .polaroid-frame {
+      background: #fff;
+      padding: 14px 14px 20px;
+      border-radius: 18px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .polaroid-img-box {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff5f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .polaroid-img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .polaroid-caption {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--pink-main);
+      margin-top: 12px;
+    }
+    .photo-nav-dots { display: flex; gap: 8px; margin-bottom: 12px; }
+    .dot-btn {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: #e5b8c7;
+      cursor: pointer;
+    }
+    .dot-btn.active { background: var(--pink-main); width: 22px; border-radius: 999px; }
+    .bottom-feel-note {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pink-main);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    /* bKash Checkout Screen */
+    #screen-checkout {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding: 18px 20px 36px;
+      background: #fff8fa;
+    }
+    #screen-checkout.active { display: flex; }
+    .checkout-summary {
+      background: #fff;
+      border-radius: 22px;
+      padding: 20px;
+      border: 1px solid #f5d3df;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+    }
+    .discount-pill {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin: 8px 0;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid #f5e6eb;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+    .checklist {
+      list-style: none;
+      font-size: 13.5px;
+      color: var(--text-dark);
+      line-height: 1.9;
+      font-weight: 600;
+    }
+
+    .bkash-box {
+      background: linear-gradient(135deg, #fff0f6 0%, #ffe3ef 100%);
+      border: 2px solid #f5a9c8;
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 22px rgba(226, 19, 110, 0.08);
+    }
+    .bkash-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .bkash-badge {
+      background: var(--bkash-pink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+    .bkash-number-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1.5px solid #f5b8d0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 10px 0;
+    }
+    .bkash-number-text {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--bkash-pink);
+      letter-spacing: 0.4px;
+    }
+    .copy-num-btn {
+      background: var(--bkash-pink);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bkash-steps {
+      font-size: 12.5px;
+      color: #4a353e;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+    .wa-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .wa-code {
+      background: #fff5f8;
+      border: 1.5px solid #f0e1e6;
+      border-radius: 14px;
+      padding: 14px 12px;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .field-label-bold {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+    .field-sub-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+    .confirm-receipt {
+      display: none;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      color: #065f46;
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 14px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Intro Heart Drawing Animation -->
+  <div id="screen-intro">
+    <svg width="320" height="120" viewBox="0 0 320 120" fill="none">
+      <path class="heart-path"
+        d="M 20 68 Q 85 55, 145 64 C 155 42, 130 22, 148 16 C 162 12, 165 34, 160 44 C 168 32, 188 18, 195 32 C 202 46, 175 64, 160 72 Q 225 60, 300 68"
+        stroke="#d82964" stroke-width="2.6" stroke-linecap="round" fill="none" />
+    </svg>
+  </div>
+
+  <!-- Top Header for Builder Steps -->
+  <div class="top-bar" id="builder-topbar">
+    <div class="nav-left">
+      <button class="back-btn" id="btn-step-back" onclick="prevStep()">‹</button>
+      <div class="badge-surprise">🎁 Surprise</div>
+    </div>
+    <button class="sound-btn" id="sound-toggle-1" onclick="toggleAudio()" title="Toggle Music">🔊</button>
+  </div>
+
+  <!-- STEP 01: Who is this for? -->
+  <div class="step-container active" id="step-1">
+    <div class="step-counter">
+      <span class="step-num">01</span>
+      <span class="step-total">/ 05</span>
+    </div>
+    <h1 class="step-title">Who is this for?</h1>
+    <p class="step-sub">You're about to make someone's day unforgettable</p>
+
+    <div class="white-card">
+      <span class="field-pill">Their name</span>
+      <input type="text" id="input-their-name" class="text-input" placeholder="Their name..." oninput="validateStep1()" />
+    </div>
+
+    <div class="white-card">
+      <span class="field-pill">Your name</span>
+      <input type="text" id="input-your-name" class="text-input" placeholder="Your name..." oninput="validateStep1()" />
+    </div>
+
+    <button class="btn-primary" id="btn-step-1" disabled onclick="goToStep(2)">Continue →</button>
+  </div>
+
+  <!-- STEP 02: Who are they to you? -->
+  <div class="step-container" id="step-2">
+    <div class="step-counter">
+      <span class="step-num">02</span>
+      <span class="step-total">/ 05</span>
+    </div>
+    <h1 class="step-title">Who are they to you?</h1>
+    <p class="step-sub">Pick what fits best</p>
+
+    <div class="relation-grid">
+      <div class="relation-card" onclick="selectRelation('Girlfriend', this)">
+        <div class="relation-emoji">💑</div>
+        <div class="relation-label">Girlfriend</div>
+      </div>
+      <div class="relation-card" onclick="selectRelation('Boyfriend', this)">
+        <div class="relation-emoji">💏</div>
+        <div class="relation-label">Boyfriend</div>
+      </div>
+      <div class="relation-card" onclick="selectRelation('Female Bestie', this)">
+        <div class="relation-emoji">💜</div>
+        <div class="relation-label">Female Bestie</div>
+      </div>
+      <div class="relation-card" onclick="selectRelation('Male Bestie', this)">
+        <div class="relation-emoji">💙</div>
+        <div class="relation-label">Male Bestie</div>
+      </div>
+      <div class="relation-card" onclick="selectRelation('Brother', this)">
+        <div class="relation-emoji">🧡</div>
+        <div class="relation-label">Brother</div>
+      </div>
+      <div class="relation-card" onclick="selectRelation('Sister', this)">
+        <div class="relation-emoji">🌸</div>
+        <div class="relation-label">Sister</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 03: Pick a question -->
+  <div class="step-container" id="step-3">
+    <div class="step-counter">
+      <span class="step-num">03</span>
+      <span class="step-total">/ 05</span>
+    </div>
+    <h1 class="step-title">Pick a question</h1>
+    <p class="step-sub">Or write your own below</p>
+
+    <div class="for-banner" id="banner-for-3">For Anaya</div>
+
+    <div class="question-option" onclick="selectPresetQuestion('💕 Will you be my girlfriend?', this)">
+      <span>💕 Will you be my girlfriend?</span>
+      <span class="check-mark">✓</span>
+    </div>
+    <div class="question-option" onclick="selectPresetQuestion('💍 Will you be mine forever?', this)">
+      <span>💍 Will you be mine forever?</span>
+      <span class="check-mark">✓</span>
+    </div>
+    <div class="question-option" onclick="selectPresetQuestion('🌹 Will you be my valentine?', this)">
+      <span>🌹 Will you be my valentine?</span>
+      <span class="check-mark">✓</span>
+    </div>
+
+    <div class="white-card" style="margin-top: 8px;">
+      <span class="field-pill">Or type your own question</span>
+      <input type="text" id="input-custom-question" class="text-input" placeholder="Or type your own question..." oninput="onCustomQuestionInput()" />
+    </div>
+
+    <button class="btn-primary" id="btn-step-3" disabled onclick="goToStep(4)">Continue →</button>
+  </div>
+
+  <!-- STEP 04: Make it personal -->
+  <div class="step-container" id="step-4">
+    <div class="step-counter">
+      <span class="step-num">04</span>
+      <span class="step-total">/ 05</span>
+    </div>
+    <h1 class="step-title">Make it personal</h1>
+    <p class="step-sub">Use GIFs to express, or upload your own photos</p>
+
+    <div class="media-box active-choice" id="box-love-cards" onclick="chooseMediaMode('gif')">
+      <div class="media-header">
+        <div class="media-title">🎬 Love Cards</div>
+        <span class="selected-badge">✓ Selected</span>
+      </div>
+      <div class="gif-carousel">
+        <div class="gif-card-display">
+          <div class="gif-art" id="gif-art-display">🐧💞🐧</div>
+          <div class="gif-caption" id="gif-caption-display">I LOVE YOU!!!</div>
+        </div>
+      </div>
+      <div class="carousel-arrows">
+        <button type="button" class="arrow-mini" onclick="event.stopPropagation(); changeLoveCard(-1)">‹ Prev</button>
+        <span class="curated-note">Curated for the moment ✨</span>
+        <button type="button" class="arrow-mini" onclick="event.stopPropagation(); changeLoveCard(1)">Next ›</button>
+      </div>
+    </div>
+
+    <div class="media-box" id="box-your-photos" onclick="chooseMediaMode('photos')">
+      <div class="media-header">
+        <div class="media-title">📸 Your Photos</div>
+        <span class="selected-badge">✓ Selected</span>
+      </div>
+      <div class="photo-dropzone" id="photo-dropzone">
+        <div style="font-size: 13.5px; font-weight: 700; color: var(--pink-main);">Your photos appear here</div>
+        <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Tap "Upload" below</div>
+        <div class="photo-preview-grid" id="photo-preview-grid"></div>
+      </div>
+      <input type="file" id="photo-file-input" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(event)" />
+      <button type="button" class="upload-btn" id="btn-upload-trigger" onclick="event.stopPropagation(); document.getElementById('photo-file-input').click()">
+        📷 Tap to upload photos
+      </button>
+      <div id="photo-count-note" style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:8px; display:none;"></div>
+    </div>
+
+    <button class="btn-primary" onclick="goToStep(5)">Continue →</button>
+  </div>
+
+  <!-- STEP 05: The part they'll never forget -->
+  <div class="step-container" id="step-5">
+    <div class="step-counter">
+      <span class="step-num">05</span>
+      <span class="step-total">/ 05</span>
+    </div>
+    <h1 class="step-title">The part they'll never forget</h1>
+    <p class="step-sub" id="sub-step-5">A few honest lines. They will read this at the very end — make it count.</p>
+
+    <div class="for-banner" id="banner-for-5">For Anaya</div>
+
+    <textarea id="input-letter" class="letter-textarea" maxlength="500" placeholder="Write what you never say out loud..." oninput="updateLetterStats()"></textarea>
+    <div class="word-count-row">
+      <span id="word-feel-label">0 words</span>
+      <span id="char-count-label">0/500</span>
+    </div>
+
+    <div style="font-size: 13px; font-weight: 700; color: var(--text-muted);">Stuck? Tap one to start with:</div>
+    <div class="lang-tabs">
+      <button type="button" class="lang-tab active" id="tab-hinglish" onclick="switchTemplateLang('hinglish')">Hinglish</button>
+      <button type="button" class="lang-tab" id="tab-english" onclick="switchTemplateLang('english')">English</button>
+    </div>
+
+    <div id="templates-list"></div>
+
+    <button class="btn-primary" id="btn-step-5" disabled onclick="goToStep(6)" style="margin-top: 14px;">Create the surprise →</button>
+  </div>
+
+  <!-- STEP 06: Lock your gift -->
+  <div class="step-container" id="step-6">
+    <div class="step-counter">
+      <span class="step-num">06</span>
+      <span class="step-total">/ 06</span>
+    </div>
+    <h1 class="step-title">Lock your gift</h1>
+    <p class="step-sub" id="sub-step-6">Only they can open it, with this PIN.</p>
+
+    <div class="white-card">
+      <span class="field-pill">Gift PIN</span><br>
+      <div class="pin-toggle">
+        <button type="button" class="pin-len-btn active" id="len-4" onclick="setPinLength(4)">4 digits</button>
+        <button type="button" class="pin-len-btn" id="len-6" onclick="setPinLength(6)">6 digits</button>
+      </div>
+
+      <div class="pin-boxes" id="create-pin-boxes"></div>
+
+      <button type="button" class="hide-pin-btn" id="toggle-pin-vis" onclick="togglePinVisibility()">👁 Hide</button>
+      <div style="font-size: 12px; color: var(--text-muted);">Easy to remember. Want more security? Pick 6.</div>
+    </div>
+
+    <div class="white-card">
+      <span class="field-pill" id="hint-pill-label">Hint (optional)</span>
+      <input type="text" id="input-pin-hint" class="text-input" placeholder="e.g. the day we first met" />
+    </div>
+
+    <div class="lock-info-note">
+      <span>🔒</span>
+      <span id="lock-note-text">They will type this PIN to open the gift. You will see it again with your link.</span>
+    </div>
+
+    <button class="btn-primary" id="btn-step-6" disabled onclick="startWeaving()">See the preview →</button>
+  </div>
+
+  <!-- WEAVING / LOADING SCREEN -->
+  <div id="screen-weaving">
+    <div class="weaving-card">
+      <div class="spool-icon">🧵</div>
+      <h2 id="weaving-heading" style="font-size: 22px; font-weight: 800;">Weaving your story...</h2>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 4px;">Something precious is taking shape</p>
+      <ul class="weaving-list" id="weaving-list"></ul>
+    </div>
+  </div>
+
+  <!-- PREVIEW PIN UNLOCK SCREEN -->
+  <div id="screen-unlock">
+    <div class="preview-tag">PREVIEW</div>
+
+    <div class="unlock-center">
+      <div class="envelope-badge">
+        <div class="envelope-lock">🔒</div>
+      </div>
+      <div class="private-label">A PRIVATE GIFT</div>
+      <h1 class="unlock-for-title" id="unlock-title">For Anaya</h1>
+      <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;" id="unlock-sub">
+        Ratul locked this gift. Enter the 4-digit PIN to open it.
+      </p>
+
+      <div class="pin-boxes" id="unlock-pin-boxes"></div>
+      <div class="pin-error" id="unlock-pin-error"></div>
+      <div style="font-size: 12.5px; color: var(--text-muted);" id="ask-sender-note">Ask Ratul if you do not have it.</div>
+
+      <div class="hint-box" id="unlock-hint-box">💡 Hint from Ratul: It's easy</div>
+
+      <button class="btn-primary" onclick="verifyUnlockPin()" style="margin-top: 4px;">Open the gift</button>
+
+      <div class="unlock-links">
+        <button class="text-link-btn" onclick="backToEdit(1)">Back to edit</button>
+        <button class="text-link-btn" onclick="backToEdit(6)">Change PIN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROPOSAL SCREEN -->
+  <div id="screen-proposal">
+    <div class="proposal-top">
+      <button class="pill-back" onclick="showScreen('screen-unlock')">← Back</button>
+      <button class="sound-btn" onclick="toggleAudio()">🔊</button>
+    </div>
+
+    <div class="yellow-preview-pill">PREVIEW MODE</div>
+
+    <div class="proposal-card" id="proposal-card-area">
+      <div class="big-sparkle-heart">💖</div>
+      <div class="proposal-name" id="prop-their-name">Anaya,</div>
+      <div class="proposal-question" id="prop-question-text">💍 Will you be mine forever?</div>
+
+      <button class="yes-btn" id="btn-yes" onclick="triggerCelebration()">Yes 💕</button>
+
+      <div class="no-btn-wrap">
+        <button class="no-btn" id="btn-no" onclick="dodgeNoButton()" onmouseover="dodgeNoButton()">No 🙈</button>
+      </div>
+
+      <div class="plea-text" id="plea-text"></div>
+    </div>
+  </div>
+
+  <!-- CELEBRATION, LETTER & PHOTOS SCREEN -->
+  <div id="screen-celebrate">
+    <canvas class="confetti-canvas" id="confetti-canvas"></canvas>
+
+    <div class="proposal-top">
+      <button class="pill-back" onclick="showScreen('screen-proposal')">← Back</button>
+      <button class="sound-btn" onclick="toggleAudio()">🔊</button>
+    </div>
+
+    <div class="yellow-preview-pill">PREVIEW MODE</div>
+
+    <h1 class="yay-title" id="yay-heading">Yayy! Anaya said YES! 🎉</h1>
+    <div class="knew-sub">Knew you'd say yes 💕</div>
+
+    <div class="sealed-envelope-card" id="sealed-envelope" onclick="openSealedLetter()">
+      <div style="font-size: 46px; margin-bottom: 10px;">💌</div>
+      <div style="font-size: 16px; font-weight: 800; color: var(--pink-main);" id="sealed-label">Your letter, sealed for Anaya</div>
+      <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Tap to open it</div>
+    </div>
+
+    <div class="opened-letter-card" id="opened-letter">
+      <div class="letter-top-seal">💌</div>
+      <div class="letter-dear" id="letter-dear-name">Dear Anaya,</div>
+      <div class="letter-body-text" id="typed-letter-content"></div>
+      <div class="letter-sign" id="letter-sign-name">— with love, Ratul ❤️</div>
+    </div>
+
+    <button class="see-photos-btn" id="btn-see-photos" onclick="showMemoriesSection()">See the photos 📸 →</button>
+
+    <div id="polaroid-section">
+      <div class="polaroid-frame">
+        <div class="polaroid-img-box" id="polaroid-display"></div>
+        <div class="polaroid-caption">forever</div>
+      </div>
+      <div class="photo-nav-dots" id="photo-dots"></div>
+      <div class="bottom-feel-note">✨ Jo abhi tumne feel kiya, woh bhi feel karegi — because of you ❤️</div>
+      <button class="btn-primary" id="btn-send-to" onclick="showScreen('screen-checkout')">Send This to Anaya 💌</button>
+    </div>
+  </div>
+
+  <!-- BKASH CHECKOUT & TXNID SCREEN -->
+  <div id="screen-checkout">
+    <div class="top-bar" style="padding-left:0; padding-right:0;">
+      <button class="back-btn" onclick="showScreen('screen-celebrate')">‹</button>
+      <div style="font-weight: 800; font-size: 15px;">bKash Payment</div>
+      <div style="width:34px;"></div>
+    </div>
+
+    <div class="checkout-summary">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size: 24px;">🩷</span>
+        <div style="font-size: 19px; font-weight: 800;" id="checkout-title">Surprise for Anaya</div>
+      </div>
+      <div class="discount-pill">Launch offer · 60% off</div>
+      <div class="price-row">
+        <span style="color: var(--text-muted); font-weight: 600;">To pay (bKash)</span>
+        <div>
+          <span style="text-decoration: line-through; color: #a39599; font-size: 14px; margin-right: 6px;">৳499</span>
+          <span style="font-size: 24px; font-weight: 800; color: var(--bkash-pink);">৳199</span>
+        </div>
+      </div>
+      <ul class="checklist">
+        <li>✅ A private page made only for <span class="dyn-their">Anaya</span></li>
+        <li>✅ Opens on any phone, no app needed</li>
+        <li>✅ Stays live for 90 days</li>
+      </ul>
+    </div>
+
+    <!-- bKash Receiver Number Box -->
+    <div class="bkash-box">
+      <div class="bkash-header">
+        <span class="bkash-badge">bKash Personal / Send Money</span>
+        <span style="font-size: 12px; font-weight: 700; color: var(--bkash-pink);">Amount: ৳199</span>
+      </div>
+
+      <div style="font-size: 12.5px; font-weight: 700; color: #3b2730;">এই নম্বরে টাকা পাঠান:</div>
+      <div class="bkash-number-row">
+        <span class="bkash-number-text" id="bkash-receiver-num">+880 01799615706</span>
+        <button type="button" class="copy-num-btn" onclick="copyBkashNumber()">Copy</button>
+      </div>
+
+      <div class="bkash-steps">
+        ১. আপনার <strong>bKash App</strong> বা <strong>*247#</strong> থেকে <strong>+880 01799615706</strong> নম্বরে <strong>৳199</strong> Send Money করুন।<br>
+        ২. টাকা পাঠানোর পর আপনার নম্বর এবং <strong>TxnID</strong> নিচের বক্সে লিখে সাবমিট করুন।
+      </div>
+    </div>
+
+    <!-- Sender bKash Number & TxnID Form -->
+    <div class="white-card">
+      <label class="field-label-bold" for="input-sender-bkash">যে নম্বর থেকে টাকা পাঠিয়েছেন (Sender bKash)</label>
+      <div class="wa-input-row" style="margin-bottom: 14px;">
+        <div class="wa-code">🇧🇩 +880</div>
+        <input type="tel" id="input-sender-bkash" class="text-input" placeholder="017XXXXXXXX" maxlength="11" />
+      </div>
+
+      <label class="field-label-bold" for="input-txnid">বিকাশ Transaction ID (TxnID)</label>
+      <input type="text" id="input-txnid" class="text-input" placeholder="e.g. 9B74K8L2M1" style="text-transform: uppercase;" />
+      <div class="field-sub-hint">টাকা পাঠানোর কনফার্মেশন মেসেজ বা অ্যাপ থেকে TxnID কপি করে দিন।</div>
+    </div>
+
+    <button class="btn-primary" id="btn-pay-send" onclick="submitBkashTxn()">Submit TxnID & Confirm</button>
+
+    <div class="confirm-receipt" id="bkash-confirm-receipt"></div>
+  </div>
+</div>
+
+<script>
+  const BKASH_NUMBER = "+880 01799615706";
+
+  const state = {
+    currentStep: 1,
+    theirName: '',
+    yourName: '',
+    relation: '',
+    question: '',
+    mediaMode: 'gif',
+    selectedGifIndex: 0,
+    uploadedPhotos: [],
+    letterText: '',
+    pinLength: 4,
+    pinValue: '',
+    pinVisible: true,
+    pinHint: '',
+    noClickCount: 0,
+    currentPhotoIdx: 0
+  };
+
+  const loveCards = [
+    { art: '🐭💋🐭', caption: 'FOREVER YOURS' },
+    { art: '🐧💞🐧', caption: 'I LOVE YOU!!!' },
+    { art: '🐱🤗🐱', caption: 'WARMEST HUGS' },
+    { art: '🐻❤️', caption: 'I LOVE YOU' }
+  ];
+
+  const letterTemplates = {
+    hinglish: [
+      "Main ye roz nahi bolta, par soch yahi hai – tum mere din ki sabse aasan cheez ho. Baaki sab kitna bhi bhaari ho, tumhara ek message sab halka kar deta hai. Thank you for being here.",
+      "Pehli baar jab tum hasi thi, mujhe usi waqt laga tha ki ye yaad rakhne wala din hai. Aaj tak yaad hai. Tumhari her chhoti si baat mere liye badi hai – tum meri favourite ho."
+    ],
+    english: [
+      "I don't say this enough, so I'm writing it down instead. You are the easiest part of my day. However heavy everything else gets, one message from you makes it lighter. Thank you for being here.",
+      "The first time you smiled at me I remember thinking I would want to remember it. I still do. Every small thing you do lands bigger than you know, and you are still my favourite person alive."
+    ]
+  };
+
+  const noPleas = [
+    { plea: "Wait, think again 🥺", yesEmoji: "🥺" },
+    { plea: "My heart ❤️", yesEmoji: "" },
+    { plea: "That hurt a little 💔", yesEmoji: "💔" },
+    { plea: "Last chance to say yes 🤍", yesEmoji: "🥹" },
+    { plea: "I'll wait... 🙈", yesEmoji: "💀" },
+    { plea: "Don't leave 🥺", yesEmoji: "🥺" }
+  ];
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      document.getElementById('screen-intro').classList.add('hidden');
+    }, 2400);
+    renderTemplates('hinglish');
+    buildPinInputs('create-pin-boxes', 4, onCreatePinChange);
+  });
+
+  let audioCtx = null;
+  let isPlaying = false;
+  let chimeInterval = null;
+
+  function toggleAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (isPlaying) {
+      clearInterval(chimeInterval);
+      isPlaying = false;
+      document.querySelectorAll('.sound-btn').forEach(b => b.textContent = '🔇');
+    } else {
+      isPlaying = true;
+      document.querySelectorAll('.sound-btn').forEach(b => b.textContent = '🔊');
+      const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25];
+      let i = 0;
+      const playNote = () => {
+        if (!isPlaying) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = notes[i % notes.length];
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.2);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.2);
+        i++;
+      };
+      playNote();
+      chimeInterval = setInterval(playNote, 900);
+    }
+  }
+
+  function goToStep(stepNum) {
+    state.currentStep = stepNum;
+    document.getElementById('builder-topbar').style.display = 'flex';
+    document.querySelectorAll('.step-container').forEach(el => el.classList.remove('active'));
+    document.getElementById('screen-weaving').classList.remove('active');
+    document.getElementById('screen-unlock').classList.remove('active');
+    document.getElementById('screen-proposal').classList.remove('active');
+    document.getElementById('screen-celebrate').classList.remove('active');
+    document.getElementById('screen-checkout').classList.remove('active');
+
+    const target = document.getElementById('step-' + stepNum);
+    if (target) target.classList.add('active');
+
+    const name = state.theirName || 'Anaya';
+    document.getElementById('banner-for-3').textContent = `For ${name}`;
+    document.getElementById('banner-for-5').textContent = `For ${name}`;
+    document.getElementById('sub-step-5').textContent = `A few honest lines. ${name} will read this at the very end — make it count.`;
+    document.getElementById('sub-step-6').textContent = `Only ${name} can open it, with this PIN.`;
+    document.getElementById('hint-pill-label').textContent = `Hint for ${name} (optional)`;
+    document.getElementById('lock-note-text').textContent = `${name} will type this PIN to open the gift. You will see it again with your link.`;
+  }
+
+  function prevStep() {
+    if (state.currentStep > 1) {
+      goToStep(state.currentStep - 1);
+    }
+  }
+
+  function validateStep1() {
+    state.theirName = document.getElementById('input-their-name').value.trim();
+    state.yourName = document.getElementById('input-your-name').value.trim();
+    document.getElementById('btn-step-1').disabled = !(state.theirName && state.yourName);
+  }
+
+  function selectRelation(rel, cardEl) {
+    state.relation = rel;
+    document.querySelectorAll('.relation-card').forEach(c => c.classList.remove('selected'));
+    cardEl.classList.add('selected');
+    setTimeout(() => goToStep(3), 220);
+  }
+
+  function selectPresetQuestion(q, el) {
+    state.question = q;
+    document.getElementById('input-custom-question').value = '';
+    document.querySelectorAll('.question-option').forEach(opt => opt.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('btn-step-3').disabled = false;
+  }
+
+  function onCustomQuestionInput() {
+    const val = document.getElementById('input-custom-question').value.trim();
+    document.querySelectorAll('.question-option').forEach(opt => opt.classList.remove('selected'));
+    state.question = val;
+    document.getElementById('btn-step-3').disabled = !val;
+  }
+
+  function chooseMediaMode(mode) {
+    state.mediaMode = mode;
+    document.getElementById('box-love-cards').classList.toggle('active-choice', mode === 'gif');
+    document.getElementById('box-your-photos').classList.toggle('active-choice', mode === 'photos');
+  }
+
+  function changeLoveCard(dir) {
+    chooseMediaMode('gif');
+    state.selectedGifIndex = (state.selectedGifIndex + dir + loveCards.length) % loveCards.length;
+    const card = loveCards[state.selectedGifIndex];
+    document.getElementById('gif-art-display').textContent = card.art;
+    document.getElementById('gif-caption-display').textContent = card.caption;
+  }
+
+  function handlePhotoUpload(event) {
+    const files = Array.from(event.target.files);
+    if (!files.length) return;
+    chooseMediaMode('photos');
+
+    files.slice(0, 5 - state.uploadedPhotos.length).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        state.uploadedPhotos.push(e.target.result);
+        renderUploadedPhotos();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderUploadedPhotos() {
+    const grid = document.getElementById('photo-preview-grid');
+    grid.innerHTML = '';
+    state.uploadedPhotos.forEach((src, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'photo-thumb-wrap';
+      wrap.innerHTML = `<img src="${src}" alt="Memory"/><button type="button" class="remove-photo" onclick="removePhoto(${idx})">✕</button>`;
+      grid.appendChild(wrap);
+    });
+
+    const count = state.uploadedPhotos.length;
+    const btn = document.getElementById('btn-upload-trigger');
+    const note = document.getElementById('photo-count-note');
+    if (count > 0) {
+      btn.textContent = `📷 + Add more photos (${5 - count} left)`;
+      note.style.display = 'block';
+      note.textContent = `${count} of 5 photos added ✓`;
+    } else {
+      btn.textContent = `📷 Tap to upload photos`;
+      note.style.display = 'none';
+    }
+  }
+
+  function removePhoto(idx) {
+    state.uploadedPhotos.splice(idx, 1);
+    renderUploadedPhotos();
+  }
+
+  function renderTemplates(lang) {
+    const list = document.getElementById('templates-list');
+    list.innerHTML = '';
+    letterTemplates[lang].forEach(txt => {
+      const div = document.createElement('div');
+      div.className = 'template-card';
+      div.textContent = txt;
+      div.onclick = () => {
+        document.getElementById('input-letter').value = txt;
+        updateLetterStats();
+      };
+      list.appendChild(div);
+    });
+  }
+
+  function switchTemplateLang(lang) {
+    document.getElementById('tab-hinglish').classList.toggle('active', lang === 'hinglish');
+    document.getElementById('tab-english').classList.toggle('active', lang === 'english');
+    renderTemplates(lang);
+  }
+
+  function updateLetterStats() {
+    const val = document.getElementById('input-letter').value;
+    state.letterText = val.trim();
+    const words = state.letterText ? state.letterText.split(/\s+/).length : 0;
+    document.getElementById('char-count-label').textContent = `${val.length}/500`;
+    document.getElementById('word-feel-label').textContent = words > 0
+      ? `${words} words — they'll feel every single one 🥺`
+      : `0 words`;
+    document.getElementById('btn-step-5').disabled = words === 0;
+  }
+
+  function buildPinInputs(containerId, len, onChangeCallback) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    for (let i = 0; i < len; i++) {
+      const inp = document.createElement('input');
+      inp.type = state.pinVisible ? 'tel' : 'password';
+      inp.inputMode = 'numeric';
+      inp.maxLength = 1;
+      inp.className = 'pin-box' + (len === 6 ? ' six-mode' : '');
+      inp.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/[^0-9]/g, '');
+        if (e.target.value && i < len - 1) {
+          container.children[i + 1].focus();
+        }
+        onChangeCallback();
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && i > 0) {
+          container.children[i - 1].focus();
+        }
+      });
+      container.appendChild(inp);
+    }
+  }
+
+  function setPinLength(len) {
+    state.pinLength = len;
+    state.pinValue = '';
+    document.getElementById('len-4').classList.toggle('active', len === 4);
+    document.getElementById('len-6').classList.toggle('active', len === 6);
+    buildPinInputs('create-pin-boxes', len, onCreatePinChange);
+    document.getElementById('btn-step-6').disabled = true;
+  }
+
+  function onCreatePinChange() {
+    const boxes = document.querySelectorAll('#create-pin-boxes .pin-box');
+    state.pinValue = Array.from(boxes).map(b => b.value).join('');
+    document.getElementById('btn-step-6').disabled = state.pinValue.length !== state.pinLength;
+  }
+
+  function togglePinVisibility() {
+    state.pinVisible = !state.pinVisible;
+    document.getElementById('toggle-pin-vis').textContent = state.pinVisible ? '👁 Hide' : '👁 Show';
+    document.querySelectorAll('#create-pin-boxes .pin-box').forEach(b => {
+      b.type = state.pinVisible ? 'tel' : 'password';
+    });
+  }
+
+  function startWeaving() {
+    state.pinHint = document.getElementById('input-pin-hint').value.trim() || "It's easy";
+    document.getElementById('builder-topbar').style.display = 'none';
+    document.querySelectorAll('.step-container').forEach(el => el.classList.remove('active'));
+    const weaveScreen = document.getElementById('screen-weaving');
+    weaveScreen.classList.add('active');
+
+    const photoCount = state.uploadedPhotos.length || 1;
+    const wordCount = state.letterText.split(/\s+/).length;
+    const stepsText = [
+      `📸 Framing your ${photoCount} photo${photoCount > 1 ? 's' : ''} into polaroids`,
+      `💍 Placing your question: "${state.question}"`,
+      `💌 Folding your ${wordCount} words into an envelope`,
+      `😉 Teaching the "No" button to run away`,
+      `💌 Sealing it with your name, ${state.yourName}`
+    ];
+
+    const listEl = document.getElementById('weaving-list');
+    listEl.innerHTML = stepsText.map((t, i) => `<li class="weaving-item" id="w-item-${i}"><span>○</span><span>${t}</span></li>`).join('');
+
+    let idx = 0;
+    const tick = setInterval(() => {
+      if (idx > 0) {
+        const prev = document.getElementById(`w-item-${idx - 1}`);
+        prev.className = 'weaving-item done';
+        prev.children[0].textContent = '✓';
+      }
+      if (idx === 2) {
+        document.getElementById('weaving-heading').textContent = 'Almost there...';
+      }
+      if (idx < stepsText.length) {
+        const curr = document.getElementById(`w-item-${idx}`);
+        curr.className = 'weaving-item current';
+        curr.children[0].textContent = '···';
+        idx++;
+      } else {
+        clearInterval(tick);
+        setTimeout(prepareUnlockScreen, 500);
+      }
+    }, 550);
+  }
+
+  function showScreen(id) {
+    document.getElementById('builder-topbar').style.display = 'none';
+    document.querySelectorAll('.step-container').forEach(el => el.classList.remove('active'));
+    ['screen-weaving', 'screen-unlock', 'screen-proposal', 'screen-celebrate', 'screen-checkout'].forEach(s => {
+      document.getElementById(s).classList.remove('active');
+    });
+    document.getElementById(id).classList.add('active');
+  }
+
+  function backToEdit(step) {
+    goToStep(step);
+  }
+
+  function prepareUnlockScreen() {
+    showScreen('screen-unlock');
+    document.getElementById('unlock-title').textContent = `For ${state.theirName}`;
+    document.getElementById('unlock-sub').textContent = `${state.yourName} locked this gift. Enter the ${state.pinLength}-digit PIN to open it.`;
+    document.getElementById('ask-sender-note').textContent = `Ask ${state.yourName} if you do not have it.`;
+    document.getElementById('unlock-hint-box').textContent = `💡 Hint from ${state.yourName}: ${state.pinHint}`;
+    document.getElementById('unlock-pin-error').textContent = '';
+
+    state.pinVisible = true;
+    buildPinInputs('unlock-pin-boxes', state.pinLength, () => {
+      document.getElementById('unlock-pin-error').textContent = '';
+    });
+  }
+
+  function verifyUnlockPin() {
+    const boxes = document.querySelectorAll('#unlock-pin-boxes .pin-box');
+    const entered = Array.from(boxes).map(b => b.value).join('');
+    if (entered === state.pinValue) {
+      openProposalScreen();
+    } else {
+      document.getElementById('unlock-pin-error').textContent = 'Wrong PIN! Check the hint and try again.';
+    }
+  }
+
+  function openProposalScreen() {
+    showScreen('screen-proposal');
+    state.noClickCount = 0;
+    document.getElementById('prop-their-name').textContent = `${state.theirName},`;
+    document.getElementById('prop-question-text').textContent = state.question;
+
+    const yesBtn = document.getElementById('btn-yes');
+    yesBtn.textContent = 'Yes 💕';
+    yesBtn.style.transform = 'scale(1)';
+
+    const noBtn = document.getElementById('btn-no');
+    noBtn.style.position = 'static';
+    noBtn.style.transform = 'scale(1)';
+    document.getElementById('plea-text').textContent = '';
+  }
+
+  function dodgeNoButton() {
+    const card = document.getElementById('proposal-card-area');
+    const noBtn = document.getElementById('btn-no');
+    const yesBtn = document.getElementById('btn-yes');
+    const pleaEl = document.getElementById('plea-text');
+
+    const msgObj = noPleas[state.noClickCount % noPleas.length];
+    pleaEl.textContent = msgObj.plea;
+    yesBtn.textContent = msgObj.yesEmoji ? `Yes ${msgObj.yesEmoji}` : 'Yes';
+
+    state.noClickCount++;
+    const scaleNo = Math.max(0.62, 1 - state.noClickCount * 0.06);
+    const scaleYes = Math.min(1.25, 1 + state.noClickCount * 0.04);
+    yesBtn.style.transform = `scale(${scaleYes})`;
+
+    const maxX = card.clientWidth - 95;
+    const maxY = card.clientHeight - 55;
+    const randX = Math.max(16, Math.floor(Math.random() * maxX));
+    const randY = Math.max(24, Math.floor(Math.random() * maxY));
+
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = randX + 'px';
+    noBtn.style.top = randY + 'px';
+    noBtn.style.transform = `scale(${scaleNo})`;
+  }
+
+  function triggerCelebration() {
+    showScreen('screen-celebrate');
+    document.getElementById('yay-heading').innerHTML = `Yayy! ${state.theirName} said YES! 🎉`;
+    document.getElementById('sealed-label').textContent = `Your letter, sealed for ${state.theirName}`;
+    document.getElementById('letter-dear-name').textContent = `Dear ${state.theirName},`;
+    document.getElementById('letter-sign-name').textContent = `— with love, ${state.yourName} ❤️`;
+    document.getElementById('btn-send-to').textContent = `Send This to ${state.theirName} 💌`;
+    document.getElementById('checkout-title').textContent = `Surprise for ${state.theirName}`;
+    document.getElementById('btn-pay-send').textContent = `Submit TxnID for ${state.theirName}`;
+    document.querySelectorAll('.dyn-their').forEach(el => el.textContent = state.theirName);
+
+    document.getElementById('sealed-envelope').style.display = 'block';
+    document.getElementById('opened-letter').style.display = 'none';
+    document.getElementById('btn-see-photos').style.display = 'none';
+    document.getElementById('polaroid-section').style.display = 'none';
+
+    launchConfetti();
+  }
+
+  function openSealedLetter() {
+    document.getElementById('sealed-envelope').style.display = 'none';
+    const card = document.getElementById('opened-letter');
+    card.style.display = 'block';
+
+    const targetEl = document.getElementById('typed-letter-content');
+    targetEl.textContent = '';
+    const fullText = state.letterText;
+    let i = 0;
+    const typer = setInterval(() => {
+      targetEl.textContent += fullText.charAt(i);
+      i++;
+      if (i >= fullText.length) {
+        clearInterval(typer);
+        document.getElementById('btn-see-photos').style.display = 'inline-flex';
+      }
+    }, 24);
+  }
+
+  function showMemoriesSection() {
+    document.getElementById('opened-letter').style.display = 'none';
+    document.getElementById('btn-see-photos').style.display = 'none';
+    const sec = document.getElementById('polaroid-section');
+    sec.style.display = 'flex';
+    state.currentPhotoIdx = 0;
+    renderPolaroid();
+  }
+
+  function renderPolaroid() {
+    const box = document.getElementById('polaroid-display');
+    const dots = document.getElementById('photo-dots');
+    dots.innerHTML = '';
+
+    if (state.uploadedPhotos.length > 0) {
+      box.innerHTML = `<img src="${state.uploadedPhotos[state.currentPhotoIdx]}" alt="Memory"/>`;
+      if (state.uploadedPhotos.length > 1) {
+        state.uploadedPhotos.forEach((_, idx) => {
+          const d = document.createElement('button');
+          d.className = 'dot-btn' + (idx === state.currentPhotoIdx ? ' active' : '');
+          d.onclick = () => { state.currentPhotoIdx = idx; renderPolaroid(); };
+          dots.appendChild(d);
+        });
+      }
+    } else {
+      const card = loveCards[state.selectedGifIndex];
+      box.innerHTML = `<div style="text-align:center;"><div style="font-size:84px;">${card.art}</div><div style="font-size:20px;font-weight:800;color:#d82964;margin-top:8px;">${card.caption}</div></div>`;
+    }
+  }
+
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const emojis = ['❤️', '💖', '🌹', '🎉', '💍', '✨', '🥂'];
+    const particles = Array.from({ length: 48 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      size: 16 + Math.random() * 14,
+      speedY: 2.2 + Math.random() * 3.2,
+      speedX: (Math.random() - 0.5) * 2,
+      emoji: emojis[Math.floor(Math.random() * emojis.length)]
+    }));
+
+    let frame = 0;
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        ctx.font = `${p.size}px serif`;
+        ctx.fillText(p.emoji, p.x, p.y);
+        p.y += p.speedY;
+        p.x += p.speedX;
+      });
+      frame++;
+      if (frame < 160) {
+        requestAnimationFrame(animate);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+    animate();
+  }
+
+  function copyBkashNumber() {
+    navigator.clipboard?.writeText(BKASH_NUMBER);
+    alert(`bKash নম্বর কপি হয়েছে: ${BKASH_NUMBER}`);
+  }
+
+  function submitBkashTxn() {
+    const rawNum = document.getElementById('input-sender-bkash').value.replace(/[^0-9]/g, '');
+    const txnId = document.getElementById('input-txnid').value.trim().toUpperCase();
+    const receipt = document.getElementById('bkash-confirm-receipt');
+
+    if (rawNum.length < 10) {
+      alert('অনুগ্রহ করে যে নম্বর থেকে টাকা পাঠিয়েছেন (যেমন 017XXXXXXXX) তা সঠিকভাবে লিখুন।');
+      return;
+    }
+    if (txnId.length < 6) {
+      alert('অনুগ্রহ করে বিকাশের সঠিক TxnID লিখুন।');
+      return;
+    }
+
+    const formattedSender = `+880 ${rawNum}`;
+    receipt.style.display = 'block';
+    receipt.innerHTML = `
+      <strong>✅ TxnID রিসিভ হয়েছে!</strong><br>
+      • <strong>প্রেরকের বিকাশ নম্বর:</strong> ${formattedSender}<br>
+      • <strong>TxnID:</strong> ${txnId}<br>
+      • <strong>প্রাপকের নম্বর:</strong> ${BKASH_NUMBER}<br>
+      • <strong>সারপ্রাইজ PIN:</strong> ${state.pinValue || 'সেট করা PIN'}<br>
+      <span style="display:inline-block; margin-top:6px; font-size:12px;">টাকা ভেরিফাই হলে ${state.theirName || 'প্রাপক'}-এর জন্য লিংক অ্যাক্টিভ হয়ে যাবে।</span>
+    `;
+  }
+</script>
+</body>
+</html>

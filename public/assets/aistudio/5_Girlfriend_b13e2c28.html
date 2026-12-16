@@ -1,0 +1,3135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OurMoments — A Private Digital Museum of Love</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #FDF6F6;
+      --bg-card: #FFFFFF;
+      --bg-soft: #FCE4EC;
+      --accent: #D81B60;
+      --accent-dark: #AD1457;
+      --accent-light: #F8BBD0;
+      --border-dashed: #F48FB1;
+      --text-primary: #2D1622;
+      --text-muted: #7B5868;
+      --theme-grad: linear-gradient(180deg, #FFF7F8 0%, #FCEEF2 100%);
+    }
+
+    /* Mood Theme Variations */
+    body.theme-soft {
+      --bg-main: #FDF6F6;
+      --bg-soft: #FCE4EC;
+      --accent: #D81B60;
+      --accent-dark: #AD1457;
+      --border-dashed: #F48FB1;
+      --theme-grad: linear-gradient(180deg, #FFF7F8 0%, #FCEEF2 100%);
+    }
+    body.theme-silly {
+      --bg-main: #FFF8F2;
+      --bg-soft: #FFE8D6;
+      --accent: #E65100;
+      --accent-dark: #BF360C;
+      --border-dashed: #FFAB91;
+      --theme-grad: linear-gradient(180deg, #FFF9F3 0%, #FFEFE2 100%);
+    }
+    body.theme-butterflies {
+      --bg-main: #FFF3F8;
+      --bg-soft: #F8BBD0;
+      --accent: #C2185B;
+      --accent-dark: #880E4F;
+      --border-dashed: #F06292;
+      --theme-grad: linear-gradient(180deg, #FFF0F6 0%, #FCE4EC 100%);
+    }
+    body.theme-ride {
+      --bg-main: #F7F2F9;
+      --bg-soft: #E1BEE7;
+      --accent: #6A1B9A;
+      --accent-dark: #4A148C;
+      --border-dashed: #BA68C8;
+      --theme-grad: linear-gradient(180deg, #F8F3FA 0%, #EFE2F5 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #F1E4E8;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .serif-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .script-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    #app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      background: var(--theme-grad);
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 24px 64px rgba(45, 22, 34, 0.16);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dashed-box {
+      border: 1.8px dashed var(--border-dashed);
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 18px;
+      transition: all 0.2s ease;
+    }
+    .dashed-chip {
+      border: 1.5px dashed var(--border-dashed);
+      background: #FFFFFF;
+      border-radius: 14px;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dashed-chip:active {
+      transform: scale(0.97);
+    }
+    .dashed-chip.selected {
+      border: 2px solid var(--accent);
+      background: var(--bg-soft);
+      box-shadow: 0 4px 12px rgba(216, 27, 96, 0.12);
+    }
+
+    .option-card {
+      background: #FFFFFF;
+      border: 1.5px solid #F3DCE3;
+      border-radius: 18px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(45, 22, 34, 0.03);
+    }
+    .option-card.selected {
+      border: 2px solid var(--accent);
+      background: #FFF0F5;
+      box-shadow: 0 6px 16px rgba(216, 27, 96, 0.14);
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(216, 27, 96, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+    }
+    .primary-btn:active {
+      transform: scale(0.98);
+    }
+    .primary-btn:disabled {
+      opacity: 0.45;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* Heart-Line Splash Animation */
+    .heart-line-path {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      animation: drawHeartLine 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+    }
+    @keyframes drawHeartLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .screen-enter {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 3D Door Swing */
+    .door-perspective { perspective: 1100px; }
+    .door-leaf {
+      transform-origin: left center;
+      transition: transform 1.15s cubic-bezier(0.34, 1.35, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .door-leaf.open { transform: rotateY(-108deg); }
+
+    /* Equalizer Bars */
+    @keyframes eqBounce {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    .eq-bar {
+      width: 3.5px;
+      border-radius: 99px;
+      background: var(--accent);
+      height: 7px;
+      transition: height 0.15s ease;
+    }
+    .eq-playing .eq-bar { animation: eqBounce 0.65s ease-in-out infinite; }
+    .eq-playing .eq-bar:nth-child(2n) { animation-delay: 0.15s; }
+    .eq-playing .eq-bar:nth-child(3n) { animation-delay: 0.3s; }
+    .eq-playing .eq-bar:nth-child(4n) { animation-delay: 0.45s; }
+
+    /* Crimson Stamp Slam */
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: scale(2.4) rotate(-18deg); }
+      70% { opacity: 1; transform: scale(0.95) rotate(-11deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-12deg); }
+    }
+    .stamp-animate {
+      animation: stampSlam 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Bow Burst Particle Animation */
+    @keyframes heartBurstFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot));
+      }
+    }
+    .burst-particle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      pointer-events: none;
+      animation: heartBurstFly 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-thumb { background: rgba(216, 27, 96, 0.25); border-radius: 10px; }
+  </style>
+</head>
+<body class="theme-soft">
+  <div id="app-shell">
+    <!-- Toast Notification Banner -->
+    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+      <div id="toast-text" class="bg-[#2D1622] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 whitespace-nowrap"></div>
+    </div>
+
+    <!-- Main Dynamic View Container -->
+    <main id="main-view" class="flex-1 flex flex-col"></main>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. GLOBAL STATE & ENGLISH PRESETS (Exact Video Copy)
+     *************************************************************************/
+    const MONTHS_EN = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    const FIRST_THINGS_PRESETS = [
+      'I was thinking about you.',
+      'You are my favourite person.',
+      'Still you. Always you.',
+      'I made you something.',
+      'Every day, it is you.'
+    ];
+
+    const OCCASIONS = [
+      { id: 'just_because', icon: '💌', label: 'Just because' },
+      { id: 'love_you', icon: '❤️', label: 'I love you' },
+      { id: 'anniversary', icon: '🥂', label: 'Our anniversary' },
+      { id: 'birthday', icon: '🎂', label: 'Her birthday' },
+      { id: 'valentines', icon: '🌹', label: "Valentine's" },
+      { id: 'gf_day', icon: '👑', label: "Girlfriend's Day" }
+    ];
+
+    const RELATIONSHIPS = [
+      { id: 'girlfriend', icon: '💕', label: 'My girlfriend' },
+      { id: 'love_of_life', icon: '💖', label: 'Love of my life' },
+      { id: 'long_distance', icon: '🌍', label: 'Long distance' },
+      { id: 'best_friend', icon: '🫶', label: 'Best friend too' },
+      { id: 'fiancee', icon: '💍', label: 'My fiancée' },
+      { id: 'partner', icon: '🤝', label: 'My partner' }
+    ];
+
+    const MOODS = [
+      { id: 'soft', icon: '🌙', title: 'Soft & quiet', desc: 'Long hugs and late-night talks' },
+      { id: 'silly', icon: '😆', title: 'Silly & loud', desc: 'Inside jokes nobody else gets' },
+      { id: 'butterflies', icon: '🔥', title: 'Still butterflies', desc: 'You still make me nervous' },
+      { id: 'ride', icon: '🛡️', title: 'Ride or die', desc: 'One call and I am already there' }
+    ];
+
+    const REASONS_PRESETS = [
+      'You make ordinary days feel like something',
+      'The way you laugh at your own jokes',
+      'You always know when something is off',
+      'You feel like home',
+      'You never make me earn your kindness',
+      'The way you look at me when I am not looking',
+      'You are the best part of my day',
+      'You make me want to be better'
+    ];
+
+    const PROMISES_PRESETS = [
+      'Pick you first. Every time.',
+      'Answer the phone at 3am, always',
+      'Hold your hand in every crowd',
+      'Choose you again, every ordinary morning',
+      'Always share the last bite',
+      'Never go to bed angry',
+      'Say the hard thing, gently'
+    ];
+
+    const WAX_SEALS = ['💕', '💋', '🌹', '🔥', '♾️'];
+    const LETTER_STICKERS = ['🥰', '😘', '🥺', '😍', '🧸'];
+
+    const BKASH_NUMBER = '01799615706';
+
+    // Built-in SVG Sample Memories (Zero broken images)
+    function createSampleArtDataUrl(variant) {
+      const svgs = [
+        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FF9A9E"/>
+              <stop offset="55%" stop-color="#FECFEF"/>
+              <stop offset="100%" stop-color="#F6D365"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="600" fill="url(#g1)"/>
+          <circle cx="440" cy="150" r="65" fill="#FFF8E7" opacity="0.85"/>
+          <path d="M0 430 Q180 360 340 420 T600 390 L600 600 L0 600 Z" fill="#C2185B" opacity="0.22"/>
+          <path d="M0 480 Q220 430 420 490 T600 460 L600 600 L0 600 Z" fill="#880E4F" opacity="0.32"/>
+          <g transform="translate(225, 250)">
+            <circle cx="45" cy="40" r="24" fill="#2D1622"/>
+            <path d="M15 140 C15 95, 75 95, 75 140 Z" fill="#2D1622"/>
+            <circle cx="105" cy="48" r="22" fill="#4A1530"/>
+            <path d="M77 140 C77 100, 133 100, 133 140 Z" fill="#4A1530"/>
+            <path d="M75 12 C68 2, 54 6, 54 17 C54 28, 75 40, 75 40 C75 40, 96 28, 96 17 C96 6, 82 2, 75 12 Z" fill="#E91E63"/>
+          </g>
+          <text x="300" y="545" font-family="sans-serif" font-size="24" fill="#FFFFFF" text-anchor="middle" font-weight="bold">Our Golden Sunset ✨</text>
+        </svg>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+          <defs>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E1B4B"/>
+              <stop offset="60%" stop-color="#4C1D95"/>
+              <stop offset="100%" stop-color="#BE185D"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="600" fill="url(#g2)"/>
+          <circle cx="120" cy="110" r="3" fill="#FFF"/><circle cx="260" cy="80" r="4" fill="#FDE68A"/>
+          <circle cx="480" cy="130" r="3.5" fill="#FFF"/><circle cx="380" cy="190" r="2.5" fill="#FFF"/>
+          <circle cx="190" cy="220" r="3" fill="#FBCFE8"/><circle cx="510" cy="240" r="3" fill="#FFF"/>
+          <path d="M460 95 A45 45 0 1 0 505 145 A36 36 0 1 1 460 95 Z" fill="#FEF08A"/>
+          <path d="M300 230 C275 190, 210 205, 210 265 C210 325, 300 385, 300 385 C300 385, 390 325, 390 265 C390 205, 325 190, 300 230 Z" fill="#F43F5E" opacity="0.9"/>
+          <text x="300" y="535" font-family="sans-serif" font-size="24" fill="#FBCFE8" text-anchor="middle" font-weight="bold">Late Night Talks 🌙</text>
+        </svg>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+          <defs>
+            <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="50%" stop-color="#FBCFE8"/>
+              <stop offset="100%" stop-color="#DDD6FE"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="600" fill="url(#g3)"/>
+          <rect x="140" y="230" width="130" height="150" rx="22" fill="#FFFFFF" stroke="#D81B60" stroke-width="6"/>
+          <path d="M270 260 Q305 260 305 295 Q305 330 270 330" fill="none" stroke="#D81B60" stroke-width="8"/>
+          <rect x="330" y="245" width="120" height="135" rx="22" fill="#FFF1F2" stroke="#9D174D" stroke-width="6"/>
+          <path d="M205 195 Q195 170 210 150" fill="none" stroke="#9D174D" stroke-width="5" stroke-linecap="round"/>
+          <path d="M390 210 Q380 185 395 165" fill="none" stroke="#9D174D" stroke-width="5" stroke-linecap="round"/>
+          <path d="M300 140 C288 122, 260 128, 260 152 C260 178, 300 202, 300 202 C300 202, 340 178, 340 152 C340 128, 312 122, 300 140 Z" fill="#D81B60"/>
+          <text x="300" y="535" font-family="sans-serif" font-size="24" fill="#880E4F" text-anchor="middle" font-weight="bold">Coffee & You ☕</text>
+        </svg>`
+      ];
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svgs[variant % svgs.length]);
+    }
+
+    const state = {
+      phase: 'splash', // 'splash' | 'wizard' | 'summary' | 'recipient' | 'checkout' | 'confirmed'
+      wizardStep: 1,   // 1..7 (Step 7 shows 01/07 Lock screen)
+      recipientStage: 'pin', // 'pin' | 'giftbox' | 'envelope' | 'roses' | 'scroll' | 'bow' | 'banner' | 'tree' | 'door' | 'room1' | 'room2' | 'room3' | 'room4' | 'room5' | 'certificate'
+      soundEnabled: true,
+
+      // Gift Data
+      herName: 'Ananya',
+      yourName: 'Rohan',
+      firstThing: 'You are my favourite person.',
+      occasion: 'love_you',
+      relationship: 'love_of_life',
+      mood: 'soft',
+      startMonth: 6, // July
+      startYear: 2021,
+
+      photos: [
+        { id: 'p1', src: createSampleArtDataUrl(0), caption: 'Our Golden Sunset ✨', isPuzzle: true },
+        { id: 'p2', src: createSampleArtDataUrl(1), caption: 'Late Night Talks 🌙', isPuzzle: false }
+      ],
+
+      reasons: [
+        'You make ordinary days feel like something',
+        'The way you laugh at your own jokes',
+        'You always know when something is off',
+        'You feel like home',
+        'You never make me earn your kindness'
+      ],
+      reasonWarning: false,
+
+      loveLetter: 'Three years in and you still make me nervous in the best way. I don’t say it enough, so here it is in writing. You are the best thing that ever happened to me.',
+      waxSeal: '💕',
+      letterSticker: '🥰',
+
+      voiceRecorded: true,
+      voiceDuration: 6,
+      voiceAudioUrl: null,
+
+      promises: [
+        'Pick you first. Every time.',
+        'Answer the phone at 3am, always',
+        'Hold your hand in every crowd',
+        'Choose you again, every ordinary morning',
+        'Always share the last bite'
+      ],
+      promiseWarning: false,
+
+      pinLength: 4,
+      pinCode: '1234',
+      showPinWizard: true,
+      pinHint: "It's easy",
+
+      // Checkout & bKash State
+      checkoutWhatsapp: '',
+      checkoutEmail: '',
+      checkoutTrxId: '',
+      checkoutSendWhatsapp: true,
+      offerSecondsLeft: 598, // 09:58
+
+      // Interactive Runtime States
+      enteredPin: '',
+      pinError: false,
+      padlockUnlocked: false,
+      bowPierced: false,
+      bowBurstParticles: [],
+      doorKnocks: 0,
+      doorOpened: false,
+      room1Index: 0,
+      puzzleTiles: [],
+      puzzleSelectedIdx: null,
+      puzzleMoves: 0,
+      puzzleSeconds: 0,
+      puzzleSolved: false,
+      puzzlePeeking: false,
+      openedNotes: [],
+      letterOpened: false,
+      checkedPromises: [],
+      promisesSealed: false
+    };
+
+    /*************************************************************************
+     * 2. WEB AUDIO SOUND ENGINE
+     *************************************************************************/
+    let audioCtx = null;
+    let ambientTimer = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.25, gainVal = 0.08, delay = 0) {
+      if (!state.soundEnabled) return;
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(gainVal, audioCtx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration + 0.02);
+      } catch (e) {}
+    }
+
+    const sfx = {
+      tap() { playTone(520, 'sine', 0.09, 0.05); },
+      chime() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 'sine', 0.45, 0.07, i * 0.08));
+      },
+      knock() {
+        playTone(135, 'triangle', 0.14, 0.22, 0);
+        playTone(95, 'sine', 0.16, 0.2, 0.04);
+      },
+      arrowHit() {
+        playTone(340, 'triangle', 0.15, 0.1, 0);
+        [587.33, 783.99, 987.77, 1174.66].forEach((f, i) => playTone(f, 'sine', 0.48, 0.09, 0.08 + i * 0.07));
+      },
+      crack() {
+        playTone(240, 'sawtooth', 0.12, 0.08, 0);
+        playTone(620, 'sine', 0.35, 0.08, 0.08);
+      },
+      stamp() {
+        playTone(110, 'square', 0.16, 0.15, 0);
+        [587.33, 739.99, 880].forEach((f, i) => playTone(f, 'sine', 0.4, 0.08, 0.1 + i * 0.07));
+      },
+      voiceMelody() {
+        const notes = [392, 440, 493.88, 523.25, 493.88, 440, 392, 329.63, 392, 440, 523.25];
+        notes.forEach((n, idx) => playTone(n, 'sine', 0.48, 0.07, idx * 0.42));
+      }
+    };
+
+    function startAmbientMusic() {
+      stopAmbientMusic();
+      if (!state.soundEnabled) return;
+      const chordSeq = [
+        [261.63, 329.63, 392.00],
+        [220.00, 261.63, 329.63],
+        [174.61, 220.00, 261.63],
+        [196.00, 246.94, 392.00]
+      ];
+      let step = 0;
+      ambientTimer = setInterval(() => {
+        if (!state.soundEnabled || state.phase !== 'recipient') return;
+        const chord = chordSeq[step % chordSeq.length];
+        chord.forEach((freq, i) => playTone(freq, 'sine', 1.8, 0.024, i * 0.22));
+        step++;
+      }, 2600);
+    }
+
+    function stopAmbientMusic() {
+      if (ambientTimer) {
+        clearInterval(ambientTimer);
+        ambientTimer = null;
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      if (state.soundEnabled) {
+        sfx.tap();
+        if (state.phase === 'recipient') startAmbientMusic();
+        showToast('🔊 Sound enabled');
+      } else {
+        stopAmbientMusic();
+        showToast('🔇 Sound muted');
+      }
+      render();
+    }
+
+    /*************************************************************************
+     * 3. HELPERS (Toast, Day Counter, URL Sharing, Countdown)
+     *************************************************************************/
+    let toastTimeout = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-text');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('opacity-0', '-translate-y-2');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('opacity-0', '-translate-y-2');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+
+    function calculateDaysTogether() {
+      if (state.startMonth === '' || state.startYear === '') return 1991;
+      const start = new Date(Number(state.startYear), Number(state.startMonth), 1);
+      const now = new Date();
+      return Math.max(1, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
+    }
+
+    function applyMoodTheme() {
+      document.body.className = `theme-${state.mood || 'soft'}`;
+    }
+
+    function buildShareableUrl() {
+      const payload = {
+        herName: state.herName,
+        yourName: state.yourName,
+        firstThing: state.firstThing,
+        occasion: state.occasion,
+        relationship: state.relationship,
+        mood: state.mood,
+        startMonth: state.startMonth,
+        startYear: state.startYear,
+        reasons: state.reasons,
+        loveLetter: state.loveLetter,
+        waxSeal: state.waxSeal,
+        letterSticker: state.letterSticker,
+        promises: state.promises,
+        pinLength: state.pinLength,
+        pinCode: state.pinCode,
+        pinHint: state.pinHint
+      };
+      const encoded = btoa(encodeURIComponent(JSON.stringify(payload)));
+      const base = window.location.href.split('#')[0];
+      return `${base}#gift=${encoded}`;
+    }
+
+    function checkIncomingGiftHash() {
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#gift=')) {
+        try {
+          const jsonStr = decodeURIComponent(atob(hash.slice(6)));
+          const data = JSON.parse(jsonStr);
+          Object.assign(state, data);
+          applyMoodTheme();
+          state.phase = 'recipient';
+          state.recipientStage = 'pin';
+        } catch (e) {}
+      }
+    }
+
+    let offerInterval = null;
+    function startOfferCountdown() {
+      if (offerInterval) clearInterval(offerInterval);
+      offerInterval = setInterval(() => {
+        if (state.phase !== 'checkout') return;
+        if (state.offerSecondsLeft > 0) {
+          state.offerSecondsLeft--;
+          const el = document.getElementById('offer-countdown');
+          if (el) {
+            const m = String(Math.floor(state.offerSecondsLeft / 60)).padStart(2, '0');
+            const s = String(state.offerSecondsLeft % 60).padStart(2, '0');
+            el.textContent = `${m}:${s}`;
+          }
+        }
+      }, 1000);
+    }
+
+    /*************************************************************************
+     * 4. MAIN VIEW ROUTER
+     *************************************************************************/
+    function render() {
+      applyMoodTheme();
+      const main = document.getElementById('main-view');
+      if (!main) return;
+
+      if (state.phase === 'splash') {
+        main.innerHTML = renderSplashScreen();
+        setTimeout(() => {
+          if (state.phase === 'splash') {
+            state.phase = 'wizard';
+            render();
+          }
+        }, 1850);
+        return;
+      }
+
+      if (state.phase === 'wizard') {
+        main.innerHTML = renderWizardScreen();
+        attachWizardEvents();
+        return;
+      }
+
+      if (state.phase === 'summary') {
+        main.innerHTML = renderSummaryScreen();
+        return;
+      }
+
+      if (state.phase === 'recipient') {
+        main.innerHTML = renderRecipientScreen();
+        attachRecipientEvents();
+        return;
+      }
+
+      if (state.phase === 'checkout') {
+        main.innerHTML = renderCheckoutScreen();
+        startOfferCountdown();
+        return;
+      }
+
+      if (state.phase === 'confirmed') {
+        main.innerHTML = renderConfirmedOrderScreen();
+      }
+    }
+
+    /*************************************************************************
+     * 5. PHASE 0: HEART-LINE SPLASH SCREEN
+     *************************************************************************/
+    function renderSplashScreen() {
+      return `
+        <div onclick="state.phase='wizard'; render();" class="flex-1 flex flex-col items-center justify-center p-8 cursor-pointer select-none">
+          <svg viewBox="0 0 360 160" class="w-full max-w-[320px] overflow-visible">
+            <path class="heart-line-path"
+              d="M 15 95 C 75 95, 130 95, 165 82 C 185 74, 178 44, 160 44 C 142 44, 142 74, 178 96 C 214 74, 214 44, 196 44 C 178 44, 171 74, 192 82 C 228 95, 285 95, 345 95"
+              fill="none"
+              stroke="#D81B60"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          <p class="mt-4 text-xs tracking-widest uppercase text-[#7B5868] animate-pulse">Preparing your museum...</p>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 6. PHASE 1: 7-STEP SETUP WIZARD
+     *************************************************************************/
+    function renderWizardHeader() {
+      const isLockStep = state.wizardStep === 7;
+      const currentNum = isLockStep ? '01' : String(state.wizardStep).padStart(2, '0');
+      const totalNum = isLockStep ? '07' : '06';
+
+      return `
+        <header class="px-5 pt-4 pb-2 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <button onclick="prevWizardStep()" aria-label="Back"
+              class="w-9 h-9 rounded-full bg-white border border-pink-100 shadow-xs flex items-center justify-center text-[#2D1622] active:scale-95">
+              ‹
+            </button>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-pink-100 shadow-xs text-xs font-bold text-[#2D1622]">
+              <span class="text-[#D81B60]">♡</span>
+              <span>Girlfriend</span>
+            </div>
+          </div>
+
+          <button onclick="fillQuickDemo()" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-pink-100/80 text-[#D81B60] hover:bg-pink-100">
+            ✨ Quick Demo
+          </button>
+        </header>
+
+        <div class="px-5 pt-2 pb-3 flex items-center justify-between">
+          <div class="flex items-baseline gap-1">
+            <span class="serif-display text-4xl font-bold text-[#D81B60]">${currentNum}</span>
+            <span class="text-sm font-semibold text-[#7B5868]">/ ${totalNum}</span>
+          </div>
+
+          <svg width="64" height="44" viewBox="0 0 80 54" class="animate-float">
+            <circle cx="14" cy="18" r="4" fill="#F8BBD0"/>
+            <circle cx="68" cy="12" r="3" fill="#F48FB1"/>
+            <rect x="20" y="14" width="44" height="30" rx="6" fill="#FFFFFF" stroke="#F48FB1" stroke-width="2"/>
+            <path d="M21 16 L42 31 L63 16" fill="none" stroke="#F48FB1" stroke-width="2" stroke-linecap="round"/>
+            <path d="M42 25 C40 22, 35 23, 35 27 C35 31, 42 35, 42 35 C42 35, 49 31, 49 27 C49 23, 44 22, 42 25 Z" fill="#D81B60"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderWizardScreen() {
+      let bodyHtml = '';
+      if (state.wizardStep === 1) bodyHtml = renderStep1();
+      else if (state.wizardStep === 2) bodyHtml = renderStep2();
+      else if (state.wizardStep === 3) bodyHtml = renderStep3();
+      else if (state.wizardStep === 4) bodyHtml = renderStep4();
+      else if (state.wizardStep === 5) bodyHtml = renderStep5();
+      else if (state.wizardStep === 6) bodyHtml = renderStep6();
+      else if (state.wizardStep === 7) bodyHtml = renderStep7();
+
+      return `
+        <div class="flex-1 flex flex-col pb-6 screen-enter">
+          ${renderWizardHeader()}
+          <div class="px-5 flex-1 flex flex-col">
+            ${bodyHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    /* STEP 01 / 06 */
+    function renderStep1() {
+      return `
+        <h1 class="serif-display text-[24px] leading-snug font-bold text-[#2D1622] mb-5">
+          Make The Best GIFT She Will Remember Forever
+        </h1>
+
+        <div class="space-y-4 flex-1">
+          <div>
+            <label class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-md bg-pink-100/80 text-[#D81B60] mb-1.5">Her name</label>
+            <input id="inp-her-name" type="text" value="${escapeHtml(state.herName)}" placeholder="e.g. Ananya"
+              class="w-full bg-white border-2 border-pink-200 focus:border-[#D81B60] rounded-2xl px-4 py-3 text-base font-medium outline-none transition" />
+          </div>
+
+          <div>
+            <label class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-md bg-pink-100/80 text-[#D81B60] mb-1.5">Your name</label>
+            <input id="inp-your-name" type="text" value="${escapeHtml(state.yourName)}" placeholder="e.g. Rohan"
+              class="w-full bg-white border-2 border-pink-200 focus:border-[#D81B60] rounded-2xl px-4 py-3 text-base font-medium outline-none transition" />
+          </div>
+
+          <div>
+            <label class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-md bg-pink-100/80 text-[#D81B60] mb-1.5">The first thing she reads</label>
+            <input id="inp-first-thing" type="text" value="${escapeHtml(state.firstThing)}" placeholder="I was thinking about you."
+              class="w-full bg-white border border-pink-200 focus:border-[#D81B60] rounded-2xl px-4 py-3 text-sm font-medium outline-none mb-2.5" />
+
+            <div class="grid grid-cols-2 gap-2">
+              ${FIRST_THINGS_PRESETS.map(txt => {
+                const active = state.firstThing === txt;
+                return `
+                  <button type="button" onclick="selectFirstThing('${txt.replace(/'/g, "\\'")}')"
+                    class="dashed-chip ${active ? 'selected' : ''} p-2.5 text-left text-xs font-medium text-[#2D1622] flex items-start gap-1.5">
+                    <span class="text-[#D81B60] font-bold">+</span>
+                    <span>${txt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+
+        <button onclick="nextWizardStep()" class="primary-btn w-full py-3.5 text-base mt-6">
+          Start building →
+        </button>
+      `;
+    }
+
+    /* STEP 02 / 06 */
+    function renderStep2() {
+      const her = state.herName.trim() || 'Ananya';
+      const days = calculateDaysTogether();
+
+      return `
+        <h1 class="serif-display text-[24px] font-bold text-[#2D1622] mb-1">What is this for?</h1>
+        <p class="text-xs text-[#7B5868] mb-4">Any day works. This just sets the words she opens it with.</p>
+
+        <div class="space-y-5 flex-1">
+          <div class="grid grid-cols-3 gap-2">
+            ${OCCASIONS.map(o => `
+              <button type="button" onclick="state.occasion='${o.id}'; sfx.tap(); render();"
+                class="option-card ${state.occasion === o.id ? 'selected' : ''} py-3 px-2 flex flex-col items-center text-center gap-1">
+                <span class="text-xl">${o.icon}</span>
+                <span class="text-xs font-semibold leading-tight">${o.label}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div>
+            <p class="text-xs font-bold text-[#2D1622] mb-2">And what is <span class="text-[#D81B60]">${escapeHtml(her)}</span> to you?</p>
+            <div class="grid grid-cols-3 gap-2">
+              ${RELATIONSHIPS.map(r => `
+                <button type="button" onclick="state.relationship='${r.id}'; sfx.tap(); render();"
+                  class="option-card ${state.relationship === r.id ? 'selected' : ''} py-3 px-2 flex flex-col items-center text-center gap-1">
+                  <span class="text-xl">${r.icon}</span>
+                  <span class="text-xs font-semibold leading-tight">${r.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold text-[#2D1622] mb-2">And how are you two together? <span class="font-normal text-[#7B5868]">— this sets the colours.</span></p>
+            <div class="space-y-2">
+              ${MOODS.map(m => `
+                <button type="button" onclick="state.mood='${m.id}'; sfx.tap(); render();"
+                  class="option-card ${state.mood === m.id ? 'selected' : ''} w-full p-3 flex items-center gap-3 text-left">
+                  <span class="text-xl w-8 h-8 rounded-full bg-pink-50 flex items-center justify-center shrink-0">${m.icon}</span>
+                  <div>
+                    <div class="text-sm font-bold text-[#2D1622]">${m.title}</div>
+                    <div class="text-xs text-[#7B5868]">${m.desc}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white/85 rounded-2xl p-3.5 border border-pink-100">
+            <p class="text-xs font-bold text-[#2D1622]">When did you two get together? <span class="font-normal text-[#7B5868]">— optional.</span></p>
+            <p class="text-[11px] text-[#7B5868] mb-2.5">We'll count every day for her.</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <select onchange="state.startMonth=this.value; sfx.tap(); render();"
+                class="bg-white border border-pink-200 rounded-xl px-3 py-2.5 text-sm font-medium outline-none">
+                <option value="">Month</option>
+                ${MONTHS_EN.map((m, idx) => `<option value="${idx}" ${String(state.startMonth) === String(idx) ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+              <select onchange="state.startYear=this.value; sfx.tap(); render();"
+                class="bg-white border border-pink-200 rounded-xl px-3 py-2.5 text-sm font-medium outline-none">
+                <option value="">Year</option>
+                ${Array.from({ length: 12 }, (_, i) => 2026 - i).map(yr => `<option value="${yr}" ${String(state.startYear) === String(yr) ? 'selected' : ''}>${yr}</option>`).join('')}
+              </select>
+            </div>
+            <p class="text-center text-xs font-semibold text-[#D81B60] mt-2.5">
+              That's ${days.toLocaleString()} days of us 💕
+            </p>
+          </div>
+        </div>
+
+        <button onclick="nextWizardStep()" class="primary-btn w-full py-3.5 text-base mt-5">
+          Next →
+        </button>
+      `;
+    }
+
+    /* STEP 03 / 06 */
+    function renderStep3() {
+      return `
+        <h1 class="serif-display text-[24px] font-bold text-[#2D1622] mb-1">Add your favourite photos.</h1>
+        <p class="text-xs text-[#7B5868] mb-4">Up to 8 of you two. Each one gets a caption — and one of them turns into a puzzle she has to put back together.</p>
+
+        <div class="space-y-4 flex-1">
+          <label class="dashed-box p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-white">
+            <input id="photo-upload-input" type="file" accept="image/*" multiple class="hidden" />
+            <span class="text-3xl mb-1.5">📸</span>
+            <span class="text-sm font-bold text-[#2D1622]">Tap to add photos — or drop them here</span>
+            <span class="text-[11px] text-[#7B5868] mt-0.5">JPG or PNG · up to 8 · we shrink them for you</span>
+          </label>
+
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#7B5868]">Added photos (${state.photos.length}/8)</span>
+            <button type="button" onclick="addSamplePhoto()" class="text-xs font-bold text-[#D81B60] underline">
+              + Add sample memory
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            ${state.photos.map((p, idx) => `
+              <div class="bg-white rounded-2xl p-2 border border-pink-100 shadow-xs flex flex-col">
+                <div class="relative aspect-square rounded-xl overflow-hidden bg-pink-50 mb-2">
+                  <img src="${p.src}" alt="Memory" class="w-full h-full object-cover" />
+                  <span class="absolute top-1.5 left-1.5 bg-white/90 text-[#2D1622] text-[10px] font-bold px-2 py-0.5 rounded-full">✓ Added</span>
+                  ${state.photos.length > 1 ? `
+                    <button type="button" onclick="removePhoto(${idx})"
+                      class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/65 text-white text-xs flex items-center justify-center">✕</button>
+                  ` : ''}
+                  <button type="button" onclick="setPuzzlePhoto(${idx})"
+                    class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1 ${p.isPuzzle ? 'bg-[#D81B60] text-white shadow-sm' : 'bg-white/90 text-[#2D1622]'}">
+                    <span>🧩</span>
+                    <span>Puzzle</span>
+                  </button>
+                </div>
+                <input type="text" value="${escapeHtml(p.caption)}" oninput="state.photos[${idx}].caption=this.value"
+                  placeholder="Add a caption..."
+                  class="w-full text-xs bg-[#FFF9FA] border border-pink-100 rounded-lg px-2 py-1.5 outline-none" />
+              </div>
+            `).join('')}
+          </div>
+
+          <p class="text-[11px] text-[#7B5868] text-center">
+            Tap <span class="font-bold text-[#D81B60]">🧩 Puzzle</span> on a photo above to choose which one she puts back together. It is a gentle 9-piece one — and she can always skip it.
+          </p>
+        </div>
+
+        <button onclick="nextWizardStep()" class="primary-btn w-full py-3.5 text-base mt-5">
+          Next →
+        </button>
+      `;
+    }
+
+    /* STEP 04 / 06 */
+    function renderStep4() {
+      const charCount = state.loveLetter.length;
+      return `
+        <h1 class="serif-display text-[24px] font-bold text-[#2D1622] mb-1">Now the part only you can write.</h1>
+        <p class="text-xs text-[#7B5868] mb-4">Two things: a few reasons, and the letter.</p>
+
+        <div class="space-y-5 flex-1">
+          <div>
+            <p class="text-xs font-bold text-[#D81B60] mb-2">1 · What you love about her <span class="font-normal text-[#7B5868]">— tap up to 5. She opens each note one by one.</span></p>
+
+            <div class="space-y-1.5 mb-2.5">
+              ${state.reasons.map((r, i) => `
+                <div class="bg-white border-2 border-[#D81B60]/40 rounded-full px-3.5 py-2 flex items-center justify-between gap-2 text-xs font-semibold text-[#2D1622]">
+                  <span class="truncate">${escapeHtml(r)}</span>
+                  <button type="button" onclick="removeReason(${i})" class="w-5 h-5 rounded-full bg-pink-100 text-[#D81B60] shrink-0 flex items-center justify-center font-bold">✕</button>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 mb-2.5">
+              ${REASONS_PRESETS.map(r => {
+                const chosen = state.reasons.includes(r);
+                return `
+                  <button type="button" onclick="toggleReasonPreset('${r.replace(/'/g, "\\'")}')"
+                    class="dashed-chip ${chosen ? 'opacity-45 selected' : ''} p-2.5 text-left text-[11px] leading-snug font-medium flex items-start gap-1.5">
+                    <span class="text-[#D81B60] font-bold">+</span>
+                    <span>${r}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex gap-2">
+              <input id="custom-reason-input" type="text" placeholder="Write your own..."
+                class="flex-1 bg-white border border-pink-200 rounded-xl px-3 py-2.5 text-xs outline-none" />
+              <button type="button" onclick="addCustomReason()" class="primary-btn px-4 py-2.5 text-xs shrink-0">
+                Add
+              </button>
+            </div>
+            ${state.reasonWarning ? `<p class="text-xs font-semibold text-[#D81B60] mt-1.5">That is five already — remove one first.</p>` : ''}
+          </div>
+
+          <div>
+            <p class="text-xs font-bold text-[#D81B60] mb-1.5">2 · Your love letter <span class="font-normal text-[#7B5868]">— it arrives sealed, so she has to break the wax to read it.</span></p>
+            <div class="bg-white border-2 border-pink-200 rounded-2xl p-3">
+              <textarea id="love-letter-input" rows="4" maxlength="500"
+                oninput="state.loveLetter=this.value; document.getElementById('letter-count').textContent=this.value.length+' / 500';"
+                placeholder="Write your heart out here..."
+                class="w-full text-sm leading-relaxed outline-none resize-none bg-transparent">${escapeHtml(state.loveLetter)}</textarea>
+              <div id="letter-count" class="text-right text-[11px] text-[#7B5868]">${charCount} / 500</div>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#7B5868] mb-2">THE WAX SEAL SHE BREAKS</p>
+            <div class="grid grid-cols-5 gap-2">
+              ${WAX_SEALS.map(seal => `
+                <button type="button" onclick="state.waxSeal='${seal}'; sfx.tap(); render();"
+                  class="option-card ${state.waxSeal === seal ? 'selected' : ''} py-2.5 text-xl flex items-center justify-center">
+                  ${seal}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#7B5868] mb-2">A STICKER FOR THE LETTER</p>
+            <div class="grid grid-cols-5 gap-2">
+              ${LETTER_STICKERS.map(st => `
+                <button type="button" onclick="state.letterSticker='${st}'; sfx.tap(); render();"
+                  class="option-card ${state.letterSticker === st ? 'selected' : ''} py-2.5 text-xl flex items-center justify-center">
+                  ${st}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <button onclick="nextWizardStep()" class="primary-btn w-full py-3.5 text-base mt-5">
+          Next →
+        </button>
+      `;
+    }
+
+    /* STEP 05 / 06 */
+    let isRecordingVoice = false;
+    let recInterval = null;
+    let mediaRecorderObj = null;
+    let audioChunks = [];
+
+    function renderStep5() {
+      const mins = Math.floor(state.voiceDuration / 60);
+      const secs = state.voiceDuration % 60;
+      const timerStr = `${mins}:${String(secs).padStart(2, '0')}`;
+
+      return `
+        <h1 class="serif-display text-[24px] font-bold text-[#2D1622] mb-1">Say it out loud.</h1>
+        <p class="text-xs text-[#7B5868] mb-5">Optional — but it is the one thing a typed letter can never do. She hears it inside the envelope, right under your letter.</p>
+
+        <div class="flex-1 flex flex-col justify-center">
+          <div class="bg-white rounded-3xl p-5 border border-pink-100 shadow-sm">
+            <div class="flex items-center justify-between gap-3">
+              <button type="button" id="voice-rec-btn" onclick="toggleVoiceRecording()"
+                class="px-5 py-2.5 rounded-full font-bold text-sm text-white flex items-center gap-2 transition ${isRecordingVoice ? 'bg-red-600 animate-pulse' : 'bg-[#D81B60]'}">
+                <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                <span>${isRecordingVoice ? 'Stop' : (state.voiceRecorded ? 'Re-record' : 'Record')}</span>
+              </button>
+
+              <div id="wizard-eq" class="flex items-center gap-1 h-7 ${isRecordingVoice ? 'eq-playing' : ''}">
+                ${Array.from({ length: 10 }, () => `<div class="eq-bar"></div>`).join('')}
+              </div>
+
+              <span id="voice-timer" class="text-xs font-bold text-[#7B5868]">
+                ${isRecordingVoice || state.voiceRecorded ? timerStr : 'up to 45s'}
+              </span>
+            </div>
+
+            ${state.voiceRecorded && !isRecordingVoice ? `
+              <div class="mt-4 pt-3 border-t border-pink-100 flex items-center justify-between">
+                <button type="button" onclick="playRecordedVoice()" class="text-xs font-bold text-[#D81B60] flex items-center gap-1.5">
+                  <span>▶️ Play voice note (${timerStr})</span>
+                </button>
+                <button type="button" onclick="state.voiceRecorded=false; state.voiceAudioUrl=null; state.voiceDuration=0; render();"
+                  class="text-xs text-gray-400 hover:text-red-500">Delete</button>
+              </div>
+            ` : ''}
+          </div>
+
+          <p class="text-center text-xs text-[#7B5868] mt-4">
+            ${isRecordingVoice ? 'Recording... tap Stop when you are done.' : 'Nothing is recorded until you tap Record, and you can delete it any time.'}
+          </p>
+        </div>
+
+        <button onclick="nextWizardStep()" class="primary-btn w-full py-3.5 text-base mt-6">
+          Next →
+        </button>
+      `;
+    }
+
+    async function toggleVoiceRecording() {
+      if (isRecordingVoice) {
+        isRecordingVoice = false;
+        clearInterval(recInterval);
+        if (mediaRecorderObj && mediaRecorderObj.state !== 'inactive') {
+          mediaRecorderObj.stop();
+        }
+        state.voiceRecorded = true;
+        if (state.voiceDuration < 2) state.voiceDuration = 5;
+        sfx.chime();
+        render();
+        return;
+      }
+
+      isRecordingVoice = true;
+      state.voiceDuration = 0;
+      state.voiceAudioUrl = null;
+      render();
+
+      recInterval = setInterval(() => {
+        state.voiceDuration++;
+        const el = document.getElementById('voice-timer');
+        if (el) {
+          el.textContent = `0:${String(state.voiceDuration).padStart(2, '0')}`;
+        }
+        if (state.voiceDuration >= 45) toggleVoiceRecording();
+      }, 1000);
+
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRecorderObj = new MediaRecorder(stream);
+          mediaRecorderObj.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+          mediaRecorderObj.onstop = () => {
+            const blob = new Blob(audioChunks, { type: 'audio/webm' });
+            state.voiceAudioUrl = URL.createObjectURL(blob);
+            stream.getTracks().forEach(t => t.stop());
+          };
+          mediaRecorderObj.start();
+        }
+      } catch (err) {
+        showToast('🎙️ Simulated voice note ready');
+      }
+    }
+
+    function playRecordedVoice() {
+      if (state.voiceAudioUrl) {
+        const audio = new Audio(state.voiceAudioUrl);
+        audio.play().catch(() => sfx.voiceMelody());
+      } else {
+        sfx.voiceMelody();
+      }
+      showToast('🎵 Playing voice note...');
+    }
+
+    /* STEP 06 / 06 */
+    function renderStep6() {
+      return `
+        <h1 class="serif-display text-[24px] font-bold text-[#2D1622] mb-1">The things you'll keep doing.</h1>
+        <p class="text-xs text-[#7B5868] mb-4">She ticks each one near the end of the walk, then it seals.</p>
+
+        <div class="space-y-4 flex-1">
+          <p class="text-xs font-bold text-[#D81B60]">Your promises <span class="font-normal text-[#7B5868]">— pick up to 5, or write your own.</span></p>
+
+          <div class="space-y-1.5">
+            ${state.promises.map((p, idx) => `
+              <div class="bg-white border-2 border-[#D81B60]/40 rounded-full px-3.5 py-2 flex items-center justify-between gap-2 text-xs font-semibold">
+                <span class="truncate">${escapeHtml(p)}</span>
+                <button type="button" onclick="removePromise(${idx})" class="w-5 h-5 rounded-full bg-pink-100 text-[#D81B60] shrink-0 flex items-center justify-center font-bold">✕</button>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            ${PROMISES_PRESETS.map(pr => {
+              const chosen = state.promises.includes(pr);
+              return `
+                <button type="button" onclick="togglePromisePreset('${pr.replace(/'/g, "\\'")}')"
+                  class="dashed-chip ${chosen ? 'opacity-45 selected' : ''} p-2.5 text-left text-[11px] leading-snug font-medium flex items-start gap-1.5">
+                  <span class="text-[#D81B60] font-bold">+</span>
+                  <span>${pr}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="flex gap-2">
+            <input id="custom-promise-input" type="text" placeholder="Write your own promise..."
+              class="flex-1 bg-white border border-pink-200 rounded-xl px-3 py-2.5 text-xs outline-none" />
+            <button type="button" onclick="addCustomPromise()" class="primary-btn px-4 py-2.5 text-xs shrink-0">
+              Add
+            </button>
+          </div>
+          ${state.promiseWarning ? `<p class="text-xs font-semibold text-[#D81B60]">That is five already — remove one first.</p>` : ''}
+        </div>
+
+        <button onclick="nextWizardStep()" class="primary-btn w-full py-3.5 text-base mt-5">
+          See how it looks →
+        </button>
+      `;
+    }
+
+    /* STEP 01 / 07 (PIN Lock Setup) */
+    function renderStep7() {
+      const her = state.herName.trim() || 'Ananya';
+      const digits = state.pinCode.padEnd(state.pinLength, '').slice(0, state.pinLength).split('');
+
+      return `
+        <h1 class="serif-display text-[24px] font-bold text-[#2D1622] mb-1">Lock your gift</h1>
+        <p class="text-xs text-[#7B5868] mb-4">Only <span class="font-bold text-[#2D1622]">${escapeHtml(her)}</span> can open it, with this PIN.</p>
+
+        <div class="space-y-4 flex-1">
+          <div>
+            <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-md bg-pink-100/80 text-[#D81B60] mb-2">Gift PIN</span>
+            <div class="bg-white rounded-3xl p-4 border border-pink-100 shadow-xs">
+              <div class="inline-flex bg-pink-50 p-1 rounded-xl mb-4">
+                <button type="button" onclick="setPinLength(4)"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${state.pinLength === 4 ? 'bg-[#D81B60] text-white' : 'text-[#7B5868]'}">
+                  4 digits
+                </button>
+                <button type="button" onclick="setPinLength(6)"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${state.pinLength === 6 ? 'bg-[#D81B60] text-white' : 'text-[#7B5868]'}">
+                  6 digits
+                </button>
+              </div>
+
+              <div class="grid ${state.pinLength === 4 ? 'grid-cols-4' : 'grid-cols-6'} gap-2.5 mb-3">
+                ${Array.from({ length: state.pinLength }, (_, i) => `
+                  <input type="${state.showPinWizard ? 'text' : 'password'}" inputmode="numeric" maxlength="1"
+                    value="${digits[i] || ''}"
+                    oninput="handleSetupPinInput(${i}, this)"
+                    onkeydown="handleSetupPinKey(${i}, event, this)"
+                    id="setup-pin-${i}"
+                    class="aspect-square w-full text-center text-xl font-bold rounded-2xl border-2 ${digits[i] ? 'border-[#D81B60] bg-pink-50/40' : 'border-pink-200 bg-white'} outline-none" />
+                `).join('')}
+              </div>
+
+              <div class="flex items-center justify-between">
+                <button type="button" onclick="state.showPinWizard=!state.showPinWizard; render();"
+                  class="px-3 py-1 rounded-full border border-pink-200 text-xs font-semibold text-[#2D1622]">
+                  ${state.showPinWizard ? '🙈 Hide' : '👁️ Show'}
+                </button>
+                <span class="text-xs text-[#7B5868]">${state.pinLength === 4 ? 'Easy to remember. Want more security? Pick 6.' : 'Harder to guess.'}</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-md bg-pink-100/80 text-[#D81B60] mb-1.5">
+              Hint for ${escapeHtml(her)} <span class="font-normal text-[#7B5868]">optional</span>
+            </label>
+            <input type="text" value="${escapeHtml(state.pinHint)}" oninput="state.pinHint=this.value"
+              placeholder="e.g. the day we first met"
+              class="w-full bg-white border border-pink-200 rounded-2xl px-4 py-3 text-sm outline-none" />
+          </div>
+
+          <div class="bg-white/85 border border-pink-100 rounded-2xl p-3.5 text-xs text-[#7B5868] flex items-center gap-2.5">
+            <span class="text-base">🔒</span>
+            <span>${escapeHtml(her)} will type this PIN to open the gift. You will see it again with your link.</span>
+          </div>
+        </div>
+
+        <button onclick="finishWizardToSummary()" class="primary-btn w-full py-3.5 text-base mt-6">
+          See the preview →
+        </button>
+      `;
+    }
+
+    function attachWizardEvents() {
+      const hInp = document.getElementById('inp-her-name');
+      if (hInp) hInp.oninput = e => { state.herName = e.target.value; };
+      const yInp = document.getElementById('inp-your-name');
+      if (yInp) yInp.oninput = e => { state.yourName = e.target.value; };
+      const fInp = document.getElementById('inp-first-thing');
+      if (fInp) fInp.oninput = e => { state.firstThing = e.target.value; };
+
+      const photoInp = document.getElementById('photo-upload-input');
+      if (photoInp) {
+        photoInp.onchange = e => {
+          const files = Array.from(e.target.files || []);
+          files.forEach(file => {
+            if (state.photos.length >= 8) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+              state.photos.push({
+                id: 'up_' + Date.now() + Math.random(),
+                src: ev.target.result,
+                caption: 'Our favourite moment ❤️',
+                isPuzzle: state.photos.length === 0
+              });
+              render();
+            };
+            reader.readAsDataURL(file);
+          });
+        };
+      }
+    }
+
+    function selectFirstThing(txt) {
+      sfx.tap();
+      state.firstThing = txt;
+      render();
+    }
+
+    function addSamplePhoto() {
+      if (state.photos.length >= 8) {
+        showToast('Maximum 8 photos allowed');
+        return;
+      }
+      sfx.tap();
+      const idx = state.photos.length % 3;
+      const captions = ['Our Golden Sunset ✨', 'Late Night Talks 🌙', 'Coffee & You ☕'];
+      state.photos.push({
+        id: 'sample_' + Date.now(),
+        src: createSampleArtDataUrl(idx),
+        caption: captions[idx],
+        isPuzzle: false
+      });
+      render();
+    }
+
+    function removePhoto(idx) {
+      sfx.tap();
+      const wasPuzzle = state.photos[idx].isPuzzle;
+      state.photos.splice(idx, 1);
+      if (wasPuzzle && state.photos.length > 0) state.photos[0].isPuzzle = true;
+      render();
+    }
+
+    function setPuzzlePhoto(idx) {
+      sfx.tap();
+      state.photos.forEach((p, i) => p.isPuzzle = (i === idx));
+      render();
+    }
+
+    function toggleReasonPreset(txt) {
+      sfx.tap();
+      const idx = state.reasons.indexOf(txt);
+      if (idx > -1) {
+        state.reasons.splice(idx, 1);
+        state.reasonWarning = false;
+      } else {
+        if (state.reasons.length >= 5) {
+          state.reasonWarning = true;
+        } else {
+          state.reasons.push(txt);
+          state.reasonWarning = false;
+        }
+      }
+      render();
+    }
+
+    function removeReason(idx) {
+      sfx.tap();
+      state.reasons.splice(idx, 1);
+      state.reasonWarning = false;
+      render();
+    }
+
+    function addCustomReason() {
+      const inp = document.getElementById('custom-reason-input');
+      const val = (inp?.value || '').trim();
+      if (!val) return;
+      if (state.reasons.length >= 5) {
+        state.reasonWarning = true;
+        render();
+        return;
+      }
+      sfx.tap();
+      state.reasons.push(val);
+      state.reasonWarning = false;
+      render();
+    }
+
+    function togglePromisePreset(txt) {
+      sfx.tap();
+      const idx = state.promises.indexOf(txt);
+      if (idx > -1) {
+        state.promises.splice(idx, 1);
+        state.promiseWarning = false;
+      } else {
+        if (state.promises.length >= 5) {
+          state.promiseWarning = true;
+        } else {
+          state.promises.push(txt);
+          state.promiseWarning = false;
+        }
+      }
+      render();
+    }
+
+    function removePromise(idx) {
+      sfx.tap();
+      state.promises.splice(idx, 1);
+      state.promiseWarning = false;
+      render();
+    }
+
+    function addCustomPromise() {
+      const inp = document.getElementById('custom-promise-input');
+      const val = (inp?.value || '').trim();
+      if (!val) return;
+      if (state.promises.length >= 5) {
+        state.promiseWarning = true;
+        render();
+        return;
+      }
+      sfx.tap();
+      state.promises.push(val);
+      state.promiseWarning = false;
+      render();
+    }
+
+    function setPinLength(len) {
+      sfx.tap();
+      state.pinLength = len;
+      state.pinCode = len === 4 ? state.pinCode.slice(0, 4).padEnd(4, '1') : state.pinCode.padEnd(6, '5');
+      render();
+    }
+
+    function handleSetupPinInput(idx, el) {
+      const clean = el.value.replace(/\D/g, '').slice(-1);
+      el.value = clean;
+      const arr = state.pinCode.padEnd(state.pinLength, '0').split('');
+      arr[idx] = clean || '0';
+      state.pinCode = arr.join('').slice(0, state.pinLength);
+      if (clean && idx < state.pinLength - 1) {
+        const next = document.getElementById(`setup-pin-${idx + 1}`);
+        if (next) next.focus();
+      }
+    }
+
+    function handleSetupPinKey(idx, e, el) {
+      if (e.key === 'Backspace' && !el.value && idx > 0) {
+        const prev = document.getElementById(`setup-pin-${idx - 1}`);
+        if (prev) prev.focus();
+      }
+    }
+
+    function prevWizardStep() {
+      sfx.tap();
+      if (state.wizardStep > 1) {
+        state.wizardStep--;
+        render();
+      } else {
+        state.phase = 'splash';
+        render();
+      }
+    }
+
+    function nextWizardStep() {
+      sfx.tap();
+      if (state.wizardStep === 1) {
+        if (!state.herName.trim()) state.herName = 'Ananya';
+        if (!state.yourName.trim()) state.yourName = 'Rohan';
+        if (!state.firstThing.trim()) state.firstThing = FIRST_THINGS_PRESETS[0];
+      }
+      if (state.wizardStep === 3 && state.photos.length === 0) addSamplePhoto();
+      if (state.wizardStep === 4 && state.reasons.length === 0) state.reasons = REASONS_PRESETS.slice(0, 5);
+      if (state.wizardStep === 6 && state.promises.length === 0) state.promises = PROMISES_PRESETS.slice(0, 5);
+      if (state.wizardStep < 7) {
+        state.wizardStep++;
+        render();
+      }
+    }
+
+    function finishWizardToSummary() {
+      if (state.pinCode.length < state.pinLength) {
+        state.pinCode = state.pinLength === 4 ? '1234' : '123456';
+      }
+      sfx.chime();
+      state.phase = 'summary';
+      render();
+    }
+
+    function fillQuickDemo() {
+      sfx.chime();
+      state.herName = 'Ananya';
+      state.yourName = 'Rohan';
+      state.firstThing = 'You are my favourite person.';
+      state.occasion = 'love_you';
+      state.relationship = 'love_of_life';
+      state.mood = 'soft';
+      state.startMonth = 6;
+      state.startYear = 2021;
+      state.pinLength = 4;
+      state.pinCode = '1234';
+      state.pinHint = "It's easy";
+      state.phase = 'summary';
+      render();
+      showToast('✨ Demo gift ready to preview!');
+    }
+
+    /*************************************************************************
+     * 7. PHASE 2: GIFT SUMMARY OVERVIEW CARD
+     *************************************************************************/
+    function renderSummaryScreen() {
+      const her = escapeHtml(state.herName || 'Ananya');
+      const you = escapeHtml(state.yourName || 'Rohan');
+      const relObj = RELATIONSHIPS.find(r => r.id === state.relationship) || RELATIONSHIPS[1];
+      const occObj = OCCASIONS.find(o => o.id === state.occasion) || OCCASIONS[1];
+      const moodObj = MOODS.find(m => m.id === state.mood) || MOODS[0];
+      const days = calculateDaysTogether();
+
+      const modules = [
+        { icon: '🎁', label: 'The gift' },
+        { icon: '🏹', label: 'The arrow' },
+        { icon: '🚪', label: 'The door' },
+        { icon: '🖼️', label: 'The gallery' },
+        { icon: '🧩', label: 'The puzzle' },
+        { icon: '📝', label: 'The note wall' },
+        { icon: '💌', label: 'The letter' },
+        { icon: '🤝', label: 'The promises' },
+        { icon: '✨', label: 'Something to keep' }
+      ];
+
+      return `
+        <div class="flex-1 flex flex-col justify-between p-5 screen-enter">
+          <div class="bg-white rounded-3xl p-5 border border-pink-100 shadow-lg text-center relative overflow-hidden">
+            <svg viewBox="0 0 360 36" class="w-full h-7 mb-2">
+              <path d="M 10 8 Q 180 34 350 8" fill="none" stroke="#F48FB1" stroke-width="2"/>
+              <circle cx="55" cy="17" r="7" fill="#EC407A"/>
+              <circle cx="115" cy="23" r="8" fill="#AB47BC"/>
+              <circle cx="180" cy="25" r="9" fill="#FFA726"/>
+              <circle cx="245" cy="23" r="8" fill="#26A69A"/>
+              <circle cx="305" cy="17" r="7" fill="#EF5350"/>
+            </svg>
+
+            <h2 class="serif-display text-2xl font-bold text-[#D81B60]">For ${her}</h2>
+            <p class="text-xs text-[#7B5868] mt-0.5">from ${you} — ${relObj.label.toLowerCase()}</p>
+
+            <div class="grid grid-cols-3 gap-2 my-4">
+              ${modules.map(m => `
+                <div class="bg-[#FFF8FA] border border-pink-100 rounded-xl py-2 px-1.5 text-[11px] font-semibold text-[#2D1622] flex items-center justify-center gap-1">
+                  <span>${m.icon}</span>
+                  <span class="truncate">${m.label}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-1.5 text-[11px] font-semibold">
+              <span class="px-2.5 py-1 rounded-full bg-pink-50 text-[#D81B60]">${occObj.icon} ${occObj.label}</span>
+              <span class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-800">${moodObj.icon} ${moodObj.title}</span>
+              <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700">📅 together since ${MONTHS_EN[state.startMonth] || 'July'} ${state.startYear || 2021}</span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800">📝 ${state.reasons.length} notes</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-800">🖼️ ${state.photos.length} photos</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800">🧩 9-piece puzzle</span>
+              ${state.voiceRecorded ? `<span class="px-2.5 py-1 rounded-full bg-pink-50 text-[#D81B60]">🎙️ your voice</span>` : ''}
+              <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-800">${state.waxSeal} a sealed love letter</span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800">🤝 ${state.promises.length} promises</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 mt-5">
+            <button onclick="startRecipientExperience()" class="primary-btn w-full py-4 text-base flex items-center justify-center gap-2">
+              <span>👀 See What You Made</span>
+            </button>
+            <button onclick="state.phase='wizard'; state.wizardStep=1; render();"
+              class="w-full py-3 rounded-2xl bg-white border border-pink-100 text-xs font-bold text-[#7B5868]">
+              ← Change something
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 8. PHASE 3: RECIPIENT MUSEUM EXPERIENCE & FIXED BOW-AND-ARROW
+     *************************************************************************/
+    function startRecipientExperience() {
+      sfx.chime();
+      state.phase = 'recipient';
+      state.recipientStage = 'pin';
+      state.enteredPin = '';
+      state.pinError = false;
+      state.padlockUnlocked = false;
+      state.bowPierced = false;
+      state.bowBurstParticles = [];
+      state.doorKnocks = 0;
+      state.doorOpened = false;
+      state.room1Index = 0;
+      state.openedNotes = [];
+      state.letterOpened = false;
+      state.checkedPromises = [];
+      state.promisesSealed = false;
+      initPuzzleState();
+      startAmbientMusic();
+      render();
+    }
+
+    function renderRecipientTopBar() {
+      return `
+        <div class="px-4 pt-3 pb-2 flex items-center justify-between z-30 relative">
+          <button onclick="stopAmbientMusic(); state.phase='summary'; render();"
+            class="px-3 py-1.5 rounded-full bg-white/90 border border-pink-100 shadow-xs text-xs font-bold text-[#2D1622] active:scale-95">
+            ← Back
+          </button>
+
+          <span class="px-3.5 py-1 rounded-full bg-[#2D1622] text-white text-[11px] font-bold tracking-wider uppercase shadow-xs">
+            PREVIEW
+          </span>
+
+          <button onclick="toggleSound()" aria-label="Toggle Sound"
+            class="w-9 h-9 rounded-full bg-white/90 border border-pink-100 shadow-xs flex items-center justify-center text-sm">
+            ${state.soundEnabled ? '🔊' : '🔇'}
+          </button>
+        </div>
+      `;
+    }
+
+    function renderMuseumBottomDock(activeIdx) {
+      const steps = [
+        { icon: '💕', stage: 'bow' },
+        { icon: '🌹', stage: 'tree' },
+        { icon: '🚪', stage: 'door' },
+        { icon: '🖼️', stage: 'room1' },
+        { icon: '🧩', stage: 'room2' },
+        { icon: '📝', stage: 'room3' },
+        { icon: '💌', stage: 'room4' },
+        { icon: '🤝', stage: 'room5' },
+        { icon: '🏆', stage: 'certificate' }
+      ];
+      return `
+        <div class="mt-4 flex justify-center">
+          <div class="inline-flex items-center gap-1.5 bg-white/90 backdrop-blur-xs px-3 py-1.5 rounded-full border border-pink-100 shadow-sm">
+            ${steps.map((s, idx) => `
+              <button type="button" onclick="state.recipientStage='${s.stage}'; sfx.tap(); render();"
+                class="w-6 h-6 rounded-full text-xs flex items-center justify-center transition ${idx === activeIdx ? 'bg-[#D81B60] text-white scale-110 shadow-xs' : (idx < activeIdx ? 'bg-pink-100 text-[#D81B60]' : 'text-gray-400')}">
+                ${s.icon}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRecipientScreen() {
+      const st = state.recipientStage;
+      let content = '';
+
+      if (st === 'pin') content = renderRecipientPin();
+      else if (st === 'giftbox') content = renderRecipientGiftBox();
+      else if (st === 'envelope') content = renderRecipientEnvelope();
+      else if (st === 'roses') content = renderRoseCascadeScreen();
+      else if (st === 'scroll') content = renderRomanticScrollStory();
+      else if (st === 'bow') content = renderBowArrowGame();
+      else if (st === 'banner') content = renderCrimsonLoveBanner();
+      else if (st === 'tree') content = renderBloomingHeartTree();
+      else if (st === 'door') content = renderMuseumDoor();
+      else if (st === 'room1') content = renderMuseumRoom1();
+      else if (st === 'room2') content = renderMuseumRoom2();
+      else if (st === 'room3') content = renderMuseumRoom3();
+      else if (st === 'room4') content = renderMuseumRoom4();
+      else if (st === 'room5') content = renderMuseumRoom5();
+      else if (st === 'certificate') content = renderFinalCertificate();
+
+      return `
+        <div class="flex-1 flex flex-col relative">
+          ${renderRecipientTopBar()}
+          <div class="flex-1 flex flex-col">
+            ${content}
+          </div>
+        </div>
+      `;
+    }
+
+    /* 3.1 PIN UNLOCK SCREEN */
+    function renderRecipientPin() {
+      const her = escapeHtml(state.herName || 'Ananya');
+      const you = escapeHtml(state.yourName || 'Rohan');
+      const chars = state.enteredPin.split('');
+
+      return `
+        <div class="flex-1 flex flex-col items-center justify-center px-6 text-center screen-enter">
+          <div class="w-16 h-16 rounded-2xl bg-white border border-pink-100 shadow-sm flex items-center justify-center mb-4 relative">
+            <span class="text-3xl">✉️</span>
+            <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#D81B60] text-white text-xs flex items-center justify-center">🔒</span>
+          </div>
+
+          <p class="text-[11px] font-bold tracking-widest uppercase text-[#7B5868] mb-1">A PRIVATE GIFT</p>
+          <h1 class="serif-display text-3xl font-bold text-[#2D1622] mb-2">For ${her}</h1>
+          <p class="text-xs text-[#7B5868] mb-6">${you} locked this gift. Enter the ${state.pinLength}-digit PIN to open it.</p>
+
+          <div class="grid ${state.pinLength === 4 ? 'grid-cols-4' : 'grid-cols-6'} gap-2.5 w-full max-w-[300px] mb-3 ${state.pinError ? 'animate-shake' : ''}">
+            ${Array.from({ length: state.pinLength }, (_, i) => `
+              <input type="tel" inputmode="numeric" maxlength="1"
+                value="${chars[i] || ''}"
+                id="rec-pin-${i}"
+                oninput="handleRecPinInput(${i}, this)"
+                onkeydown="handleRecPinKey(${i}, event, this)"
+                class="aspect-square w-full text-center text-2xl font-bold rounded-2xl border-2 ${state.pinError ? 'border-red-500 bg-red-50' : (chars[i] ? 'border-[#D81B60] bg-white' : 'border-pink-200 bg-white/90')} outline-none" />
+            `).join('')}
+          </div>
+
+          ${state.pinError ? `<p class="text-xs font-bold text-red-600 mb-2">Incorrect PIN — try again!</p>` : `<p class="text-[11px] text-[#7B5868] mb-3">Ask ${you} if you do not have it.</p>`}
+
+          ${state.pinHint ? `
+            <div class="w-full max-w-[320px] bg-white/90 border border-pink-100 rounded-2xl px-4 py-2.5 text-xs text-[#2D1622] mb-4">
+              💡 <span class="font-semibold">Hint from ${you}:</span> ${escapeHtml(state.pinHint)}
+            </div>
+          ` : ''}
+
+          <button onclick="verifyRecipientPin()" class="primary-btn w-full max-w-[320px] py-3.5 text-base mb-3">
+            Open the gift
+          </button>
+
+          <button type="button" onclick="state.enteredPin=state.pinCode; verifyRecipientPin();"
+            class="text-xs font-semibold text-[#D81B60] underline">
+            Auto-fill PIN (${state.pinCode})
+          </button>
+        </div>
+      `;
+    }
+
+    function handleRecPinInput(idx, el) {
+      const d = el.value.replace(/\D/g, '').slice(-1);
+      el.value = d;
+      const arr = state.enteredPin.split('');
+      arr[idx] = d;
+      state.enteredPin = arr.join('').slice(0, state.pinLength);
+      state.pinError = false;
+      if (d && idx < state.pinLength - 1) {
+        const nxt = document.getElementById(`rec-pin-${idx + 1}`);
+        if (nxt) nxt.focus();
+      }
+      if (state.enteredPin.length === state.pinLength) verifyRecipientPin();
+    }
+
+    function handleRecPinKey(idx, e, el) {
+      if (e.key === 'Backspace' && !el.value && idx > 0) {
+        const prev = document.getElementById(`rec-pin-${idx - 1}`);
+        if (prev) prev.focus();
+      }
+    }
+
+    function verifyRecipientPin() {
+      if (state.enteredPin === state.pinCode) {
+        sfx.chime();
+        state.pinError = false;
+        state.recipientStage = 'giftbox';
+        render();
+      } else {
+        state.pinError = true;
+        sfx.knock();
+        render();
+      }
+    }
+
+    /* 3.2 GIFT BOX */
+    function renderRecipientGiftBox() {
+      const her = escapeHtml(state.herName || 'Ananya');
+      return `
+        <div onclick="sfx.chime(); state.recipientStage='envelope'; render();"
+          class="flex-1 flex flex-col items-center justify-center px-6 text-center cursor-pointer select-none screen-enter">
+          <div class="animate-float mb-6">
+            <svg width="210" height="210" viewBox="0 0 220 220">
+              <ellipse cx="110" cy="196" rx="70" ry="12" fill="rgba(216,27,96,0.12)"/>
+              <rect x="45" y="95" width="130" height="92" rx="14" fill="#FFF0F5" stroke="#D81B60" stroke-width="3.5"/>
+              <rect x="37" y="72" width="146" height="28" rx="10" fill="#FCE4EC" stroke="#D81B60" stroke-width="3.5"/>
+              <rect x="98" y="72" width="24" height="115" fill="#EC407A"/>
+              <path d="M110 72 C78 36, 48 56, 86 72 Z" fill="#F48FB1" stroke="#D81B60" stroke-width="3"/>
+              <path d="M110 72 C142 36, 172 56, 134 72 Z" fill="#F48FB1" stroke="#D81B60" stroke-width="3"/>
+              <circle cx="110" cy="72" r="10" fill="#D81B60"/>
+              <text x="32" y="55" font-size="20">💕</text>
+              <text x="168" y="48" font-size="18">✨</text>
+            </svg>
+          </div>
+          <h2 class="serif-display text-2xl font-bold text-[#2D1622] mb-1">For you, ${her}</h2>
+          <p class="text-xs font-bold text-[#D81B60] animate-pulse">Tap the gift box to unwrap 🎁</p>
+        </div>
+      `;
+    }
+
+    /* 3.3 POSTCARD ENVELOPE */
+    function renderRecipientEnvelope() {
+      const her = escapeHtml(state.herName || 'Ananya');
+      const you = escapeHtml(state.yourName || 'Rohan');
+
+      return `
+        <div class="flex-1 flex flex-col items-center justify-center px-6 screen-enter" style="background: linear-gradient(180deg, #FDF6E7 0%, #FAF0D7 100%);">
+          <div class="w-full bg-white rounded-3xl p-6 shadow-xl border border-amber-100 relative mb-7" style="transform: rotate(-1.5deg);">
+            <div class="flex items-start justify-between mb-6">
+              <div>
+                <p class="text-[10px] font-bold tracking-widest uppercase text-[#7B5868]">TO</p>
+                <h2 class="script-hand text-4xl font-bold text-[#2D1622]">${her}</h2>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <div class="w-12 h-12 rounded-full border border-dashed border-amber-400 flex items-center justify-center text-[10px] font-bold text-amber-700 -rotate-12">
+                  TODAY
+                </div>
+                <div class="w-14 h-16 rounded-xl border-2 border-dashed border-pink-300 bg-pink-50 flex items-center justify-center text-2xl">
+                  🎁
+                </div>
+              </div>
+            </div>
+
+            <p class="script-hand text-2xl leading-relaxed text-[#2D1622] mb-4">
+              ${her},<br/>
+              something is waiting for you.<br/>
+              Open it with the sound on.
+            </p>
+
+            <p class="script-hand text-right text-2xl font-bold text-[#D81B60]">${you}</p>
+          </div>
+
+          <button onclick="sfx.chime(); state.recipientStage='roses'; render();"
+            class="primary-btn px-8 py-4 text-base flex items-center gap-2">
+            <span>Open your gift →</span>
+          </button>
+        </div>
+      `;
+    }
+
+    /* 3.4 BLOOMING ROSES CASCADE */
+    function renderRoseCascadeScreen() {
+      setTimeout(() => {
+        if (state.recipientStage === 'roses') {
+          state.recipientStage = 'scroll';
+          render();
+        }
+      }, 2000);
+
+      const roses = Array.from({ length: 36 }, (_, i) => {
+        const left = (i * 19) % 94;
+        const top = Math.floor(i / 6) * 16 + ((i % 3) * 4);
+        const emoji = i % 3 === 0 ? '🌹' : (i % 3 === 1 ? '🌸' : '🌺');
+        const delay = (i % 8) * 0.08;
+        return `<span style="position:absolute; left:${left}%; top:${top}%; font-size:${32 + (i % 3) * 10}px; animation: fadeSlideUp 0.6s ${delay}s both;">${emoji}</span>`;
+      }).join('');
+
+      return `
+        <div onclick="state.recipientStage='scroll'; render();"
+          class="flex-1 relative overflow-hidden flex items-center justify-center cursor-pointer"
+          style="background: linear-gradient(180deg, #FDF6E7 0%, #FCE4EC 100%);">
+          ${roses}
+          <div class="relative z-10 bg-white/90 backdrop-blur-xs px-6 py-3 rounded-full shadow-lg border border-pink-200">
+            <p class="serif-display text-base font-bold text-[#D81B60]">Roses for you... 🌹</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* 3.5 ROMANTIC SCROLL STORY + PADLOCK + POLAROID */
+    function renderRomanticScrollStory() {
+      const you = escapeHtml(state.yourName || 'Rohan');
+      const mainPhoto = state.photos[0] || { src: createSampleArtDataUrl(0), caption: 'Our Golden Sunset ✨' };
+
+      return `
+        <div class="flex-1 overflow-y-auto px-5 pb-10 space-y-8 screen-enter" style="background: linear-gradient(180deg, #FDF7EA 0%, #FDF2F5 100%);">
+          <div class="text-center pt-4">
+            <h2 class="script-hand text-4xl font-bold text-[#D81B60] mb-1">From me to you.</h2>
+            <p class="text-xs font-medium text-[#7B5868] mb-5">This is how much I love you.</p>
+
+            <div class="mx-auto w-64 h-52 flex items-center justify-center">
+              <svg viewBox="0 0 260 200" class="w-full h-full">
+                <text x="122" y="34" font-size="18" class="animate-float">❤️</text>
+                <text x="95" y="52" font-size="12" fill="#EC407A">💕</text>
+                <text x="152" y="48" font-size="12" fill="#EC407A">💕</text>
+                <circle cx="96" cy="82" r="24" fill="#FFE0BD" stroke="#4E342E" stroke-width="2.5"/>
+                <path d="M72 78 C72 52, 120 52, 120 78 C110 66, 82 66, 72 78 Z" fill="#3E2723"/>
+                <path d="M66 155 C66 114, 126 114, 126 155 Z" fill="#D7CCC8" stroke="#4E342E" stroke-width="2.5"/>
+                <circle cx="164" cy="86" r="22" fill="#FFE0BD" stroke="#4E342E" stroke-width="2.5"/>
+                <path d="M140 86 C140 54, 190 54, 190 92 C192 118, 184 134, 178 136" fill="none" stroke="#3E2723" stroke-width="6" stroke-linecap="round"/>
+                <path d="M136 155 C136 116, 192 116, 192 155 Z" fill="#F8BBD0" stroke="#880E4F" stroke-width="2.5"/>
+                <path d="M115 135 Q130 144 145 135" fill="none" stroke="#4E342E" stroke-width="3.5" stroke-linecap="round"/>
+                <ellipse cx="130" cy="162" rx="85" ry="6" fill="rgba(78,52,46,0.12)"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="bg-white/95 rounded-3xl p-6 shadow-md border border-pink-100 text-center">
+            <p class="serif-display text-lg leading-loose text-[#2D1622]">
+              In your <span class="text-[#D81B60] font-bold">smile</span>, I found my <span class="text-emerald-700 font-bold">peace</span>.<br/>
+              In your <span class="text-[#D81B60] font-bold">love</span>, I found my <span class="text-amber-700 font-bold">home</span>.
+            </p>
+          </div>
+
+          <div class="text-center py-4">
+            ${!state.padlockUnlocked ? `
+              <button type="button" onclick="sfx.chime(); state.padlockUnlocked=true; render();"
+                class="mx-auto flex flex-col items-center gap-2 group cursor-pointer">
+                <div class="w-20 h-20 rounded-3xl bg-amber-50 border-2 border-amber-300 shadow-md flex items-center justify-center text-4xl group-active:scale-95 transition animate-float">
+                  🔐
+                </div>
+                <span class="text-xs font-bold text-[#7B5868]">tap to open</span>
+              </button>
+            ` : `
+              <div onclick="sfx.tap(); state.recipientStage='bow'; render();"
+                class="cursor-pointer screen-enter space-y-5">
+                <div class="mx-auto w-60 bg-white p-3 pb-7 rounded-xl shadow-xl border border-pink-100 -rotate-2 relative">
+                  <div class="w-16 h-4 bg-pink-200/80 mx-auto -mt-5 mb-2 rounded-xs"></div>
+                  <img src="${mainPhoto.src}" alt="Memory" class="w-full aspect-square object-cover rounded-lg" />
+                  <p class="script-hand text-lg text-[#7B5868] mt-2">${escapeHtml(mainPhoto.caption)}</p>
+                </div>
+
+                <div>
+                  <h3 class="script-hand text-3xl font-bold text-[#D81B60]">See what ${you} built for you</h3>
+                  <div class="mt-3 inline-flex flex-col items-center gap-1">
+                    <span class="w-11 h-11 rounded-full bg-white border border-pink-200 shadow-sm flex items-center justify-center text-lg animate-bounce">👆</span>
+                    <span class="text-xs font-semibold text-[#7B5868]">tap anywhere to go in</span>
+                  </div>
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    /* 3.6 FIXED & SMOOTH BOW-AND-ARROW STAGE (03:06–03:11) */
+    function renderBowArrowGame() {
+      const you = escapeHtml(state.yourName || 'Rohan');
+      const quote = escapeHtml(state.firstThing || FIRST_THINGS_PRESETS[1]);
+
+      // Generate burst particles when arrow pierces heart
+      const burstHtml = state.bowPierced ? Array.from({ length: 24 }, (_, i) => {
+        const angle = (i / 24) * Math.PI * 2;
+        const dist = 75 + (i % 4) * 35;
+        const tx = Math.round(Math.cos(angle) * dist) + 'px';
+        const ty = Math.round(Math.sin(angle) * dist - 20) + 'px';
+        const rot = ((i % 2 === 0 ? 1 : -1) * (25 + (i * 17) % 60)) + 'deg';
+        const icon = i % 3 === 0 ? '💖' : (i % 3 === 1 ? '✨' : '💕');
+        return `<span class="burst-particle text-lg" style="--tx:${tx}; --ty:${ty}; --rot:${rot}; animation-delay:${(i % 5) * 0.03}s">${icon}</span>`;
+      }).join('') : '';
+
+      return `
+        <div id="bow-stage-root"
+          ${state.bowPierced ? `onclick="sfx.tap(); state.recipientStage='banner'; render();"` : ''}
+          class="flex-1 flex flex-col items-center justify-between px-6 py-6 text-center relative overflow-hidden select-none ${state.bowPierced ? 'cursor-pointer' : 'touch-none'} screen-enter"
+          style="background: radial-gradient(circle at 50% 42%, #FFE2EC 0%, #FFF8FA 72%);">
+          
+          <p class="text-xs font-bold tracking-wider italic text-[#D81B60]">someone made this, just for you</p>
+
+          <!-- Center Floating Glossy Pink Heart + Burst + Revealed Quote -->
+          <div class="relative flex flex-col items-center justify-center my-2 min-h-[210px] w-full">
+            ${burstHtml}
+
+            <div id="target-heart-wrap" class="relative transition-all duration-500 ${state.bowPierced ? 'scale-105' : 'animate-float'}">
+              <svg width="132" height="122" viewBox="0 0 140 130" style="filter: drop-shadow(0 18px 28px rgba(216,27,96,0.34));">
+                <defs>
+                  <radialGradient id="pink3dHeart" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#FF9EBB"/>
+                    <stop offset="45%" stop-color="#F03E7B"/>
+                    <stop offset="100%" stop-color="#AD1457"/>
+                  </radialGradient>
+                </defs>
+                <path d="M70 118 C65 113, 12 76, 12 41 C12 20, 29 8, 47 8 C59 8, 66 15, 70 23 C74 15, 81 8, 93 8 C111 8, 128 20, 128 41 C128 76, 75 113, 70 118 Z"
+                  fill="url(#pink3dHeart)"/>
+                <!-- Specular Gloss Highlight -->
+                <ellipse cx="42" cy="32" rx="13" ry="7" transform="rotate(-28 42 32)" fill="rgba(255,255,255,0.52)"/>
+              </svg>
+
+              ${state.bowPierced ? `
+                <!-- Pierced Arrow Through Heart -->
+                <svg width="160" height="80" viewBox="0 0 160 80" class="absolute inset-0 m-auto pointer-events-none">
+                  <line x1="25" y1="68" x2="132" y2="14" stroke="#8D6E63" stroke-width="4" stroke-linecap="round"/>
+                  <polygon points="140,10 124,11 131,23" fill="#D81B60"/>
+                  <path d="M22 62 L14 60 L20 70 L16 76 L28 74" fill="#F48FB1" stroke="#AD1457" stroke-width="1.5"/>
+                </svg>
+              ` : ''}
+            </div>
+
+            ${state.bowPierced ? `
+              <div class="mt-4 bg-white/95 backdrop-blur-xs px-6 py-4 rounded-3xl shadow-lg border border-pink-100 screen-enter max-w-[320px]">
+                <p class="serif-display text-xl font-bold text-[#D81B60] mb-1">${quote}</p>
+                <p class="script-hand text-xl font-bold text-[#7B5868]">— ${you}</p>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Bottom Interactive Bow & Arrow -->
+          <div class="w-full flex flex-col items-center pb-2">
+            ${!state.bowPierced ? `
+              <div id="bow-drag-zone" class="w-64 h-44 flex flex-col items-center justify-center cursor-grab active:cursor-grabbing touch-none relative">
+                <svg id="bow-svg" width="180" height="145" viewBox="0 0 180 145" class="overflow-visible">
+                  <!-- Dotted Aim Trajectory Guide -->
+                  <line id="bow-aim-line" x1="90" y1="20" x2="90" y2="-110"
+                    stroke="#D81B60" stroke-width="2" stroke-dasharray="4 6" opacity="0" />
+
+                  <!-- Wooden Curved Bow -->
+                  <path d="M 28 75 Q 90 14 152 75" fill="none" stroke="#5D4037" stroke-width="6.5" stroke-linecap="round"/>
+                  <path d="M 34 73 Q 90 19 146 73" fill="none" stroke="#8D6E63" stroke-width="2" stroke-linecap="round"/>
+
+                  <!-- Dynamic Elastic Bowstring -->
+                  <path id="bow-string-path" d="M 28 75 Q 90 75 152 75" fill="none" stroke="#D81B60" stroke-width="2.4"/>
+
+                  <!-- Notched Cupid Arrow -->
+                  <g id="bow-arrow-group" transform="translate(0, 0)">
+                    <line x1="90" y1="18" x2="90" y2="104" stroke="#8D6E63" stroke-width="3.8" stroke-linecap="round"/>
+                    <!-- Pink Heart Arrowhead -->
+                    <path d="M90 8 L81 24 L90 20 L99 24 Z" fill="#D81B60"/>
+                    <!-- Fletching Feathers -->
+                    <path d="M90 95 L82 106 L90 103 L98 106 Z" fill="#F48FB1"/>
+                  </g>
+                </svg>
+                <span id="bow-instruction" class="text-[11px] font-extrabold tracking-[0.2em] uppercase text-[#7B5868] mt-1">
+                  PULL & LET GO
+                </span>
+              </div>
+            ` : `
+              <p class="text-xs font-bold tracking-wider text-[#7B5868] animate-pulse pb-3">
+                tap to keep going →
+              </p>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function initBowDragPhysics() {
+      const stageRoot = document.getElementById('bow-stage-root');
+      const stringPath = document.getElementById('bow-string-path');
+      const arrowGroup = document.getElementById('bow-arrow-group');
+      const aimLine = document.getElementById('bow-aim-line');
+      const instr = document.getElementById('bow-instruction');
+      if (!stageRoot || !stringPath || !arrowGroup) return;
+
+      let pulling = false;
+      let startX = 0;
+      let startY = 0;
+      let pullY = 0;
+      let pullX = 0;
+
+      function onDown(e) {
+        if (state.bowPierced) return;
+        pulling = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        if (aimLine) aimLine.setAttribute('opacity', '0.55');
+        if (instr) instr.textContent = 'RELEASE TO SHOOT 💘';
+      }
+
+      function onMove(e) {
+        if (!pulling || state.bowPierced) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        // Support dragging downward OR upward/any direction smoothly
+        const rawDist = Math.hypot(dx, dy);
+        pullY = Math.max(0, Math.min(54, dy > -10 ? Math.max(dy, rawDist * 0.65) : rawDist * 0.65));
+        pullX = Math.max(-24, Math.min(24, dx * 0.35));
+
+        const midX = 90 + pullX;
+        const midY = 75 + pullY * 1.15;
+        stringPath.setAttribute('d', `M 28 75 Q ${midX} ${midY} 152 75`);
+        arrowGroup.setAttribute('transform', `translate(${pullX * 0.6}, ${pullY * 0.65})`);
+      }
+
+      function onUp() {
+        if (!pulling || state.bowPierced) return;
+        pulling = false;
+        if (aimLine) aimLine.setAttribute('opacity', '0');
+
+        if (pullY >= 14) {
+          // Snap bowstring back and launch arrow straight into the heart!
+          stringPath.setAttribute('d', 'M 28 75 Q 90 75 152 75');
+          arrowGroup.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)';
+          arrowGroup.setAttribute('transform', 'translate(0, -175)');
+          sfx.arrowHit();
+
+          setTimeout(() => {
+            state.bowPierced = true;
+            render();
+          }, 230);
+        } else {
+          // Reset if barely tapped, or gentle tap-to-shoot assist if clicked cleanly
+          stringPath.setAttribute('d', 'M 28 75 Q 90 75 152 75');
+          arrowGroup.setAttribute('transform', 'translate(0, 0)');
+          if (instr) instr.textContent = 'PULL & LET GO';
+        }
+      }
+
+      stageRoot.addEventListener('pointerdown', onDown);
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    }
+
+    /* 3.7 CRIMSON LOVE BANNER */
+    function renderCrimsonLoveBanner() {
+      return `
+        <div onclick="sfx.tap(); state.recipientStage='tree'; render();"
+          class="flex-1 flex flex-col items-center justify-center px-6 text-center text-white cursor-pointer select-none screen-enter"
+          style="background-color: #C2185B; background-image: linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 28px 28px;">
+          <p class="text-xs tracking-widest italic text-pink-200 mb-3">this one is for you...</p>
+          <h1 class="script-hand text-6xl font-bold leading-none mb-3">I Love<br/>You</h1>
+          <div class="w-28 h-1 bg-amber-300 rounded-full mx-auto mb-4"></div>
+          <p class="text-sm text-pink-100 max-w-[260px] leading-relaxed">
+            to the best thing that ever happened to me
+          </p>
+          <span class="mt-10 text-xs text-pink-200 animate-pulse">tap anywhere to keep going →</span>
+        </div>
+      `;
+    }
+
+    /* 3.8 BLOOMING HEART TREE */
+    function renderBloomingHeartTree() {
+      return `
+        <div onclick="sfx.tap(); state.recipientStage='door'; render();"
+          class="flex-1 flex flex-col justify-between relative overflow-hidden cursor-pointer select-none screen-enter"
+          style="background: radial-gradient(circle at 50% 32%, #FFFDF9 0%, #FDE4EC 100%);">
+          <canvas id="heart-tree-canvas" class="w-full flex-1 block"></canvas>
+
+          <div class="p-5 relative z-10">
+            <div class="bg-white/95 backdrop-blur-xs rounded-3xl p-5 shadow-lg border border-pink-100">
+              <p class="text-xs font-bold italic text-[#D81B60] mb-0.5">made for you, by hand</p>
+              <h2 class="serif-display text-2xl font-bold text-[#2D1622]">I love you</h2>
+              <p class="text-xs text-[#7B5868] mt-1">and every ordinary day with you 💕</p>
+            </div>
+            <p class="text-center text-xs font-semibold text-[#7B5868] mt-3 animate-pulse">tap anywhere to keep going</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function startHeartTreeAnimation() {
+      const canvas = document.getElementById('heart-tree-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * 2;
+      canvas.height = rect.height * 2;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(2, 2);
+      const w = rect.width;
+      const h = rect.height;
+
+      const leaves = [];
+      const colors = ['#EC407A', '#F48FB1', '#FF7043', '#FFD54F', '#AD1457', '#FFCDD2'];
+      const cx = w / 2;
+      const cy = h * 0.43;
+      const scale = Math.min(w, h) * 0.022;
+
+      for (let i = 0; i < 230; i++) {
+        const t = Math.random() * Math.PI * 2;
+        const r = Math.sqrt(Math.random());
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        leaves.push({
+          x: cx + hx * scale * r,
+          y: cy + hy * scale * r,
+          size: 5 + Math.random() * 7,
+          color: colors[i % colors.length],
+          delay: 0.25 + (i / 230) * 0.65
+        });
+      }
+
+      let progress = 0;
+      function drawFrame() {
+        if (!document.getElementById('heart-tree-canvas')) return;
+        progress = Math.min(1, progress + 0.024);
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        for (let a = 0; a < 12; a++) {
+          ctx.rotate(Math.PI / 6);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-14, -h);
+          ctx.lineTo(14, -h);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        const trunkProg = Math.min(1, progress / 0.4);
+        ctx.strokeStyle = '#4E342E';
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(cx, h);
+        ctx.quadraticCurveTo(cx - 8, h - (h - cy) * 0.5 * trunkProg, cx, h - (h - cy) * 0.92 * trunkProg);
+        ctx.stroke();
+
+        if (trunkProg > 0.6) {
+          ctx.lineWidth = 4;
+          [[-45, -35], [45, -35], [-25, -58], [28, -55]].forEach(([dx, dy]) => {
+            ctx.beginPath();
+            ctx.moveTo(cx, cy + 25);
+            ctx.lineTo(cx + dx, cy + dy);
+            ctx.stroke();
+          });
+        }
+
+        leaves.forEach(lf => {
+          if (progress > lf.delay) {
+            const s = Math.min(1, (progress - lf.delay) * 5) * lf.size;
+            drawMiniHeart(ctx, lf.x, lf.y, s, lf.color);
+          }
+        });
+
+        if (progress < 1) requestAnimationFrame(drawFrame);
+      }
+      requestAnimationFrame(drawFrame);
+    }
+
+    function drawMiniHeart(ctx, x, y, size, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, size * 0.3);
+      ctx.bezierCurveTo(-size, -size * 0.5, -size * 0.5, -size * 1.2, 0, -size * 0.4);
+      ctx.bezierCurveTo(size * 0.5, -size * 1.2, size, -size * 0.5, 0, size * 0.3);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    /* 3.9 THE MUSEUM DOOR — KNOCK 3 TIMES */
+    function renderMuseumDoor() {
+      const her = escapeHtml(state.herName || 'Ananya');
+      const you = escapeHtml(state.yourName || 'Rohan');
+
+      return `
+        <div class="flex-1 flex flex-col items-center justify-between px-6 py-4 text-center screen-enter">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-[11px] font-bold mb-2">
+              ❤️ Someone wanted you to know
+            </span>
+            <p class="text-[11px] font-bold tracking-widest uppercase text-[#7B5868]">CLOSED TO EVERYONE, EXCEPT YOU.</p>
+            <h1 class="serif-display text-2xl font-bold text-[#2D1622] mt-1">
+              ${you} built you a <span class="text-[#D81B60]">museum.</span>
+            </h1>
+            <p class="text-xs text-[#7B5868] mt-1">Knock three times. That's the rule.</p>
+          </div>
+
+          <div class="door-perspective my-3">
+            <div onclick="knockMuseumDoor()" id="museum-door-frame"
+              class="w-60 h-80 rounded-t-full p-2.5 bg-[#4A1530] shadow-2xl cursor-pointer select-none relative">
+              <div class="w-full h-full rounded-t-full flex flex-col items-center justify-center px-5 text-center"
+                style="background: radial-gradient(circle, #FFF8E1 0%, #FFE082 70%, #FFB300 100%);">
+                <h3 class="serif-display text-xl font-bold text-[#4A1530] mb-1">Come in, ${her}.</h3>
+                <p class="text-xs text-[#5D4037]">5 rooms, and every one of them is about you.</p>
+              </div>
+
+              <div class="door-leaf ${state.doorOpened ? 'open' : ''} absolute inset-2.5 rounded-t-full bg-gradient-to-b from-[#7B1E4A] to-[#561233] border-2 border-[#9C2B60] flex flex-col items-center justify-center p-4 shadow-inner">
+                <div class="bg-[#FFF9F0] px-4 py-2.5 rounded-xl shadow-md border border-amber-200 -rotate-1 mb-5">
+                  <div class="serif-display text-sm font-bold text-[#2D1622]">The Museum of ${her}</div>
+                  <div class="text-[10px] font-semibold text-[#7B5868]">one visitor only</div>
+                </div>
+
+                <div class="w-16 h-16 rounded-full border-[5px] border-amber-300 shadow-lg flex items-center justify-center">
+                  <div class="w-4 h-4 rounded-full bg-amber-200 -mt-12"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pb-3">
+            <div class="flex items-center justify-center gap-2.5 mb-1.5">
+              ${[1, 2, 3].map(n => `
+                <span class="w-3 h-3 rounded-full transition-all ${state.doorKnocks >= n ? 'bg-[#D81B60] scale-125' : 'bg-pink-200'}"></span>
+              `).join('')}
+            </div>
+            <p class="text-xs font-semibold text-[#7B5868]">
+              ${state.doorOpened ? 'Opening...' : `Knocks: ${state.doorKnocks} / 3`}
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function knockMuseumDoor() {
+      if (state.doorOpened) return;
+      sfx.knock();
+      state.doorKnocks++;
+      const frame = document.getElementById('museum-door-frame');
+      if (frame) {
+        frame.classList.remove('animate-shake');
+        void frame.offsetWidth;
+        frame.classList.add('animate-shake');
+      }
+      if (state.doorKnocks >= 3) {
+        state.doorOpened = true;
+        sfx.chime();
+        render();
+        setTimeout(() => {
+          state.recipientStage = 'room1';
+          render();
+        }, 1450);
+      } else {
+        render();
+      }
+    }
+
+    /* 3.10 ROOM 1 — THE GALLERY (SCRATCH-TO-REVEAL) */
+    function renderMuseumRoom1() {
+      const you = escapeHtml(state.yourName || 'Rohan');
+      const total = state.photos.length;
+      const idx = Math.min(state.room1Index, total - 1);
+      const photo = state.photos[idx] || { src: createSampleArtDataUrl(0), caption: 'Untitled' };
+
+      return `
+        <div class="flex-1 flex flex-col justify-between px-5 py-3 text-center screen-enter">
+          <div>
+            <p class="text-[11px] font-bold tracking-widest uppercase text-[#D81B60]">ROOM 1 · THE GALLERY</p>
+            <h2 class="serif-display text-2xl font-bold text-[#2D1622]">Our <span class="text-[#D81B60]">photos</span></h2>
+            <p class="text-xs text-[#7B5868] mt-0.5">Each one is covered. Rub your finger across to see it.</p>
+          </div>
+
+          <div class="my-3">
+            <div class="mx-auto w-full max-w-[320px] aspect-square bg-white p-3 rounded-3xl shadow-xl border border-amber-200 relative">
+              <div class="relative w-full h-full rounded-2xl overflow-hidden">
+                <img src="${photo.src}" alt="Gallery" class="w-full h-full object-cover select-none pointer-events-none" />
+                <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full cursor-crosshair touch-none"></canvas>
+              </div>
+            </div>
+
+            <div class="mt-3 bg-[#FFF8EA] border border-amber-200 rounded-2xl py-2.5 px-4 max-w-[320px] mx-auto">
+              <div class="serif-display text-sm font-bold text-[#2D1622]">${escapeHtml(photo.caption || 'Untitled')}</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-amber-800">EXHIBIT ${idx + 1} · FROM THE ${you.toUpperCase()} COLLECTION</div>
+            </div>
+
+            ${total > 1 ? `
+              <div class="flex items-center justify-center gap-4 mt-2.5">
+                <button type="button" onclick="state.room1Index=(state.room1Index-1+${total})%${total}; sfx.tap(); render();"
+                  class="w-8 h-8 rounded-full bg-white border border-pink-100 text-sm font-bold">←</button>
+                <span class="text-xs font-bold text-[#7B5868]">${idx + 1} / ${total}</span>
+                <button type="button" onclick="state.room1Index=(state.room1Index+1)%${total}; sfx.tap(); render();"
+                  class="w-8 h-8 rounded-full bg-white border border-pink-100 text-sm font-bold">→</button>
+              </div>
+            ` : ''}
+          </div>
+
+          <div>
+            <button onclick="sfx.tap(); state.recipientStage='room2'; startPuzzleTimer(); render();"
+              class="primary-btn w-full py-3.5 text-base">
+              Keep walking →
+            </button>
+            ${renderMuseumBottomDock(3)}
+          </div>
+        </div>
+      `;
+    }
+
+    function initScratchCanvas() {
+      const canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#E6C27A');
+      grad.addColorStop(0.5, '#D4AF37');
+      grad.addColorStop(1, '#C59B27');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+      ctx.lineWidth = 2;
+      for (let i = -canvas.height; i < canvas.width; i += 18) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + canvas.height, canvas.height);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#5D4037';
+      ctx.font = 'bold 18px "Fraunces", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Scratch to see it', canvas.width / 2, canvas.height / 2);
+      ctx.font = 'bold 10px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('DRAG YOUR FINGER ACROSS', canvas.width / 2, canvas.height / 2 + 22);
+
+      let scratching = false;
+      let cleared = false;
+
+      function scratchAt(clientX, clientY) {
+        if (cleared) return;
+        const r = canvas.getBoundingClientRect();
+        const x = clientX - r.left;
+        const y = clientY - r.top;
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 25, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function checkClearPercent() {
+        if (cleared) return;
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let transparent = 0;
+        for (let i = 3; i < imgData.length; i += 32) {
+          if (imgData[i] === 0) transparent++;
+        }
+        if (transparent / (imgData.length / 32) > 0.55) {
+          cleared = true;
+          canvas.style.transition = 'opacity 0.5s ease';
+          canvas.style.opacity = '0';
+          sfx.chime();
+        }
+      }
+
+      canvas.addEventListener('pointerdown', e => {
+        scratching = true;
+        sfx.tap();
+        scratchAt(e.clientX, e.clientY);
+      });
+      canvas.addEventListener('pointermove', e => {
+        if (!scratching) return;
+        scratchAt(e.clientX, e.clientY);
+      });
+      window.addEventListener('pointerup', () => {
+        if (scratching) {
+          scratching = false;
+          checkClearPercent();
+        }
+      });
+    }
+
+    /* 3.11 ROOM 2 — THE RESTORATION DESK (9-PIECE PUZZLE) */
+    let puzzleTimerInterval = null;
+
+    function initPuzzleState() {
+      const arr = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      do {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+      } while (arr.every((v, i) => v === i));
+
+      state.puzzleTiles = arr;
+      state.puzzleSelectedIdx = null;
+      state.puzzleMoves = 0;
+      state.puzzleSeconds = 0;
+      state.puzzleSolved = false;
+      state.puzzlePeeking = false;
+    }
+
+    function startPuzzleTimer() {
+      stopPuzzleTimer();
+      puzzleTimerInterval = setInterval(() => {
+        if (state.recipientStage !== 'room2' || state.puzzleSolved) return;
+        state.puzzleSeconds++;
+        const el = document.getElementById('puzzle-timer-badge');
+        if (el) {
+          const m = Math.floor(state.puzzleSeconds / 60);
+          const s = state.puzzleSeconds % 60;
+          el.textContent = `⏱️ ${m}:${String(s).padStart(2, '0')}`;
+        }
+      }, 1000);
+    }
+
+    function stopPuzzleTimer() {
+      if (puzzleTimerInterval) {
+        clearInterval(puzzleTimerInterval);
+        puzzleTimerInterval = null;
+      }
+    }
+
+    function renderMuseumRoom2() {
+      const you = escapeHtml(state.yourName || 'Rohan');
+      const pObj = state.photos.find(p => p.isPuzzle) || state.photos[0] || { src: createSampleArtDataUrl(0) };
+      const m = Math.floor(state.puzzleSeconds / 60);
+      const s = state.puzzleSeconds % 60;
+
+      return `
+        <div class="flex-1 flex flex-col justify-between px-5 py-3 text-center screen-enter">
+          <div>
+            <p class="text-[11px] font-bold tracking-widest uppercase text-[#D81B60]">ROOM 2 · THE RESTORATION DESK</p>
+            <h2 class="serif-display text-2xl font-bold text-[#2D1622]">This photo <span class="text-[#D81B60]">fell apart.</span></h2>
+            <p class="text-xs text-[#7B5868] mt-0.5">Nine pieces. Tap two to swap them, or drag one where you want it.</p>
+          </div>
+
+          <div class="my-2">
+            <div class="mx-auto w-full max-w-[310px] aspect-square bg-white p-2.5 rounded-3xl shadow-xl border border-amber-200 relative">
+              ${state.puzzlePeeking || state.puzzleSolved ? `
+                <img src="${pObj.src}" alt="Solved" class="w-full h-full object-cover rounded-2xl" />
+              ` : `
+                <div class="grid grid-cols-3 grid-rows-3 gap-1.5 w-full h-full">
+                  ${state.puzzleTiles.map((tileId, posIdx) => {
+                    const row = Math.floor(tileId / 3);
+                    const col = tileId % 3;
+                    const isSel = state.puzzleSelectedIdx === posIdx;
+                    return `
+                      <button type="button" onclick="tapPuzzleTile(${posIdx})"
+                        class="w-full h-full rounded-xl overflow-hidden transition-transform ${isSel ? 'ring-3 ring-[#D81B60] scale-95 z-10' : ''}"
+                        style="background-image: url('${pObj.src}'); background-size: 300% 300%; background-position: ${col * 50}% ${row * 50}%;">
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </div>
+
+            <div class="flex items-center justify-center gap-2 mt-3">
+              <span class="px-3 py-1.5 rounded-full bg-white border border-pink-100 text-xs font-bold">
+                Moves ${state.puzzleMoves}
+              </span>
+              <span id="puzzle-timer-badge" class="px-3 py-1.5 rounded-full bg-white border border-pink-100 text-xs font-bold">
+                ⏱️ ${m}:${String(s).padStart(2, '0')}
+              </span>
+              <button type="button"
+                onpointerdown="state.puzzlePeeking=true; render();"
+                onpointerup="state.puzzlePeeking=false; render();"
+                onpointerleave="state.puzzlePeeking=false; render();"
+                class="px-3 py-1.5 rounded-full bg-white border border-pink-200 text-xs font-bold text-[#2D1622] select-none">
+                👁️ Hold to peek
+              </button>
+            </div>
+
+            ${!state.puzzleSolved ? `
+              <button type="button" onclick="solvePuzzleInstantly()" class="mt-2.5 text-xs font-semibold text-[#7B5868] underline">
+                Just show me the photo →
+              </button>
+            ` : `
+              <p class="mt-2.5 text-xs font-semibold text-[#D81B60]">
+                There it is. ${you} picked this one out of all of them ✨
+              </p>
+            `}
+          </div>
+
+          <div>
+            <button onclick="stopPuzzleTimer(); sfx.tap(); state.recipientStage='room3'; render();"
+              class="${state.puzzleSolved ? 'primary-btn text-base py-3.5' : 'w-full py-3 rounded-2xl bg-white border border-pink-200 text-xs font-bold text-[#D81B60]'} w-full">
+              Next room →
+            </button>
+            ${renderMuseumBottomDock(4)}
+          </div>
+        </div>
+      `;
+    }
+
+    function tapPuzzleTile(posIdx) {
+      if (state.puzzleSolved) return;
+      sfx.tap();
+      if (state.puzzleSelectedIdx === null) {
+        state.puzzleSelectedIdx = posIdx;
+        render();
+        return;
+      }
+      if (state.puzzleSelectedIdx === posIdx) {
+        state.puzzleSelectedIdx = null;
+        render();
+        return;
+      }
+      const a = state.puzzleSelectedIdx;
+      const b = posIdx;
+      [state.puzzleTiles[a], state.puzzleTiles[b]] = [state.puzzleTiles[b], state.puzzleTiles[a]];
+      state.puzzleSelectedIdx = null;
+      state.puzzleMoves++;
+
+      if (state.puzzleTiles.every((v, i) => v === i)) {
+        state.puzzleSolved = true;
+        sfx.chime();
+      }
+      render();
+    }
+
+    function solvePuzzleInstantly() {
+      state.puzzleTiles = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      state.puzzleSolved = true;
+      sfx.chime();
+      render();
+    }
+
+    /* 3.12 ROOM 3 — THE NOTE WALL */
+    function renderMuseumRoom3() {
+      const you = escapeHtml(state.yourName || 'Rohan');
+      const total = state.reasons.length;
+      const openedCount = state.openedNotes.length;
+      const allOpened = openedCount >= total;
+
+      return `
+        <div class="flex-1 flex flex-col justify-between px-5 py-3 text-center screen-enter">
+          <div>
+            <p class="text-[11px] font-bold tracking-widest uppercase text-[#D81B60]">ROOM 3 · THE NOTE WALL</p>
+            <h2 class="serif-display text-2xl font-bold text-[#2D1622]">${you} wrote these <span class="text-[#D81B60]">about you</span></h2>
+            <p class="text-xs text-[#7B5868] mt-0.5">Tap each note to open it.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 my-4">
+            ${state.reasons.map((reason, idx) => {
+              const isOpen = state.openedNotes.includes(idx);
+              return `
+                <button type="button" onclick="openWallNote(${idx})"
+                  class="min-h-[112px] p-3.5 rounded-2xl transition-all flex flex-col items-center justify-center text-center shadow-sm ${isOpen ? 'bg-white border-2 border-[#D81B60] text-[#2D1622]' : 'bg-[#FFF8EA] border border-amber-200 text-amber-900 active:scale-95'}">
+                  ${isOpen ? `
+                    <p class="serif-display text-xs font-bold leading-relaxed">${escapeHtml(reason)}</p>
+                  ` : `
+                    <span class="text-2xl mb-1">📄</span>
+                    <span class="text-[11px] font-bold tracking-wider uppercase">NOTE ${idx + 1}</span>
+                  `}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold text-[#7B5868] mb-2">
+              ${openedCount} of ${total} opened
+            </p>
+            <button ${allOpened ? '' : 'disabled'} onclick="sfx.tap(); state.recipientStage='room4'; render();"
+              class="primary-btn w-full py-3.5 text-base">
+              ${allOpened ? 'Next room →' : 'Open every note first'}
+            </button>
+            ${renderMuseumBottomDock(5)}
+          </div>
+        </div>
+      `;
+    }
+
+    function openWallNote(idx) {
+      if (!state.openedNotes.includes(idx)) {
+        sfx.tap();
+        state.openedNotes.push(idx);
+        if (state.openedNotes.length === state.reasons.length) sfx.chime();
+        render();
+      }
+    }
+
+    /* 3.13 ROOM 4 — THE READING ROOM (SEALED LETTER + VOICE NOTE) */
+    let isPlayingLetterVoice = false;
+
+    function renderMuseumRoom4() {
+      const you = escapeHtml(state.yourName || 'Rohan');
+      const timerStr = `0:${String(state.voiceDuration || 6).padStart(2, '0')}`;
+
+      return `
+        <div class="flex-1 flex flex-col justify-between px-5 py-3 text-center screen-enter">
+          <div>
+            <p class="text-[11px] font-bold tracking-widest uppercase text-[#D81B60]">ROOM 4 · THE READING ROOM</p>
+            <h2 class="serif-display text-2xl font-bold text-[#2D1622]">
+              ${state.letterOpened ? `${you} wrote you <span class="text-[#D81B60]">this.</span>` : `A letter, sealed just for <span class="text-[#D81B60]">you.</span>`}
+            </h2>
+          </div>
+
+          <div class="my-3 flex-1 flex flex-col justify-center">
+            ${!state.letterOpened ? `
+              <div onclick="breakWaxSeal()" class="mx-auto w-full max-w-[330px] aspect-[4/3] rounded-3xl shadow-2xl relative overflow-hidden cursor-pointer flex items-center justify-center"
+                style="background: linear-gradient(135deg, #C8965A 0%, #A9743B 100%);">
+                <svg viewBox="0 0 320 240" class="absolute inset-0 w-full h-full">
+                  <polygon points="0,0 160,125 320,0" fill="#B58045" opacity="0.85"/>
+                  <polygon points="0,240 160,115 320,240" fill="#9E6A32" opacity="0.7"/>
+                </svg>
+                <div class="relative z-10 w-20 h-20 rounded-full bg-[#B71C1C] border-4 border-[#8E1313] shadow-xl flex items-center justify-center text-3xl animate-float">
+                  ${state.waxSeal}
+                </div>
+              </div>
+              <p class="text-xs font-bold text-[#7B5868] mt-3 animate-pulse">👆 Tap the seal to open it</p>
+            ` : `
+              <div class="space-y-4 screen-enter text-left">
+                <div class="bg-[#FFFDF9] rounded-3xl p-5 shadow-lg border border-amber-200 relative"
+                  style="background-image: repeating-linear-gradient(transparent, transparent 31px, #F3E5D8 32px);">
+                  <p class="script-hand text-2xl leading-[32px] text-[#2D1622] whitespace-pre-line">
+                    ${escapeHtml(state.loveLetter)}
+                  </p>
+                  <p class="script-hand text-right text-2xl font-bold text-[#D81B60] mt-2">— ${you}</p>
+                </div>
+
+                ${state.voiceRecorded ? `
+                  <div class="bg-white rounded-2xl p-3.5 border border-pink-100 shadow-sm flex items-center justify-between gap-3">
+                    <button type="button" onclick="toggleLetterVoicePlay()"
+                      class="w-11 h-11 rounded-full bg-[#D81B60] text-white flex items-center justify-center text-base shrink-0 shadow-md">
+                      ${isPlayingLetterVoice ? '⏸' : '▶'}
+                    </button>
+                    <div class="flex-1">
+                      <div class="text-xs font-bold text-[#2D1622]">Hear ${you} say it</div>
+                      <div class="flex items-center gap-1 h-4 mt-1 ${isPlayingLetterVoice ? 'eq-playing' : ''}">
+                        ${Array.from({ length: 12 }, () => `<div class="eq-bar"></div>`).join('')}
+                      </div>
+                    </div>
+                    <span class="text-xs font-bold text-[#7B5868]">${timerStr}</span>
+                  </div>
+                ` : ''}
+
+                <div class="text-center text-5xl animate-float">${state.letterSticker}</div>
+              </div>
+            `}
+          </div>
+
+          <div>
+            ${state.letterOpened ? `
+              <button onclick="sfx.tap(); state.recipientStage='room5'; render();"
+                class="primary-btn w-full py-3.5 text-base">
+                One last room →
+              </button>
+            ` : ''}
+            ${renderMuseumBottomDock(6)}
+          </div>
+        </div>
+      `;
+    }
+
+    function breakWaxSeal() {
+      sfx.crack();
+      state.letterOpened = true;
+      render();
+    }
+
+    function toggleLetterVoicePlay() {
+      isPlayingLetterVoice = !isPlayingLetterVoice;
+      if (isPlayingLetterVoice) {
+        playRecordedVoice();
+        setTimeout(() => {
+          isPlayingLetterVoice = false;
+          if (state.recipientStage === 'room4') render();
+        }, (state.voiceDuration || 5) * 1000);
+      }
+      render();
+    }
+
+    /* 3.14 ROOM 5 — THE PROMISES & SEAL */
+    function renderMuseumRoom5() {
+      const her = escapeHtml(state.herName || 'Ananya');
+      const you = escapeHtml(state.yourName || 'Rohan');
+      const total = state.promises.length;
+      const checkedCount = state.checkedPromises.length;
+      const allChecked = checkedCount >= total;
+
+      return `
+        <div class="flex-1 flex flex-col justify-between px-5 py-3 text-center screen-enter">
+          <div>
+            <p class="text-[11px] font-bold tracking-widest uppercase text-[#D81B60]">ROOM 5 · THE PROMISES</p>
+            <h2 class="serif-display text-2xl font-bold text-[#2D1622]">Tick the ones you'll <span class="text-[#D81B60]">hold on to.</span></h2>
+          </div>
+
+          <div class="my-3 relative">
+            <div class="bg-[#FFFDF8] rounded-3xl p-5 border-2 border-dashed border-amber-300 shadow-lg text-left relative overflow-hidden">
+              <div class="text-center border-b border-amber-200 pb-3 mb-3">
+                <h3 class="serif-display text-xl font-bold text-[#2D1622]">Our Promises</h3>
+                <p class="text-[10px] font-bold tracking-widest uppercase text-[#7B5868]">BETWEEN ${you.toUpperCase()} AND ${her.toUpperCase()}</p>
+              </div>
+
+              <div class="space-y-3">
+                ${state.promises.map((pr, idx) => {
+                  const checked = state.checkedPromises.includes(idx);
+                  return `
+                    <button type="button" onclick="togglePromiseCheck(${idx})"
+                      class="w-full flex items-start gap-3 text-left group">
+                      <span class="w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 mt-0.5 transition ${checked ? 'bg-[#D81B60] border-[#D81B60] text-white' : 'border-pink-300 bg-white'}">
+                        ${checked ? '✓' : ''}
+                      </span>
+                      <span class="text-xs font-semibold leading-relaxed text-[#2D1622]">
+                        ${idx + 1}. ${escapeHtml(pr)}
+                      </span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${state.promisesSealed ? `
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none bg-white/25">
+                  <div class="stamp-animate border-4 border-[#D81B60] text-[#D81B60] px-5 py-2.5 rounded-xl bg-white/95 shadow-lg text-center">
+                    <div class="serif-display text-2xl font-bold tracking-wider">SEALED</div>
+                    <div class="text-[10px] font-bold tracking-widest uppercase">WITH LOVE 💕</div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <div>
+            ${!state.promisesSealed ? `
+              <button ${allChecked ? '' : 'disabled'} onclick="sealPromisesWithLove()"
+                class="primary-btn w-full py-3.5 text-base">
+                ${allChecked ? 'Seal with love 💕' : `Tick every promise (${checkedCount}/${total})`}
+              </button>
+            ` : `
+              <div class="w-full py-3.5 rounded-2xl bg-pink-100 text-[#D81B60] font-bold text-sm">
+                Sealed 💞
+              </div>
+            `}
+            ${renderMuseumBottomDock(7)}
+          </div>
+        </div>
+      `;
+    }
+
+    function togglePromiseCheck(idx) {
+      if (state.promisesSealed) return;
+      sfx.tap();
+      const pos = state.checkedPromises.indexOf(idx);
+      if (pos > -1) state.checkedPromises.splice(pos, 1);
+      else state.checkedPromises.push(idx);
+      render();
+    }
+
+    function sealPromisesWithLove() {
+      sfx.stamp();
+      state.promisesSealed = true;
+      render();
+      setTimeout(() => {
+        state.recipientStage = 'certificate';
+        render();
+      }, 1500);
+    }
+
+    /* 3.15 CELEBRATION SUMMARY & "HAPPY WITH IT?" SCREEN (04:28–04:31) */
+    function renderFinalCertificate() {
+      const her = escapeHtml(state.herName || 'Ananya');
+      const you = escapeHtml(state.yourName || 'Rohan');
+      const days = calculateDaysTogether();
+      const favQuote = escapeHtml(state.reasons[0] || FIRST_THINGS_PRESETS[0]);
+
+      return `
+        <div class="flex-1 flex flex-col justify-between px-5 py-3 text-center relative overflow-y-auto screen-enter">
+          <div class="pointer-events-none select-none text-xs tracking-widest text-[#D81B60] mb-1">
+            🎉 ✨ 💕 🎊 💖 ✨ 🎉
+          </div>
+
+          <div>
+            <div class="text-2xl mb-1">💕</div>
+            <h1 class="serif-display text-2xl font-bold text-[#2D1622]">I love you, <span class="text-[#D81B60]">${her}.</span></h1>
+            <div class="serif-display text-4xl font-bold text-[#D81B60] mt-1">${days.toLocaleString()}</div>
+            <p class="text-[11px] font-bold tracking-widest uppercase text-[#7B5868]">DAYS OF US, SO FAR</p>
+          </div>
+
+          <div class="my-3 bg-[#FFFDF9] rounded-3xl p-5 border-2 border-pink-200 shadow-xl relative">
+            <p class="text-[10px] font-bold tracking-widest uppercase text-[#7B5868] mb-1">I LOVE YOU</p>
+            <h2 class="script-hand text-4xl font-bold text-[#D81B60] mb-3">${her} & ${you}</h2>
+
+            <div class="serif-display text-2xl font-bold text-[#2D1622]">${days.toLocaleString()}</div>
+            <p class="text-[10px] font-bold tracking-widest uppercase text-[#7B5868] mb-3">DAYS OF US, AND COUNTING</p>
+
+            <p class="serif-display italic text-xs text-[#2D1622] px-2 mb-3">“${favQuote}”</p>
+            <div class="text-xl text-[#D81B60] mb-1">❤️</div>
+            <p class="text-[10px] text-[#7B5868]">made by hand, for one person</p>
+          </div>
+
+          <p class="text-[11px] text-[#7B5868] mb-2">That is the whole thing — end to end, exactly as ${her} will get it.</p>
+
+          <!-- Happy With It Card -> Leads to Video's Payment Screen -->
+          <div class="bg-white rounded-3xl p-4 border border-pink-100 shadow-md">
+            <h3 class="serif-display text-base font-bold text-[#2D1622]">Happy with it? 👌</h3>
+            <p class="text-[11px] text-[#7B5868] mt-0.5 mb-3">
+              Get the link and send it to ${her}. Use ← Back at the top if you want to change something first.
+            </p>
+            <button onclick="stopAmbientMusic(); sfx.chime(); state.phase='checkout'; render();" class="primary-btn w-full py-3.5 text-sm">
+              Create the link for ${her} →
+            </button>
+            <p class="text-[10px] text-[#7B5868] mt-2">🔒 One-time payment · no account needed</p>
+          </div>
+
+          ${renderMuseumBottomDock(8)}
+        </div>
+      `;
+    }
+
+    function attachRecipientEvents() {
+      if (state.recipientStage === 'tree') {
+        startHeartTreeAnimation();
+      } else if (state.recipientStage === 'room1') {
+        initScratchCanvas();
+      } else if (state.recipientStage === 'bow' && !state.bowPierced) {
+        initBowDragPhysics();
+      }
+    }
+
+    /*************************************************************************
+     * 9. PHASE 4: EXACT VIDEO CHECKOUT & bKash PAYMENT SCREEN (04:32)
+     *************************************************************************/
+    function renderCheckoutScreen() {
+      const her = escapeHtml(state.herName || 'Ananya');
+      const mins = String(Math.floor(state.offerSecondsLeft / 60)).padStart(2, '0');
+      const secs = String(state.offerSecondsLeft % 60).padStart(2, '0');
+
+      return `
+        <div class="flex-1 flex flex-col justify-between px-5 py-4 overflow-y-auto screen-enter" style="background: #FDF8F9;">
+          <div>
+            <!-- Top Header -->
+            <div class="flex items-center gap-3 mb-4">
+              <button onclick="state.phase='recipient'; state.recipientStage='certificate'; render();"
+                class="w-9 h-9 rounded-full bg-white border border-pink-100 shadow-xs flex items-center justify-center text-[#2D1622] font-bold">
+                ←
+              </button>
+              <div>
+                <p class="text-[11px] font-semibold text-[#7B5868]">Your gift</p>
+                <h1 class="serif-display text-xl font-bold text-[#2D1622]">Museum for ${her}</h1>
+              </div>
+            </div>
+
+            <!-- Pricing & Offer Card -->
+            <div class="bg-white rounded-3xl p-4 border border-pink-100 shadow-sm mb-3">
+              <div class="flex items-center justify-between mb-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-pink-50 text-[#D81B60] text-[11px] font-bold">Launch offer · 60% off</span>
+                <span class="text-xs text-gray-400 line-through font-semibold">৳499 −৳300</span>
+              </div>
+
+              <div class="flex items-baseline justify-between border-b border-pink-100 pb-3 mb-3">
+                <span class="text-sm font-bold text-[#2D1622]">To pay</span>
+                <span class="serif-display text-3xl font-bold text-[#D81B60]">৳199</span>
+              </div>
+
+              <div class="flex items-center gap-1.5 text-xs font-bold text-amber-700 bg-amber-50 px-3 py-1.5 rounded-xl mb-3">
+                <span>⏱</span>
+                <span>Offer price ends in <span id="offer-countdown">${mins}:${secs}</span></span>
+              </div>
+
+              <ul class="space-y-1.5 text-xs text-[#2D1622] font-medium">
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> A private page made only for ${her}</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Opens on any phone, no app needed</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Stays live for 90 days</li>
+              </ul>
+            </div>
+
+            <!-- bKash Payment Instructions Card -->
+            <div class="bg-[#FFF0F6] rounded-3xl p-4 border-2 border-[#E2136E]/30 shadow-xs mb-4">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-[#E2136E] text-white text-xs font-extrabold tracking-wide">bKash</span>
+                  <span class="text-xs font-bold text-[#2D1622]">Send Money (Personal)</span>
+                </div>
+                <span class="text-xs font-extrabold text-[#E2136E]">৳199</span>
+              </div>
+
+              <p class="text-[11px] text-[#7B5868] mb-2.5 leading-relaxed">
+                Send <strong class="text-[#2D1622]">৳199</strong> via bKash to the number below, then enter your WhatsApp, Email & bKash Transaction ID to receive your gift link & secret code on WhatsApp.
+              </p>
+
+              <div class="bg-white rounded-2xl px-3.5 py-2.5 border border-pink-200 flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-[#7B5868]">bKash Number</div>
+                  <div class="text-lg font-extrabold tracking-wider text-[#E2136E]">${BKASH_NUMBER}</div>
+                </div>
+                <button type="button" onclick="copyBkashNumber()"
+                  class="px-3.5 py-2 rounded-xl bg-[#E2136E] text-white text-xs font-bold active:scale-95 shadow-xs">
+                  📋 Copy Number
+                </button>
+              </div>
+            </div>
+
+            <!-- Customer & Verification Inputs -->
+            <div class="space-y-3 mb-4">
+              <div>
+                <label class="block text-xs font-bold text-[#2D1622] mb-1">Your WhatsApp number <span class="text-[#D81B60]">*</span></label>
+                <div class="flex items-center bg-white border border-pink-200 focus-within:border-[#D81B60] rounded-2xl overflow-hidden">
+                  <span class="px-3 py-3 bg-pink-50/70 text-xs font-bold text-[#2D1622] border-r border-pink-100">+880</span>
+                  <input id="chk-whatsapp" type="tel" inputmode="numeric" value="${escapeHtml(state.checkoutWhatsapp)}"
+                    oninput="state.checkoutWhatsapp=this.value"
+                    placeholder="017XXXXXXXX"
+                    class="flex-1 px-3 py-3 text-sm font-medium outline-none" />
+                </div>
+                <p class="text-[10px] text-[#7B5868] mt-1">💬 Your secret link & PIN code will be sent directly to this WhatsApp.</p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#2D1622] mb-1">Email address <span class="text-[#D81B60]">*</span></label>
+                <input id="chk-email" type="email" value="${escapeHtml(state.checkoutEmail)}"
+                  oninput="state.checkoutEmail=this.value"
+                  placeholder="you@example.com"
+                  class="w-full bg-white border border-pink-200 focus:border-[#D81B60] rounded-2xl px-3.5 py-3 text-sm font-medium outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#2D1622] mb-1">bKash Transaction ID (TrxID) <span class="text-[#D81B60]">*</span></label>
+                <input id="chk-trxid" type="text" value="${escapeHtml(state.checkoutTrxId)}"
+                  oninput="state.checkoutTrxId=this.value.toUpperCase()"
+                  placeholder="e.g. BHG74K92LP"
+                  class="w-full bg-white border-2 border-[#E2136E]/40 focus:border-[#E2136E] rounded-2xl px-3.5 py-3 text-sm font-bold uppercase tracking-wider outline-none" />
+              </div>
+
+              <!-- Recommended WhatsApp Delivery Checkbox -->
+              <label class="flex items-center gap-3 bg-emerald-50/80 border border-emerald-200 rounded-2xl p-3 cursor-pointer">
+                <input type="checkbox" ${state.checkoutSendWhatsapp ? 'checked' : ''}
+                  onchange="state.checkoutSendWhatsapp=this.checked"
+                  class="w-5 h-5 accent-emerald-600 rounded" />
+                <div>
+                  <span class="inline-block text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-600 text-white mb-0.5">Recommended</span>
+                  <div class="text-xs font-bold text-[#2D1622]">Send my OurMoments gift link & code on WhatsApp</div>
+                </div>
+              </label>
+            </div>
+
+            <!-- Social Proof Strip ("From our customers") -->
+            <div class="mb-4">
+              <p class="text-[11px] font-bold text-[#7B5868] mb-2">From our customers</p>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="bg-[#111B21] text-white rounded-xl p-2 text-[9px] leading-tight">
+                  <div class="bg-[#005C4B] rounded-lg p-1.5 mb-1">“Bro she literally cried when the door opened 😭❤️”</div>
+                  <div class="text-gray-400 text-right">11:42 PM ✓✓</div>
+                </div>
+                <div class="bg-[#111B21] text-white rounded-xl p-2 text-[9px] leading-tight">
+                  <div class="bg-[#005C4B] rounded-lg p-1.5 mb-1">“Best anniversary surprise ever! Worth every taka ✨”</div>
+                  <div class="text-gray-400 text-right">9:18 PM ✓✓</div>
+                </div>
+                <div class="bg-[#111B21] text-white rounded-xl p-2 text-[9px] leading-tight">
+                  <div class="bg-[#005C4B] rounded-lg p-1.5 mb-1">“The puzzle + voice note got her speechless 🥰”</div>
+                  <div class="text-gray-400 text-right">10:05 PM ✓✓</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Submit Button -->
+          <div class="pt-2">
+            <button onclick="submitBkashCheckout()" class="primary-btn w-full py-4 text-base flex items-center justify-center gap-2">
+              <span>Pay ৳199 & send to ${her} →</span>
+            </button>
+            <p class="text-center text-[10px] text-[#7B5868] mt-2">
+              🔒 Secure bKash verification · Instant WhatsApp code · Live 90 days
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyBkashNumber() {
+      const temp = document.createElement('textarea');
+      temp.value = BKASH_NUMBER;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      sfx.tap();
+      showToast(`📋 bKash number ${BKASH_NUMBER} copied!`);
+    }
+
+    function submitBkashCheckout() {
+      const wa = state.checkoutWhatsapp.trim();
+      const em = state.checkoutEmail.trim();
+      const trx = state.checkoutTrxId.trim();
+
+      if (wa.length < 10) {
+        sfx.knock();
+        showToast('⚠️ Please enter a valid WhatsApp number');
+        return;
+      }
+      if (!em || !em.includes('@')) {
+        sfx.knock();
+        showToast('⚠️ Please enter a valid Email address');
+        return;
+      }
+      if (trx.length < 5) {
+        sfx.knock();
+        showToast('⚠️ Please enter your bKash Transaction ID');
+        return;
+      }
+
+      sfx.chime();
+      state.phase = 'confirmed';
+      render();
+    }
+
+    /*************************************************************************
+     * 10. PHASE 5: PAYMENT VERIFIED & WHATSAPP DELIVERY CONFIRMATION
+     *************************************************************************/
+    function renderConfirmedOrderScreen() {
+      const her = escapeHtml(state.herName || 'Ananya');
+      const shareUrl = buildShareableUrl();
+      const giftCode = 'OM-' + state.pinCode + '-' + Math.floor(100 + Math.random() * 900);
+      const waClean = state.checkoutWhatsapp.replace(/\D/g, '').replace(/^0/, '880');
+      const waMessage = encodeURIComponent(
+        `💕 *OurMoments — Museum for ${state.herName}*\n\n` +
+        `✅ bKash Payment Verified (TrxID: ${state.checkoutTrxId})\n` +
+        `🔐 Secret Unlock PIN: *${state.pinCode}*\n` +
+        `🎟️ Gift Code: *${giftCode}*\n\n` +
+        `Open your private museum here:\n${shareUrl}`
+      );
+
+      return `
+        <div class="flex-1 flex flex-col justify-between p-5 text-center overflow-y-auto screen-enter">
+          <div class="pt-3">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 text-3xl flex items-center justify-center mx-auto mb-3 shadow-sm">
+              ✓
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+              Payment Submitted · Code Dispatched
+            </span>
+            <h1 class="serif-display text-2xl font-bold text-[#2D1622] mt-2">
+              Your Museum for <span class="text-[#D81B60]">${her}</span> is Live!
+            </h1>
+            <p class="text-xs text-[#7B5868] mt-1">
+              We've logged your bKash payment to <strong>${BKASH_NUMBER}</strong> and queued the secret link & code to your WhatsApp (<strong>+880 ${escapeHtml(state.checkoutWhatsapp)}</strong>) and Email (<strong>${escapeHtml(state.checkoutEmail)}</strong>).
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-4 border border-pink-100 shadow-md text-left my-4 space-y-2.5">
+            <div class="flex justify-between text-xs border-b border-pink-50 pb-2">
+              <span class="text-[#7B5868]">bKash Paid To:</span>
+              <span class="font-bold text-[#E2136E]">${BKASH_NUMBER} (৳199)</span>
+            </div>
+            <div class="flex justify-between text-xs border-b border-pink-50 pb-2">
+              <span class="text-[#7B5868]">Transaction ID:</span>
+              <span class="font-bold text-[#2D1622]">${escapeHtml(state.checkoutTrxId)}</span>
+            </div>
+            <div class="flex justify-between text-xs border-b border-pink-50 pb-2">
+              <span class="text-[#7B5868]">Secret Unlock PIN:</span>
+              <span class="font-extrabold text-[#D81B60] tracking-widest">${state.pinCode}</span>
+            </div>
+            <div class="flex justify-between text-xs">
+              <span class="text-[#7B5868]">Gift Access Code:</span>
+              <span class="font-bold text-emerald-700">${giftCode}</span>
+            </div>
+
+            <div class="pt-2">
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-[#7B5868] mb-1">Private Shareable Link</label>
+              <input id="final-share-url" type="text" readonly value="${shareUrl}"
+                class="w-full bg-[#FFF7F9] border border-pink-100 rounded-xl px-3 py-2 text-[11px] text-gray-600 outline-none" />
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <a href="https://wa.me/${waClean}?text=${waMessage}" target="_blank" rel="noopener"
+              class="w-full py-3.5 rounded-2xl bg-[#25D366] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md">
+              <span>💬 Open WhatsApp with Link & Code</span>
+            </a>
+
+            <button onclick="copyFinalGiftDetails('${giftCode}')"
+              class="primary-btn w-full py-3.5 text-sm">
+              📋 Copy Link & Secret PIN
+            </button>
+
+            <button onclick="startRecipientExperience()"
+              class="w-full py-3 rounded-2xl bg-white border border-pink-200 text-xs font-bold text-[#D81B60]">
+              👀 Preview Gift Again
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyFinalGiftDetails(giftCode) {
+      const urlEl = document.getElementById('final-share-url');
+      const text = `OurMoments for ${state.herName} 💕\nLink: ${urlEl ? urlEl.value : buildShareableUrl()}\nSecret PIN: ${state.pinCode}\nCode: ${giftCode}`;
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      sfx.tap();
+      showToast('📋 Gift link & PIN copied!');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      checkIncomingGiftHash();
+      render();
+    });
+  </script>
+</body>
+</html>

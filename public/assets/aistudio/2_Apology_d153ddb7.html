@@ -1,0 +1,2832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Apology — OurMoments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-light: #f4f6fb;
+      --bg-card: #ffffff;
+      --primary: #273c9c;
+      --primary-dark: #1b2b78;
+      --primary-soft: #eef2ff;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --navy-top: #070d2d;
+      --navy-bot: #162b75;
+      --green: #16a34a;
+      --bkash: #e2136e;
+      --bkash-soft: #fdf2f8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #e9edf5;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: var(--bg-light);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+      overflow-x: hidden;
+    }
+
+    /* ================= INTRO SPLASH ================= */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      max-width: 430px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #f8faff 0%, #eef3fc 100%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #intro-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .heart-svg {
+      width: 240px;
+      height: 120px;
+      overflow: visible;
+    }
+    .heart-path {
+      fill: none;
+      stroke: #e11d48;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawHeart 2.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+    }
+    @keyframes drawHeart {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* ================= HEADER ================= */
+    .top-header {
+      padding: 16px 20px 10px;
+      background: var(--bg-light);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #334155;
+      font-size: 16px;
+      transition: transform 0.15s;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #0f172a;
+    }
+    .brand-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #e0e7ff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .step-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+    .step-counter {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .step-num {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+    .step-total {
+      font-size: 14px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    .step-art {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 24px;
+      opacity: 0.85;
+    }
+    .step-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 8px;
+      letter-spacing: -0.4px;
+    }
+    .step-subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ================= BUILDER BODY ================= */
+    .builder-body {
+      flex: 1;
+      padding: 16px 20px 100px;
+      display: flex;
+      flex-direction: column;
+    }
+    .sound-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+    .sound-toggle {
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #334155;
+      padding: 4px;
+    }
+
+    .field-card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field-card:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(39, 60, 156, 0.12);
+    }
+    .field-label {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: #eef2ff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .field-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+      background: transparent;
+    }
+    .field-input::placeholder {
+      color: #9ca3af;
+      font-weight: 500;
+    }
+
+    /* Step 2 Reason Grid */
+    .reason-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .reason-card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 112px;
+    }
+    .reason-card:hover {
+      border-color: #c7d2fe;
+    }
+    .reason-card.selected {
+      background: #eef2ff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(39, 60, 156, 0.12);
+    }
+    .reason-emoji {
+      font-size: 28px;
+      line-height: 1;
+    }
+    .reason-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      line-height: 1.3;
+    }
+
+    /* Step 3 Message & Quick Fill */
+    .textarea-card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
+      position: relative;
+    }
+    .textarea-card:focus-within {
+      border-color: var(--primary);
+    }
+    .msg-textarea {
+      width: 100%;
+      min-height: 120px;
+      border: none;
+      outline: none;
+      resize: none;
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #0f172a;
+    }
+    .msg-textarea::placeholder {
+      color: #94a3b8;
+    }
+    .char-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .feel-badge {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12.5px;
+      text-align: center;
+      margin: 10px 0 4px;
+      min-height: 18px;
+    }
+    .quickfill-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 0 10px;
+    }
+    .quickfill-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .qf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .qf-card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .qf-card.active {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+    .qf-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .qf-snippet {
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Step 4 Photos */
+    .upload-box {
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 28px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .upload-box:hover {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+    .upload-cam {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    .upload-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .upload-sub {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .photo-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .thumb-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background: #e2e8f0;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .thumb-num {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .thumb-del {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.7);
+      color: #fff;
+      border: none;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .thumb-added {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .photo-count-status {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 14px;
+    }
+    .skip-link {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* Step 5 PIN */
+    .pin-card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .pin-mode-toggle {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+    .pin-mode-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+    }
+    .pin-mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .pin-boxes {
+      display: flex;
+      gap: 10px;
+      margin: 16px 0 12px;
+      justify-content: center;
+    }
+    .pin-box {
+      width: 54px;
+      height: 58px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .pin-box.six {
+      width: 44px;
+      height: 52px;
+      font-size: 19px;
+    }
+    .pin-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(39, 60, 156, 0.12);
+    }
+    .hide-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+    }
+    .pin-helper {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 8px;
+    }
+    .lock-info-box {
+      background: #eef2ff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    /* Footer CTA */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      padding: 14px 20px 20px;
+      background: linear-gradient(180deg, rgba(244,246,251,0) 0%, #f4f6fb 28%);
+      z-index: 25;
+    }
+    .primary-cta {
+      width: 100%;
+      padding: 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(39, 60, 156, 0.25);
+      transition: transform 0.15s, opacity 0.2s, background 0.2s;
+    }
+    .primary-cta:disabled {
+      background: linear-gradient(90deg, #b8c4e0 0%, #a5d8e6 100%);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .primary-cta:not(:disabled):active {
+      transform: scale(0.98);
+    }
+
+    /* ================= SCREEN 6: PIN UNLOCK ================= */
+    #pin-unlock-screen {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+      background: #f6f8fc;
+      padding: 20px;
+    }
+    .preview-pill {
+      display: inline-block;
+      background: #0f172a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+    .unlock-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-bottom: 40px;
+    }
+    .lock-envelope-icon {
+      width: 116px;
+      height: 82px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+      margin-bottom: 22px;
+    }
+    .lock-envelope-icon::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 42px;
+      border-bottom: 1.5px solid #cbd5e1;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      background: #f8fafc;
+    }
+    .lock-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      z-index: 2;
+    }
+    .private-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+    .unlock-for {
+      font-size: 30px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 6px 0 8px;
+    }
+    .unlock-sub {
+      font-size: 14px;
+      color: #64748b;
+      max-width: 260px;
+      line-height: 1.45;
+    }
+    .unlock-box {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      transition: all 0.2s;
+    }
+    .unlock-box.valid {
+      border-color: var(--green);
+      background: #f0fdf4;
+      color: var(--green);
+    }
+    .unlock-box.error {
+      border-color: #ef4444;
+      animation: shake 0.35s;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .unlock-status {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+    .hint-pill {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13px;
+      color: #475569;
+      width: 100%;
+      max-width: 320px;
+      margin: 12px 0 18px;
+    }
+    .unlock-links {
+      display: flex;
+      gap: 24px;
+      margin-top: 18px;
+    }
+    .text-link {
+      background: none;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    /* ================= SCREEN 7: EXPERIENCE VIEW ================= */
+    #experience-screen {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 25%, #193185 0%, #091136 75%, #050922 100%);
+      color: #fff;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 40px;
+    }
+    .exp-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .back-pill {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-badge {
+      background: #facc15;
+      color: #0f172a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .exp-sound {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Stage A: Envelope */
+    .envelope-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      min-height: 75vh;
+    }
+    .env-heading {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 26px;
+      color: #f8fafc;
+    }
+    .envelope-wrapper {
+      width: 320px;
+      height: 210px;
+      position: relative;
+      cursor: pointer;
+      perspective: 1000px;
+      margin: 0 auto;
+    }
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: #991b1b;
+      border-radius: 12px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+    .env-letter-peek {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 10px;
+      height: 175px;
+      background: #fffbeb;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .envelope-wrapper.opened .env-letter-peek {
+      transform: translateY(-75px);
+    }
+    .env-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .env-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      clip-path: polygon(0 0, 50% 54%, 0 100%);
+    }
+    .env-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #ef4444 0%, #991b1b 100%);
+      clip-path: polygon(100% 0, 50% 54%, 100% 100%);
+    }
+    .env-bottom-flap {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: linear-gradient(0deg, #b91c1c 0%, #dc2626 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-radius: 0 0 12px 12px;
+      pointer-events: none;
+    }
+    .env-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 122px;
+      background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.6s ease;
+      z-index: 5;
+      border-radius: 12px 12px 0 0;
+    }
+    .envelope-wrapper.opened .env-top-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fde047, #eab308 65%, #ca8a04 100%);
+      border: 3px solid #fef08a;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #78350f;
+      z-index: 6;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .envelope-wrapper.opened .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+    }
+    .tap-pointer {
+      font-size: 24px;
+      margin-top: 24px;
+      animation: bounceUp 1.2s infinite;
+    }
+    @keyframes bounceUp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .tap-open-btn {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Stage B: Letter + Forgiveness Game */
+    .letter-stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 20px 30px;
+    }
+    .paper-card {
+      width: 100%;
+      background: #fffdf7;
+      border-radius: 20px;
+      padding: 24px 22px 28px;
+      color: #1e293b;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      position: relative;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        #f1e8d9 32px
+      );
+    }
+    .paper-greeting {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+    .paper-pouring {
+      font-size: 13px;
+      color: #94a3b8;
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+    .paper-text {
+      font-size: 15.5px;
+      line-height: 32px;
+      color: #1e293b;
+      min-height: 160px;
+      white-space: pre-wrap;
+    }
+    .paper-sign {
+      margin-top: 18px;
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .paper-heart-badge {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #dbeafe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .cat-sticker-wrap {
+      margin: 22px 0 8px;
+      text-align: center;
+      position: relative;
+    }
+    .cat-sticker {
+      width: 118px;
+      height: 118px;
+      border-radius: 24px;
+      background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 74px;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+      animation: catBob 2.4s ease-in-out infinite;
+    }
+    @keyframes catBob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    /* Forgiveness Section */
+    .forgive-box {
+      width: 100%;
+      text-align: center;
+      margin-top: 16px;
+      padding: 10px 0 20px;
+      position: relative;
+    }
+    .forgive-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .effort-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #93c5fd;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      width: 72%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      margin: 0 auto 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 12%;
+      background: linear-gradient(90deg, #3b82f6, #38bdf8, #818cf8);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .plea-text {
+      font-size: 13px;
+      color: #cbd5e1;
+      min-height: 20px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .yes-btn {
+      width: 86%;
+      padding: 16px 20px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #1d4ed8 0%, #0ea5e9 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(14, 165, 233, 0.4);
+      transition: transform 0.2s;
+    }
+    .yes-btn:active {
+      transform: scale(0.96);
+    }
+    .not-yet-arena {
+      position: relative;
+      width: 100%;
+      height: 76px;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .not-yet-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #e2e8f0;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+    .waiting-footer {
+      font-size: 12.5px;
+      color: #93c5fd;
+      margin-top: 10px;
+      opacity: 0.9;
+    }
+
+    /* Stage C: Celebration & Polaroid */
+    .celebrate-stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 20px 30px;
+      text-align: center;
+    }
+    .means-everything {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .polaroid-card {
+      background: #fff;
+      padding: 14px 14px 18px;
+      border-radius: 16px;
+      width: 256px;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+      transform: rotate(-1.5deg);
+      margin-bottom: 22px;
+      cursor: pointer;
+      transition: transform 0.25s;
+    }
+    .polaroid-card:active {
+      transform: rotate(0deg) scale(0.98);
+    }
+    .polaroid-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #e2e8f0;
+      display: block;
+    }
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 12px;
+    }
+    .quote-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #f1f5f9;
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .quote-dots {
+      display: flex;
+      gap: 6px;
+      margin: 14px 0 18px;
+    }
+    .q-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.3);
+      transition: all 0.25s;
+    }
+    .q-dot.active {
+      width: 18px;
+      background: #facc15;
+    }
+    .feel-hint {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+    .send-to-btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #1d4ed8 0%, #0ea5e9 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 16.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.4);
+    }
+
+    /* ================= SCREEN 8: CHECKOUT (BKASH) ================= */
+    #checkout-screen {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+      background: #f4f6fb;
+      padding: 18px 20px 36px;
+    }
+    .checkout-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .checkout-gift-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .checkout-gift-title small {
+      display: block;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+    .checkout-gift-title strong {
+      font-size: 18px;
+      color: #0f172a;
+    }
+    .offer-card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .offer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .offer-badge {
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+    .offer-pay-label {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .price-col {
+      text-align: right;
+    }
+    .price-strike {
+      font-size: 12px;
+      color: #94a3b8;
+      text-decoration: line-through;
+    }
+    .price-main {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .timer-row {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ea580c;
+      margin: 10px 0 12px;
+    }
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .check-list li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .check-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #16a34a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* bKash Payment Section */
+    .bkash-card {
+      background: linear-gradient(135deg, #fff5f9 0%, #fce7f3 100%);
+      border: 1.5px solid #f9a8d4;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .bkash-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .bkash-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--bkash);
+    }
+    .bkash-bird {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bkash);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .bkash-type-pill {
+      background: #fff;
+      color: var(--bkash);
+      border: 1px solid #f472b6;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .bkash-num-box {
+      background: #fff;
+      border: 1.5px dashed #f472b6;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 8px 0 12px;
+    }
+    .bkash-number-text {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.5px;
+    }
+    .copy-bkash-btn {
+      background: var(--bkash);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-bkash-btn:active {
+      transform: scale(0.95);
+    }
+    .bkash-steps {
+      font-size: 12px;
+      color: #831843;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .bkash-input-group {
+      background: #fff;
+      border: 1.5px solid #f472b6;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .bkash-input-group:last-child {
+      margin-bottom: 0;
+    }
+    .bkash-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--bkash);
+      margin-bottom: 4px;
+    }
+    .bkash-cta {
+      background: var(--bkash) !important;
+      box-shadow: 0 10px 24px rgba(226, 19, 110, 0.28) !important;
+    }
+
+    .wa-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .country-pill {
+      background: #f1f5f9;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .reviews-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      margin: 6px 0 10px;
+    }
+    .reviews-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .review-mock {
+      min-width: 118px;
+      height: 145px;
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 10px;
+      color: #fff;
+      font-size: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #334155;
+    }
+    .wa-optin {
+      background: #f0fdf4;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      position: relative;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .rec-tag {
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .wa-optin input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #16a34a;
+    }
+    .trust-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 600;
+      margin-top: 12px;
+      padding: 0 6px;
+    }
+
+    /* Payment Confirmation Modal */
+    #receipt-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      max-width: 430px;
+      margin: 0 auto;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 150;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .receipt-box {
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.3);
+    }
+    .receipt-details {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 13px;
+      margin: 14px 0;
+      line-height: 1.75;
+    }
+    .receipt-details strong {
+      color: #0f172a;
+    }
+
+    /* Confetti Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 160;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="fx-canvas"></canvas>
+<div class="toast" id="toast"></div>
+
+<!-- INTRO HEART ANIMATION -->
+<div id="intro-screen">
+  <svg class="heart-svg" viewBox="0 0 240 120">
+    <path class="heart-path" d="M 10 65 Q 55 65, 85 60 C 98 58, 102 35, 115 35 C 124 35, 125 46, 125 46 C 125 46, 128 33, 138 35 C 150 37, 145 58, 125 78 C 118 85, 114 82, 118 74 C 125 62, 145 62, 230 65" />
+  </svg>
+</div>
+
+<div class="app-shell">
+
+  <!-- ==================== BUILDER STEPS 01 - 05 ==================== -->
+  <div id="builder-screen">
+    <div class="top-header">
+      <div class="header-row">
+        <div class="header-left">
+          <button class="icon-btn" id="builder-back-btn" title="Back">‹</button>
+          <div class="brand-pill">
+            <span class="brand-badge">✉️</span>
+            <span>Apology</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-hero">
+        <div class="step-counter">
+          <span class="step-num" id="step-num-display">01</span>
+          <span class="step-total" id="step-total-display">/ 04</span>
+        </div>
+        <div class="step-art">
+          <span>💐</span>
+          <span>🩹</span>
+        </div>
+      </div>
+
+      <h1 class="step-title" id="step-title-display">Who's this apology for?</h1>
+      <p class="step-subtitle" id="step-sub-display">Their name appears in the message</p>
+    </div>
+
+    <div class="builder-body">
+      <div class="sound-row">
+        <button class="sound-toggle" id="sound-btn-1" onclick="toggleSound()">🔊</button>
+      </div>
+
+      <!-- STEP 1 -->
+      <div id="step-1" class="step-pane">
+        <div class="field-card">
+          <span class="field-label">Their name</span>
+          <input type="text" id="their-name" class="field-input" placeholder="Their name..." value="Anaya" />
+        </div>
+        <div class="field-card">
+          <span class="field-label">Your name</span>
+          <input type="text" id="your-name" class="field-input" placeholder="Your name..." value="Ratul" />
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="step-2" class="step-pane" style="display:none;">
+        <div class="reason-grid" id="reason-grid">
+          <div class="reason-card selected" data-reason="hurtful" onclick="selectReason(this)">
+            <span class="reason-emoji">🥺</span>
+            <span class="reason-text">I said something hurtful</span>
+          </div>
+          <div class="reason-card" data-reason="fight" onclick="selectReason(this)">
+            <span class="reason-emoji">💔</span>
+            <span class="reason-text">We had a fight</span>
+          </div>
+          <div class="reason-card" data-reason="wasnt_there" onclick="selectReason(this)">
+            <span class="reason-emoji">🕒</span>
+            <span class="reason-text">I wasn't there for them</span>
+          </div>
+          <div class="reason-card" data-reason="promise" onclick="selectReason(this)">
+            <span class="reason-emoji">🤝</span>
+            <span class="reason-text">I broke a promise</span>
+          </div>
+          <div class="reason-card" data-reason="forgot" onclick="selectReason(this)">
+            <span class="reason-emoji">📅</span>
+            <span class="reason-text">I forgot something special</span>
+          </div>
+          <div class="reason-card" data-reason="other" onclick="selectReason(this)">
+            <span class="reason-emoji">💬</span>
+            <span class="reason-text">Anything Else...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="step-3" class="step-pane" style="display:none;">
+        <div class="textarea-card">
+          <textarea id="apology-msg" class="msg-textarea" maxlength="400" placeholder="Tell them how you truly feel... Even 'I'm sorry, I miss you' is enough. 💙">I said something really hurtful and I hate that I hurt you. That wasn't okay, and I'm truly sorry. 💙</textarea>
+          <div class="char-row">
+            <span></span>
+            <span id="char-count">101 / 400</span>
+          </div>
+        </div>
+        <div class="feel-badge" id="feel-badge">They're going to feel this 🥺</div>
+
+        <div class="quickfill-header">
+          <span class="quickfill-title">✨ QUICK FILL — TAP ONE TO START:</span>
+          <div class="lang-toggle">
+            <button class="lang-btn active" id="lang-en" onclick="setQuickLang('en')">English</button>
+            <button class="lang-btn" id="lang-hi" onclick="setQuickLang('hi')">Hinglish</button>
+          </div>
+        </div>
+
+        <div class="qf-grid" id="qf-grid"></div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div id="step-4" class="step-pane" style="display:none;">
+        <input type="file" id="photo-input" accept="image/png,image/jpeg" multiple style="display:none;" onchange="handlePhotoUpload(event)" />
+        <div class="upload-box" onclick="document.getElementById('photo-input').click()">
+          <div class="upload-cam">📷</div>
+          <div class="upload-title">Tap to add photos — or drop them here</div>
+          <div class="upload-sub">JPG or PNG · up to 5 · we shrink them for you</div>
+        </div>
+
+        <div class="photo-thumbs" id="photo-thumbs"></div>
+        <div class="photo-count-status" id="photo-count-status"></div>
+
+        <button class="skip-link" onclick="goToStep(5)">Skip — I'll just send my words 💙</button>
+      </div>
+
+      <!-- STEP 5 -->
+      <div id="step-5" class="step-pane" style="display:none;">
+        <div class="pin-card">
+          <span class="field-label">Gift PIN</span>
+          <div>
+            <div class="pin-mode-toggle">
+              <button class="pin-mode-btn active" id="mode-4" onclick="setPinLength(4)">4 digits</button>
+              <button class="pin-mode-btn" id="mode-6" onclick="setPinLength(6)">6 digits</button>
+            </div>
+          </div>
+
+          <div class="pin-boxes" id="setup-pin-boxes"></div>
+
+          <button class="hide-btn" id="toggle-pin-vis" onclick="togglePinMask()">👁️ Hide</button>
+          <p class="pin-helper" id="pin-helper-text">Easy to remember. Want more security? Pick 6.</p>
+        </div>
+
+        <div class="field-card">
+          <span class="field-label" id="hint-label">Hint for Anaya <small style="font-weight:500;color:#94a3b8;">optional</small></span>
+          <input type="text" id="pin-hint" class="field-input" placeholder="e.g. the day we first met" value="It's easy" />
+        </div>
+
+        <div class="lock-info-box">
+          <span>🔒</span>
+          <span id="lock-info-text">Anaya will type this PIN to open the gift. You will see it again with your link.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <button class="primary-cta" id="builder-next-btn" onclick="nextStep()">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 6: PIN UNLOCK ==================== -->
+  <div id="pin-unlock-screen">
+    <span class="preview-pill">PREVIEW</span>
+    <div class="unlock-center">
+      <div class="lock-envelope-icon">
+        <div class="lock-circle">🔒</div>
+      </div>
+      <div class="private-tag">A PRIVATE GIFT</div>
+      <h2 class="unlock-for" id="unlock-for-title">For Anaya</h2>
+      <p class="unlock-sub" id="unlock-sub-text">Ratul locked this gift. Enter the 4-digit PIN to open it.</p>
+
+      <div class="pin-boxes" id="unlock-pin-boxes"></div>
+      <div class="unlock-status" id="unlock-status"></div>
+      <p style="font-size:12.5px;color:#64748b;" id="ask-sender-text">Ask Ratul if you do not have it.</p>
+
+      <div class="hint-pill" id="unlock-hint-box">💡 Hint from Ratul: It's easy</div>
+
+      <button class="primary-cta" style="max-width:320px;" onclick="verifyUnlockPin()">Open the gift</button>
+
+      <div class="unlock-links">
+        <button class="text-link" onclick="returnToBuilder(5)">Back to edit</button>
+        <button class="text-link" onclick="returnToBuilder(5)">Change PIN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 7: EXPERIENCE VIEW ==================== -->
+  <div id="experience-screen">
+    <div class="exp-topbar">
+      <button class="back-pill" onclick="returnToBuilder(5)">← Back</button>
+      <div class="mode-badge">👁️ PREVIEW MODE</div>
+      <button class="exp-sound" id="sound-btn-2" onclick="toggleSound()">🔊</button>
+    </div>
+
+    <!-- STAGE A: ENVELOPE -->
+    <div class="envelope-stage" id="stage-envelope">
+      <div class="env-heading" id="env-heading-text">💙 Anaya, you have a message</div>
+
+      <div class="envelope-wrapper" id="envelope-wrapper" onclick="openEnvelope()">
+        <div class="env-back"></div>
+        <div class="env-letter-peek">
+          <div style="font-size:20px;margin-bottom:6px;">💙</div>
+          <div style="font-size:12px;color:#64748b;font-weight:700;">For you...</div>
+        </div>
+        <div class="env-front"></div>
+        <div class="env-bottom-flap"></div>
+        <div class="env-top-flap"></div>
+        <div class="wax-seal" id="wax-seal-text">R💙A</div>
+      </div>
+
+      <div class="tap-pointer">👆</div>
+      <button class="tap-open-btn" onclick="openEnvelope()">Tap to open 💙</button>
+    </div>
+
+    <!-- STAGE B: LETTER & FORGIVENESS -->
+    <div class="letter-stage" id="stage-letter">
+      <div class="paper-card">
+        <div class="paper-greeting" id="paper-greeting">Hey Anaya, 💙</div>
+        <div class="paper-pouring" id="paper-pouring">✍️ Ratul is pouring their heart out •••</div>
+        <div class="paper-text" id="typed-letter"></div>
+        <div class="paper-sign" id="paper-sign" style="opacity:0;transition:opacity 0.6s;">— Ratul 💙</div>
+        <div class="paper-heart-badge">💙</div>
+      </div>
+
+      <div class="cat-sticker-wrap">
+        <div class="cat-sticker">🥺<span style="font-size:24px;margin-top:-14px;">🐾💙</span></div>
+      </div>
+
+      <div class="forgive-box" id="forgive-section">
+        <div class="forgive-title">Will you forgive me? 🥺</div>
+        <div class="effort-label" id="effort-label">💙 FORGIVENESS LEVEL</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="plea-text" id="plea-text"></div>
+
+        <button class="yes-btn" id="yes-forgive-btn" onclick="acceptForgiveness()">Yes, I forgive you 🩵</button>
+
+        <div class="not-yet-arena" id="not-yet-arena">
+          <button class="not-yet-btn" id="not-yet-btn" onclick="dodgeNotYet()">Not yet 🙈</button>
+        </div>
+
+        <div class="waiting-footer" id="waiting-footer">💙 Ratul is waiting for you...</div>
+      </div>
+    </div>
+
+    <!-- STAGE C: CELEBRATION & POLAROID -->
+    <div class="celebrate-stage" id="stage-celebrate">
+      <div class="means-everything" id="means-everything">This means everything 🙏 — Ratul</div>
+
+      <div class="polaroid-card" onclick="cyclePhoto()">
+        <img id="polaroid-img" class="polaroid-img" src="" alt="Memory" />
+        <div class="polaroid-caption" id="polaroid-caption">Ratul 💙</div>
+      </div>
+
+      <div class="quote-card" id="quote-card-text">
+        A perfect relationship isn't perfect, it's just two people who never give up on each other. 🙏
+      </div>
+
+      <div class="quote-dots" id="quote-dots">
+        <span class="q-dot active"></span>
+        <span class="q-dot"></span>
+        <span class="q-dot"></span>
+        <span class="q-dot"></span>
+      </div>
+
+      <div class="feel-hint" id="feel-hint-text">👆 This is exactly what Anaya will feel.</div>
+
+      <button class="send-to-btn" id="send-to-btn" onclick="openCheckout()">Send It to Anaya 🩵</button>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 8: CHECKOUT (BKASH) ==================== -->
+  <div id="checkout-screen">
+    <div class="checkout-header">
+      <div class="checkout-gift-title">
+        <span class="brand-badge" style="width:36px;height:36px;font-size:17px;">✉️</span>
+        <div>
+          <small>Your gift</small>
+          <strong id="checkout-title">Apology for Anaya</strong>
+        </div>
+      </div>
+      <button class="icon-btn" onclick="closeCheckout()">✕</button>
+    </div>
+
+    <div class="offer-card">
+      <div class="offer-top">
+        <div>
+          <span class="offer-badge">Launch offer · 60% off</span>
+          <div class="offer-pay-label">To pay</div>
+        </div>
+        <div class="price-col">
+          <div class="price-strike">৳499 · -৳300</div>
+          <div class="price-main">৳199</div>
+        </div>
+      </div>
+
+      <div class="timer-row">🕒 Offer price ends in <span id="offer-timer">09:59</span></div>
+
+      <ul class="check-list">
+        <li><span class="check-dot">✓</span> <span id="chk-private">A private page made only for Anaya</span></li>
+        <li><span class="check-dot">✓</span> Opens on any phone, no app needed</li>
+        <li><span class="check-dot">✓</span> Stays live for 90 days</li>
+      </ul>
+    </div>
+
+    <!-- BKASH PAYMENT CARD -->
+    <div class="bkash-card">
+      <div class="bkash-top">
+        <div class="bkash-brand">
+          <span class="bkash-bird">b</span>
+          <span>Pay with bKash</span>
+        </div>
+        <span class="bkash-type-pill">Send Money (Personal)</span>
+      </div>
+
+      <div class="bkash-steps">
+        ১. নিচের বিকাশ নম্বরে <strong>৳199</strong> Send Money করুন:<br>
+        ২. টাকা পাঠানোর পর যে নম্বর থেকে পাঠিয়েছেন এবং <strong>TrxID</strong> নিচে দিন:
+      </div>
+
+      <div class="bkash-num-box">
+        <div>
+          <div style="font-size:10.5px;color:#9d174d;font-weight:700;">bKash Personal Number</div>
+          <div class="bkash-number-text" id="merchant-bkash">01799615706</div>
+        </div>
+        <button type="button" class="copy-bkash-btn" onclick="copyBkashNumber()">📋 Copy</button>
+      </div>
+
+      <div class="bkash-input-group">
+        <span class="bkash-label">যে নম্বর থেকে বিকাশ করেছেন (Sender bKash Number) *</span>
+        <div class="wa-row">
+          <span class="country-pill">+880</span>
+          <input type="tel" id="bkash-sender-num" class="field-input" placeholder="17XXXXXXXX" maxlength="11" />
+        </div>
+      </div>
+
+      <div class="bkash-input-group">
+        <span class="bkash-label">bKash Transaction ID (TrxID) *</span>
+        <input type="text" id="bkash-trxid" class="field-input" placeholder="e.g. BHG74K92LP" style="text-transform:uppercase;" />
+      </div>
+    </div>
+
+    <div class="field-card">
+      <span class="field-label">Your WhatsApp number (to receive gift link) *</span>
+      <div class="wa-row">
+        <span class="country-pill">+880</span>
+        <input type="tel" id="wa-number" class="field-input" placeholder="17XXXXXXXX" maxlength="11" />
+      </div>
+    </div>
+
+    <div class="field-card">
+      <span class="field-label">Email (optional)</span>
+      <input type="email" id="user-email" class="field-input" placeholder="you@example.com" />
+    </div>
+
+    <p style="font-size:11.5px;color:#64748b;margin-bottom:14px;">ⓘ Tick the box below and we'll send your gift link on WhatsApp after verifying TrxID.</p>
+
+    <div class="reviews-label">💬 From our customers</div>
+    <div class="reviews-strip">
+      <div class="review-mock">
+        <div style="color:#4ade80;font-weight:700;">WhatsApp</div>
+        <div>"She literally cried after clicking Not Yet 10 times 😭💙"</div>
+        <div style="color:#94a3b8;">10:42 PM ✓✓</div>
+      </div>
+      <div class="review-mock">
+        <div style="color:#4ade80;font-weight:700;">WhatsApp</div>
+        <div>"Best ৳199 spent, she forgave me immediately!"</div>
+        <div style="color:#94a3b8;">11:15 PM ✓✓</div>
+      </div>
+      <div class="review-mock">
+        <div style="color:#4ade80;font-weight:700;">WhatsApp</div>
+        <div>"The PIN lock & envelope animation felt so personal ✨"</div>
+        <div style="color:#94a3b8;">09:18 PM ✓✓</div>
+      </div>
+    </div>
+
+    <label class="wa-optin">
+      <span class="rec-tag">Recommended</span>
+      <input type="checkbox" checked />
+      <span style="font-size:13px;font-weight:700;color:#14532d;flex:1;">Send my ourMoments Apology gift link on WhatsApp</span>
+      <span style="font-size:24px;">💬</span>
+    </label>
+
+    <button class="primary-cta bkash-cta" id="final-pay-btn" onclick="completePayment()">Confirm bKash ৳199 & send to Anaya</button>
+
+    <div class="trust-row">
+      <span>🔒 Verified bKash</span>
+      <span>⚡ Link in seconds</span>
+      <span>📅 Live 90 days</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- PAYMENT CONFIRMATION RECEIPT MODAL -->
+<div id="receipt-modal">
+  <div class="receipt-box">
+    <div style="font-size:44px;margin-bottom:6px;">✅</div>
+    <h3 style="font-size:20px;font-weight:800;color:#0f172a;">bKash Payment Submitted!</h3>
+    <p style="font-size:13px;color:#64748b;margin-top:4px;">আপনার পেমেন্ট তথ্য ও গিফট অর্ডার রেকর্ড হয়েছে।</p>
+
+    <div class="receipt-details" id="receipt-details-box"></div>
+
+    <button class="primary-cta bkash-cta" style="margin-bottom:10px;" onclick="sendOrderToAdminWhatsApp()">📲 Send TrxID to Admin WhatsApp</button>
+    <button class="text-link" onclick="closeReceiptModal()">Close</button>
+  </div>
+</div>
+
+<script>
+  /* =========================================================
+     SOUND SYSTEM (Replace URLs below with your own MP3/WAV if needed)
+     ========================================================= */
+  const SOUND_URLS = {
+    click: '',      // e.g. 'sounds/click.mp3'
+    type: '',       // e.g. 'sounds/type.mp3'
+    envelope: '',   // e.g. 'sounds/envelope.mp3'
+    dodge: '',      // e.g. 'sounds/pop.mp3'
+    celebrate: ''   // e.g. 'sounds/chime.mp3'
+  };
+
+  let soundEnabled = true;
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+  function playSfx(type) {
+    if (!soundEnabled) return;
+    if (SOUND_URLS[type]) {
+      const a = new Audio(SOUND_URLS[type]);
+      a.volume = 0.5;
+      a.play().catch(() => {});
+      return;
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+
+    if (type === 'click') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(280, now + 0.06);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    } else if (type === 'type') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(680 + Math.random() * 140, now);
+      gain.gain.setValueAtTime(0.025, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+      osc.start(now);
+      osc.stop(now + 0.03);
+    } else if (type === 'dodge') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(620, now + 0.11);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.start(now);
+      osc.stop(now + 0.11);
+    } else if (type === 'envelope') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.35);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      osc.start(now);
+      osc.stop(now + 0.35);
+    } else if (type === 'celebrate') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(freq, now + idx * 0.08);
+        g.gain.setValueAtTime(0.09, now + idx * 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.45);
+        o.start(now + idx * 0.08);
+        o.stop(now + idx * 0.08 + 0.45);
+      });
+    }
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    const icon = soundEnabled ? '🔊' : '🔇';
+    document.getElementById('sound-btn-1').textContent = icon;
+    document.getElementById('sound-btn-2').textContent = icon;
+    showToast(soundEnabled ? 'Sound on 🔊' : 'Sound muted 🔇');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  /* =========================================================
+     STATE & DATA (Matching Video Defaults + bKash Merchant)
+     ========================================================= */
+  const MERCHANT_BKASH_NUMBER = '01799615706';
+
+  const state = {
+    step: 1,
+    theirName: 'Anaya',
+    yourName: 'Ratul',
+    reason: 'hurtful',
+    message: "I said something really hurtful and I hate that I hurt you. That wasn't okay, and I'm truly sorry. 💙",
+    quickLang: 'en',
+    photos: [],
+    pinLength: 4,
+    pinValue: '1234',
+    pinMasked: false,
+    hint: "It's easy",
+    lastOrder: null
+  };
+
+  const QUICK_FILLS = {
+    hurtful: {
+      en: [
+        { icon: '💬', text: "I keep replaying my words and wishing I could take them back. You didn't deserve that. I'm so sorry. 💙" },
+        { icon: '😔', text: "My anger spoke louder than my love for you. I regret hurting you more than anything. Please forgive me." },
+        { icon: '💔', text: "I never imagined my words would hurt the person I care about most. I'm truly sorry from the bottom of my heart." },
+        { icon: '🥺', text: "If I could take back those words, I would in a heartbeat. You mean the world to me. I'm sorry." }
+      ],
+      hi: [
+        { icon: '💬', text: "Maine jo bola uske liye sach mein bohot sorry hoon. Tumhe hurt karne ka mera bilkul irada nahi tha. 💙" },
+        { icon: '😔', text: "Gusse mein galat bol gaya, par dil se tumhari bohot fikar karta hoon. Please maaf kar do." },
+        { icon: '💔', text: "Tum meri sabse special ho aur maine tumhe hi dukhi kar diya. I'm really sorry." },
+        { icon: '🥺', text: "Kaash main apne words wapas le paata. Tumhare bina sab adhura lagta hai. Sorry 💙" }
+      ]
+    },
+    fight: {
+      en: [
+        { icon: '💔', text: "I hate fighting with you. Being right means nothing if it costs me your smile. I'm sorry. 💙" },
+        { icon: '😔', text: "I let my ego talk when my heart just wanted to hold you. Can we please fix this?" },
+        { icon: '🥺', text: "The silence after our fight hurts way more than anything else. I miss you and I'm sorry." },
+        { icon: '💙', text: "We both said things, but all I care about right now is us. I'm sorry for my part." }
+      ],
+      hi: [
+        { icon: '💔', text: "Tumse ladai karke bilkul accha nahi lag raha. Jeetna zaroori nahi, tum zaroori ho. Sorry 💙" },
+        { icon: '😔', text: "Meri ego beech mein aa gayi thi, par sach toh ye hai ki main tumhe bohot miss kar raha hoon." },
+        { icon: '🥺', text: "Humari ye khamoshi mujhse bardasht nahi ho rahi. Chalo sab theek kar lete hain, sorry." },
+        { icon: '💙', text: "Galti meri thi, please gussa chhod do aur baat kar lo. I'm truly sorry." }
+      ]
+    },
+    wasnt_there: {
+      en: [
+        { icon: '🥺', text: "I wasn't there when you needed me most, and I hate myself for letting you down. I'm so sorry. 💙" },
+        { icon: '💔', text: "You always show up for me, and I failed to do the same for you. You deserve so much better." },
+        { icon: '😔', text: "I got so lost in my own world that I forgot to be there for yours. Please forgive me." },
+        { icon: '💙', text: "No excuse is good enough for missing a moment that mattered to you. I promise to do better." }
+      ],
+      hi: [
+        { icon: '🥺', text: "Jab tumhe meri sabse zyada zaroorat thi, main saath nahi tha. Iske liye dil se sorry 💙" },
+        { icon: '💔', text: "Tum hamesha mere liye khadi rehti ho, aur main hi chook gaya. Please maaf kar do." },
+        { icon: '😔', text: "Apni hi uljhanon mein khoya raha aur tumhe time nahi de paya. I'm really sorry." },
+        { icon: '💙', text: "Koi bahana nahi banaunga, bas itna kahunga ki aage se hamesha tumhare saath rahunga." }
+      ]
+    },
+    promise: {
+      en: [
+        { icon: '🤝', text: "I broke my word, and I know trust takes time to rebuild. I'm truly sorry for letting you down. 💙" },
+        { icon: '😔', text: "You believed me and I let that slip. I'm ashamed and I want to earn your trust back." },
+        { icon: '💔', text: "A promise to you should've been sacred. I'm so sorry I didn't keep mine." },
+        { icon: '💙', text: "I can't undo it, but I can promise to prove through my actions how much you mean to me." }
+      ],
+      hi: [
+        { icon: '🤝', text: "Maine apna vaada toda aur tumhara bharosa dukhaya. Iske liye bohot sharminda hoon, sorry 💙" },
+        { icon: '😔', text: "Tumne mujh par yakeen kiya tha aur main nibha nahi paya. Please ek mauka aur do." },
+        { icon: '💔', text: "Tumse kiya vaada todna meri sabse badi galti thi. I'm truly sorry." },
+        { icon: '💙', text: "Ab sirf baaton se nahi, apne actions se tumhara bharosa wapas jeetunga. Sorry." }
+      ]
+    },
+    forgot: {
+      en: [
+        { icon: '📅', text: "I forgot the one day I never should have. You deserve to be celebrated every single day. I'm so sorry! 💙" },
+        { icon: '😔', text: "You remember every little detail about me, and I dropped the ball. Please let me make it up to you." },
+        { icon: '💔', text: "It wasn't just a date, it was a moment that mattered to you. I'm truly sorry I missed it." },
+        { icon: '💙', text: "I messed up, no excuses. But forgetting a date doesn't mean I ever forget how much I love you." }
+      ],
+      hi: [
+        { icon: '📅', text: "Itna special din bhool gaya, mujhe khud par gussa aa raha hai. Please maaf kar do! 💙" },
+        { icon: '😔', text: "Tum meri har chhoti baat yaad rakhti ho aur main itna zaroori din bhool gaya. Sorry." },
+        { icon: '💔', text: "Sirf ek tareekh nahi thi, wo tumhari khushi thi. I'm really sorry I missed it." },
+        { icon: '💙', text: "Date bhool gaya par tumhe pyaar karna kabhi nahi bhoolta. Chalo aaj celebrate karte hain!" }
+      ]
+    },
+    other: {
+      en: [
+        { icon: '💔', text: "I said something really hurtful and I hate that I hurt you. That wasn't okay, and I'm truly sorry. 💙" },
+        { icon: '😔', text: "I wasn't there when you needed me, and I'm sorry I let you down. You deserve better." },
+        { icon: '🥺', text: "I made a mistake I can't stop thinking about. You mean too much to me to lose over this." },
+        { icon: '💙', text: "I miss you and I hate that I'm the reason things feel heavy between us. Please forgive me." }
+      ],
+      hi: [
+        { icon: '💔', text: "Mujhse jo bhi galti hui uske liye dil se maafi maangta hoon. Tumhe dukhi dekhna sabse mushkil hai. 💙" },
+        { icon: '😔', text: "Tumhari khamoshi mujhe andar se tod rahi hai. Please ek baar baat kar lo, I'm sorry." },
+        { icon: '🥺', text: "Galti insaan se hi hoti hai, par tumhe khona main afford nahi kar sakta. Maaf kar do." },
+        { icon: '💙', text: "I miss you so much. Jo bhi hua use bhool kar phir se muskurate hain na? Sorry 💙" }
+      ]
+    }
+  };
+
+  const STEP_META = {
+    1: { num: '01', total: '/ 04', title: "Who's this apology for?", sub: 'Their name appears in the message', cta: 'Continue →' },
+    2: { num: '02', total: '/ 04', title: 'What happened?', sub: 'Owning it is the bravest part — this stays between us', cta: 'Continue →' },
+    3: { num: '03', total: '/ 04', title: 'Write from your heart', sub: "Say what you need to say — they'll feel every word", cta: 'Continue →' },
+    4: { num: '04', total: '/ 04', title: 'Add your photos? (optional)', sub: 'Up to 5 memories — they become a photo deck she can flip through', cta: 'Continue →' },
+    5: { num: '05', total: '/ 05', title: 'Lock your gift', sub: 'Only Anaya can open it, with this PIN.', cta: 'See the preview →' }
+  };
+
+  /* =========================================================
+     INITIALIZATION
+     ========================================================= */
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      document.getElementById('intro-screen').classList.add('hidden');
+    }, 2300);
+
+    renderQuickFills();
+    renderSetupPinBoxes();
+    updateCharCount();
+
+    document.getElementById('their-name').addEventListener('input', (e) => {
+      state.theirName = e.target.value.trim() || 'Anaya';
+      validateStep1();
+    });
+    document.getElementById('your-name').addEventListener('input', (e) => {
+      state.yourName = e.target.value.trim() || 'Ratul';
+      validateStep1();
+    });
+    document.getElementById('apology-msg').addEventListener('input', (e) => {
+      state.message = e.target.value;
+      updateCharCount();
+    });
+    document.getElementById('pin-hint').addEventListener('input', (e) => {
+      state.hint = e.target.value;
+    });
+  });
+
+  function validateStep1() {
+    const t = document.getElementById('their-name').value.trim();
+    const y = document.getElementById('your-name').value.trim();
+    document.getElementById('builder-next-btn').disabled = !(t && y);
+  }
+
+  /* =========================================================
+     BUILDER NAVIGATION
+     ========================================================= */
+  function goToStep(s) {
+    playSfx('click');
+    state.step = s;
+    for (let i = 1; i <= 5; i++) {
+      document.getElementById(`step-${i}`).style.display = i === s ? 'block' : 'none';
+    }
+    const meta = STEP_META[s];
+    document.getElementById('step-num-display').textContent = meta.num;
+    document.getElementById('step-total-display').textContent = meta.total;
+    document.getElementById('step-title-display').textContent = meta.title;
+    document.getElementById('step-sub-display').textContent =
+      s === 5 ? `Only ${state.theirName} can open it, with this PIN.` : meta.sub;
+    document.getElementById('builder-next-btn').textContent = meta.cta;
+
+    if (s === 3) renderQuickFills();
+    if (s === 5) {
+      document.getElementById('hint-label').innerHTML = `Hint for ${state.theirName} <small style="font-weight:500;color:#94a3b8;">optional</small>`;
+      document.getElementById('lock-info-text').textContent = `${state.theirName} will type this PIN to open the gift. You will see it again with your link.`;
+      renderSetupPinBoxes();
+    }
+  }
+
+  function nextStep() {
+    if (state.step < 5) {
+      goToStep(state.step + 1);
+    } else {
+      openPinUnlockScreen();
+    }
+  }
+
+  document.getElementById('builder-back-btn').addEventListener('click', () => {
+    if (state.step > 1) goToStep(state.step - 1);
+  });
+
+  function selectReason(el) {
+    playSfx('click');
+    document.querySelectorAll('.reason-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    state.reason = el.dataset.reason;
+  }
+
+  function setQuickLang(lang) {
+    playSfx('click');
+    state.quickLang = lang;
+    document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+    document.getElementById('lang-hi').classList.toggle('active', lang === 'hi');
+    renderQuickFills();
+  }
+
+  function renderQuickFills() {
+    const grid = document.getElementById('qf-grid');
+    const list = QUICK_FILLS[state.reason][state.quickLang];
+    grid.innerHTML = '';
+    list.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.className = 'qf-card' + (state.message === item.text ? ' active' : '');
+      btn.innerHTML = `<span class="qf-icon">${item.icon}</span><span class="qf-snippet">${item.text}</span>`;
+      btn.onclick = () => {
+        playSfx('click');
+        document.querySelectorAll('.qf-card').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        state.message = item.text;
+        document.getElementById('apology-msg').value = item.text;
+        updateCharCount();
+      };
+      grid.appendChild(btn);
+    });
+  }
+
+  function updateCharCount() {
+    const len = document.getElementById('apology-msg').value.length;
+    document.getElementById('char-count').textContent = `${len} / 400`;
+    document.getElementById('feel-badge').textContent = len > 10 ? "They're going to feel this 🥺" : '';
+    document.getElementById('builder-next-btn').disabled = len === 0;
+  }
+
+  /* =========================================================
+     PHOTO UPLOAD (STEP 4)
+     ========================================================= */
+  function handlePhotoUpload(e) {
+    const files = Array.from(e.target.files);
+    if (!files.length) return;
+    const remaining = 5 - state.photos.length;
+    files.slice(0, remaining).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.photos.push(ev.target.result);
+        renderPhotos();
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value = '';
+  }
+
+  function removePhoto(index) {
+    playSfx('click');
+    state.photos.splice(index, 1);
+    renderPhotos();
+  }
+
+  function renderPhotos() {
+    const wrap = document.getElementById('photo-thumbs');
+    wrap.innerHTML = '';
+    state.photos.forEach((src, i) => {
+      const div = document.createElement('div');
+      div.className = 'thumb-item';
+      div.innerHTML = `
+        <img src="${src}" alt="Memory ${i + 1}" />
+        <span class="thumb-num">${i + 1}</span>
+        <button class="thumb-del" onclick="removePhoto(${i})">✕</button>
+        <span class="thumb-added">✓ Added</span>
+      `;
+      wrap.appendChild(div);
+    });
+    document.getElementById('photo-count-status').textContent =
+      state.photos.length ? `${state.photos.length}/5 added` : '';
+  }
+
+  /* =========================================================
+     PIN SETUP & UNLOCK (STEP 5 & SCREEN 6)
+     ========================================================= */
+  function setPinLength(len) {
+    playSfx('click');
+    state.pinLength = len;
+    document.getElementById('mode-4').classList.toggle('active', len === 4);
+    document.getElementById('mode-6').classList.toggle('active', len === 6);
+    document.getElementById('pin-helper-text').textContent =
+      len === 4 ? 'Easy to remember. Want more security? Pick 6.' : 'Harder to guess.';
+    renderSetupPinBoxes();
+  }
+
+  function togglePinMask() {
+    playSfx('click');
+    state.pinMasked = !state.pinMasked;
+    document.getElementById('toggle-pin-vis').textContent = state.pinMasked ? '👁️ Show' : '👁️ Hide';
+    renderSetupPinBoxes();
+  }
+
+  function renderSetupPinBoxes() {
+    const container = document.getElementById('setup-pin-boxes');
+    container.innerHTML = '';
+    const chars = state.pinValue.padEnd(state.pinLength, '').slice(0, state.pinLength);
+    for (let i = 0; i < state.pinLength; i++) {
+      const inp = document.createElement('input');
+      inp.type = state.pinMasked ? 'password' : 'tel';
+      inp.maxLength = 1;
+      inp.className = 'pin-box' + (state.pinLength === 6 ? ' six' : '');
+      inp.value = chars[i] || '';
+      inp.addEventListener('input', (e) => {
+        const val = e.target.value.replace(/\D/g, '');
+        e.target.value = val;
+        collectSetupPin();
+        if (val && i < state.pinLength - 1) {
+          container.children[i + 1].focus();
+        }
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && i > 0) {
+          container.children[i - 1].focus();
+        }
+      });
+      container.appendChild(inp);
+    }
+    collectSetupPin();
+  }
+
+  function collectSetupPin() {
+    const inputs = document.querySelectorAll('#setup-pin-boxes .pin-box');
+    let code = '';
+    inputs.forEach(i => code += i.value);
+    state.pinValue = code;
+    document.getElementById('builder-next-btn').disabled = code.length !== state.pinLength;
+  }
+
+  function openPinUnlockScreen() {
+    playSfx('click');
+    document.getElementById('builder-screen').style.display = 'none';
+    document.getElementById('experience-screen').style.display = 'none';
+    const screen = document.getElementById('pin-unlock-screen');
+    screen.style.display = 'flex';
+
+    document.getElementById('unlock-for-title').textContent = `For ${state.theirName}`;
+    document.getElementById('unlock-sub-text').textContent =
+      `${state.yourName} locked this gift. Enter the ${state.pinLength}-digit PIN to open it.`;
+    document.getElementById('ask-sender-text').textContent = `Ask ${state.yourName} if you do not have it.`;
+
+    const hintBox = document.getElementById('unlock-hint-box');
+    if (state.hint.trim()) {
+      hintBox.style.display = 'block';
+      hintBox.textContent = `💡 Hint from ${state.yourName}: ${state.hint}`;
+    } else {
+      hintBox.style.display = 'none';
+    }
+
+    document.getElementById('unlock-status').textContent = '';
+    const boxWrap = document.getElementById('unlock-pin-boxes');
+    boxWrap.innerHTML = '';
+
+    for (let i = 0; i < state.pinLength; i++) {
+      const inp = document.createElement('input');
+      inp.type = 'tel';
+      inp.maxLength = 1;
+      inp.className = 'pin-box unlock-box' + (state.pinLength === 6 ? ' six' : '');
+      inp.addEventListener('input', (e) => {
+        playSfx('click');
+        const val = e.target.value.replace(/\D/g, '');
+        e.target.value = val;
+        if (val && i < state.pinLength - 1) {
+          boxWrap.children[i + 1].focus();
+        }
+        checkUnlockAuto();
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && i > 0) {
+          boxWrap.children[i - 1].focus();
+        }
+      });
+      boxWrap.appendChild(inp);
+    }
+    setTimeout(() => boxWrap.children[0]?.focus(), 100);
+  }
+
+  function checkUnlockAuto() {
+    const inputs = document.querySelectorAll('#unlock-pin-boxes .unlock-box');
+    let entered = '';
+    inputs.forEach(i => entered += i.value);
+    if (entered.length === state.pinLength) {
+      if (entered === state.pinValue) {
+        inputs.forEach(i => i.classList.add('valid'));
+        document.getElementById('unlock-status').textContent = 'Opening your gift...';
+        playSfx('celebrate');
+        setTimeout(() => launchExperience(), 750);
+      } else {
+        inputs.forEach(i => {
+          i.classList.add('error');
+          setTimeout(() => { i.classList.remove('error'); i.value = ''; }, 400);
+        });
+        inputs[0].focus();
+        showToast('Wrong PIN! Check the hint 💡');
+      }
+    }
+  }
+
+  function verifyUnlockPin() {
+    checkUnlockAuto();
+  }
+
+  function returnToBuilder(stepNum) {
+    playSfx('click');
+    document.getElementById('pin-unlock-screen').style.display = 'none';
+    document.getElementById('experience-screen').style.display = 'none';
+    document.getElementById('checkout-screen').style.display = 'none';
+    document.getElementById('builder-screen').style.display = 'block';
+    goToStep(stepNum);
+  }
+
+  /* =========================================================
+     EXPERIENCE VIEW (ENVELOPE -> LETTER -> FORGIVENESS -> POLAROID)
+     ========================================================= */
+  let notYetClicks = 0;
+  let photoIndex = 0;
+  let quoteIndex = 0;
+  let quoteTimer = null;
+
+  const NOT_YET_STAGES = [
+    { effort: '💙 FORGIVENESS LEVEL', pct: 20, plea: 'Are you sure?', yes: 'Yes, I forgive you 🥺💙' },
+    { effort: '💙 FORGIVENESS LEVEL', pct: 28, plea: 'Please... 💙', yes: 'Yes, I forgive you 🥺' },
+    { effort: '💙 FORGIVENESS LEVEL', pct: 36, plea: "Don't break my heart! 💔", yes: 'Yes, I forgive you 😥' },
+    { effort: '💙 FORGIVENESS LEVEL', pct: 44, plea: 'I really am sorry 😔', yes: 'Yes, I forgive you 😢' },
+    { effort: 'SEE HOW MUCH EFFORT? 💙', pct: 52, plea: 'Give me one chance 🙏', yes: 'Yes, I forgive you 💔' },
+    { effort: 'SEE HOW MUCH EFFORT? 💙', pct: 60, plea: 'I need your forgiveness 🥺', yes: 'Yes, I forgive you 🩵🩵' },
+    { effort: 'SEE HOW MUCH EFFORT? 💙', pct: 68, plea: "I'll wait... ⏳", yes: 'Yes, I forgive you 🙏' },
+    { effort: 'SEE HOW MUCH EFFORT? 💙', pct: 76, plea: 'Last chance 🥺', yes: 'Yes, I forgive you ✨' },
+    { effort: 'SEE HOW MUCH EFFORT? 💙', pct: 84, plea: 'You mean everything to me 💫', yes: 'Yes, I forgive you 💫' },
+    { effort: 'SEE HOW MUCH EFFORT? 💙', pct: 92, plea: "I'll keep trying 🙏", yes: 'Yes, I forgive you 🕊️' },
+    { effort: 'SEE HOW MUCH EFFORT? 💙', pct: 98, plea: "Please don't go 💎", yes: 'Yes, I forgive you 💎' }
+  ];
+
+  const QUOTES = [
+    "A perfect relationship isn't perfect, it's just two people who never give up on each other. 🙏",
+    "Saying sorry is not about who is right or wrong, it's about valuing the connection. 💙",
+    "The first to apologize is the bravest. The first to forgive is the strongest. 🕊️",
+    "Thank you for choosing us over everything else. I promise to cherish your heart always. ✨"
+  ];
+
+  const DEFAULT_MEMORY_PHOTO = "data:image/svg+xml;utf8," + encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#dbeafe"/>
+          <stop offset="100%" stop-color="#e0e7ff"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="400" fill="url(#g)"/>
+      <circle cx="200" cy="175" r="70" fill="#bfdbfe"/>
+      <text x="200" y="195" font-size="72" text-anchor="middle">🧸💙</text>
+      <text x="200" y="295" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Our Special Memory</text>
+    </svg>
+  `);
+
+  function launchExperience() {
+    document.getElementById('pin-unlock-screen').style.display = 'none';
+    document.getElementById('checkout-screen').style.display = 'none';
+    const exp = document.getElementById('experience-screen');
+    exp.style.display = 'flex';
+
+    document.getElementById('stage-envelope').style.display = 'flex';
+    document.getElementById('stage-letter').style.display = 'none';
+    document.getElementById('stage-celebrate').style.display = 'none';
+    document.getElementById('envelope-wrapper').classList.remove('opened');
+
+    const firstA = state.yourName.charAt(0).toUpperCase();
+    const firstB = state.theirName.charAt(0).toUpperCase();
+    document.getElementById('env-heading-text').textContent = `💙 ${state.theirName}, you have a message`;
+    document.getElementById('wax-seal-text').textContent = `${firstA}💙${firstB}`;
+  }
+
+  function openEnvelope() {
+    const wrap = document.getElementById('envelope-wrapper');
+    if (wrap.classList.contains('opened')) return;
+    playSfx('envelope');
+    wrap.classList.add('opened');
+    burstParticles(['💙', '🕊️', '✨', '💛']);
+
+    setTimeout(() => {
+      document.getElementById('stage-envelope').style.display = 'none';
+      document.getElementById('stage-letter').style.display = 'flex';
+      startLetterTyping();
+    }, 1050);
+  }
+
+  function startLetterTyping() {
+    document.getElementById('paper-greeting').textContent = `Hey ${state.theirName}, 💙`;
+    document.getElementById('paper-pouring').textContent = `✍️ ${state.yourName} is pouring their heart out •••`;
+    document.getElementById('paper-sign').textContent = `— ${state.yourName} 💙`;
+    document.getElementById('paper-sign').style.opacity = '0';
+    document.getElementById('waiting-footer').textContent = `💙 ${state.yourName} is waiting for you...`;
+
+    notYetClicks = 0;
+    document.getElementById('effort-label').textContent = '💙 FORGIVENESS LEVEL';
+    document.getElementById('progress-fill').style.width = '12%';
+    document.getElementById('plea-text').textContent = '';
+    document.getElementById('yes-forgive-btn').textContent = 'Yes, I forgive you 🩵';
+    const nyBtn = document.getElementById('not-yet-btn');
+    nyBtn.style.transform = 'translate(0px, 0px) scale(1)';
+
+    const target = document.getElementById('typed-letter');
+    target.textContent = '';
+    const text = state.message;
+    let idx = 0;
+
+    const typer = setInterval(() => {
+      if (idx < text.length) {
+        target.textContent += text.charAt(idx);
+        if (idx % 2 === 0) playSfx('type');
+        idx++;
+      } else {
+        clearInterval(typer);
+        document.getElementById('paper-sign').style.opacity = '1';
+      }
+    }, 32);
+  }
+
+  function dodgeNotYet() {
+    playSfx('dodge');
+    const stage = NOT_YET_STAGES[Math.min(notYetClicks, NOT_YET_STAGES.length - 1)];
+    notYetClicks++;
+
+    document.getElementById('effort-label').textContent = stage.effort;
+    document.getElementById('progress-fill').style.width = stage.pct + '%';
+    document.getElementById('plea-text').textContent = stage.plea;
+    document.getElementById('yes-forgive-btn').textContent = stage.yes;
+
+    const btn = document.getElementById('not-yet-btn');
+    const arena = document.getElementById('not-yet-arena');
+    const maxX = (arena.offsetWidth / 2) - 55;
+    const randX = (Math.random() * 2 - 1) * maxX;
+    const randY = (Math.random() * 2 - 1) * 20;
+    const scale = Math.max(0.58, 1 - notYetClicks * 0.038);
+
+    btn.style.transform = `translate(${randX}px, ${randY}px) scale(${scale})`;
+  }
+
+  function acceptForgiveness() {
+    playSfx('celebrate');
+    document.getElementById('effort-label').textContent = 'SEE HOW MUCH EFFORT? 💙';
+    document.getElementById('progress-fill').style.width = '100%';
+    document.getElementById('plea-text').textContent = 'Forgiven 🎉';
+    burstParticles(['💙', '💎', '🙏', '⭐', '🎉', '🩵'], 55);
+
+    setTimeout(() => {
+      document.getElementById('stage-letter').style.display = 'none';
+      document.getElementById('stage-celebrate').style.display = 'flex';
+      setupCelebrationStage();
+    }, 650);
+  }
+
+  function setupCelebrationStage() {
+    document.getElementById('means-everything').textContent = `This means everything 🙏 — ${state.yourName}`;
+    document.getElementById('polaroid-caption').textContent = `${state.yourName} 💙`;
+    document.getElementById('feel-hint-text').textContent = `👆 This is exactly what ${state.theirName} will feel.`;
+    document.getElementById('send-to-btn').textContent = `Send It to ${state.theirName} 🩵`;
+
+    photoIndex = 0;
+    updatePolaroidImage();
+
+    quoteIndex = 0;
+    renderQuote();
+    if (quoteTimer) clearInterval(quoteTimer);
+    quoteTimer = setInterval(() => {
+      quoteIndex = (quoteIndex + 1) % QUOTES.length;
+      renderQuote();
+    }, 3400);
+  }
+
+  function updatePolaroidImage() {
+    const img = document.getElementById('polaroid-img');
+    if (state.photos.length > 0) {
+      img.src = state.photos[photoIndex % state.photos.length];
+    } else {
+      img.src = DEFAULT_MEMORY_PHOTO;
+    }
+  }
+
+  function cyclePhoto() {
+    if (state.photos.length > 1) {
+      playSfx('click');
+      photoIndex = (photoIndex + 1) % state.photos.length;
+      updatePolaroidImage();
+    }
+  }
+
+  function renderQuote() {
+    document.getElementById('quote-card-text').textContent = QUOTES[quoteIndex];
+    const dots = document.querySelectorAll('#quote-dots .q-dot');
+    dots.forEach((d, i) => d.classList.toggle('active', i === quoteIndex));
+  }
+
+  /* =========================================================
+     CHECKOUT SCREEN (BKASH +880 & TRXID)
+     ========================================================= */
+  let countdownSec = 599; // 09:59
+  let countdownInterval = null;
+
+  function openCheckout() {
+    playSfx('click');
+    if (quoteTimer) clearInterval(quoteTimer);
+    document.getElementById('experience-screen').style.display = 'none';
+    document.getElementById('checkout-screen').style.display = 'flex';
+
+    document.getElementById('checkout-title').textContent = `Apology for ${state.theirName}`;
+    document.getElementById('chk-private').textContent = `A private page made only for ${state.theirName}`;
+    document.getElementById('final-pay-btn').textContent = `Confirm bKash ৳199 & send to ${state.theirName}`;
+
+    countdownSec = 599;
+    if (countdownInterval) clearInterval(countdownInterval);
+    countdownInterval = setInterval(() => {
+      if (countdownSec > 0) countdownSec--;
+      const m = String(Math.floor(countdownSec / 60)).padStart(2, '0');
+      const s = String(countdownSec % 60).padStart(2, '0');
+      document.getElementById('offer-timer').textContent = `${m}:${s}`;
+    }, 1000);
+  }
+
+  function closeCheckout() {
+    playSfx('click');
+    document.getElementById('checkout-screen').style.display = 'none';
+    document.getElementById('experience-screen').style.display = 'flex';
+  }
+
+  function copyBkashNumber() {
+    playSfx('click');
+    navigator.clipboard.writeText(MERCHANT_BKASH_NUMBER).then(() => {
+      showToast('bKash number 01799615706 copied! 📋');
+    }).catch(() => {
+      showToast('bKash Number: 01799615706');
+    });
+  }
+
+  function formatBDNumber(raw) {
+    let digits = raw.replace(/\D/g, '');
+    if (digits.startsWith('880')) digits = digits.slice(3);
+    if (digits.startsWith('0')) digits = digits.slice(1);
+    return '+880' + digits;
+  }
+
+  function completePayment() {
+    const senderRaw = document.getElementById('bkash-sender-num').value.trim();
+    const trxId = document.getElementById('bkash-trxid').value.trim().toUpperCase();
+    const waRaw = document.getElementById('wa-number').value.trim();
+
+    if (!senderRaw || senderRaw.replace(/\D/g, '').length < 10) {
+      showToast('যে নম্বর থেকে বিকাশ করেছেন সেটি দিন 📱');
+      document.getElementById('bkash-sender-num').focus();
+      return;
+    }
+    if (!trxId || trxId.length < 6) {
+      showToast('সঠিক bKash Transaction ID (TrxID) দিন 🧾');
+      document.getElementById('bkash-trxid').focus();
+      return;
+    }
+    if (!waRaw || waRaw.replace(/\D/g, '').length < 10) {
+      showToast('আপনার WhatsApp নম্বর দিন (+880) 💬');
+      document.getElementById('wa-number').focus();
+      return;
+    }
+
+    const formattedSender = formatBDNumber(senderRaw);
+    const formattedWa = formatBDNumber(waRaw);
+
+    state.lastOrder = {
+      from: state.yourName,
+      to: state.theirName,
+      pin: state.pinValue,
+      bkashTo: MERCHANT_BKASH_NUMBER,
+      bkashFrom: formattedSender,
+      trxId: trxId,
+      whatsapp: formattedWa,
+      amount: '৳199'
+    };
+
+    playSfx('celebrate');
+    burstParticles(['💙', '🎉', '✨', '✉️'], 45);
+
+    document.getElementById('receipt-details-box').innerHTML = `
+      <div><strong>Gift:</strong> Apology for ${state.theirName} (From ${state.yourName})</div>
+      <div><strong>Amount Paid:</strong> ৳199 (bKash)</div>
+      <div><strong>Sent To:</strong> ${MERCHANT_BKASH_NUMBER}</div>
+      <div><strong>Sender bKash No:</strong> ${formattedSender}</div>
+      <div><strong>TrxID:</strong> <span style="color:#e2136e;font-weight:800;">${trxId}</span></div>
+      <div><strong>Delivery WhatsApp:</strong> ${formattedWa}</div>
+      <div><strong>Gift PIN:</strong> ${state.pinValue}</div>
+    `;
+    document.getElementById('receipt-modal').style.display = 'flex';
+  }
+
+  function sendOrderToAdminWhatsApp() {
+    if (!state.lastOrder) return;
+    const o = state.lastOrder;
+    const text = encodeURIComponent(
+      `New Apology Gift Order!\n` +
+      `For: ${o.to} (From: ${o.from})\n` +
+      `Amount: ${o.amount} via bKash\n` +
+      `Sender bKash: ${o.bkashFrom}\n` +
+      `TrxID: ${o.trxId}\n` +
+      `Customer WhatsApp: ${o.whatsapp}\n` +
+      `Gift PIN: ${o.pin}`
+    );
+    // Opens WhatsApp directly to 8801799615706 with all payment & TrxID details pre-filled
+    window.open(`https://wa.me/8801799615706?text=${text}`, '_blank');
+  }
+
+  function closeReceiptModal() {
+    document.getElementById('receipt-modal').style.display = 'none';
+  }
+
+  /* =========================================================
+     EMOJI CONFETTI PARTICLES
+     ========================================================= */
+  const canvas = document.getElementById('fx-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function burstParticles(emojis, count = 28) {
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 180,
+        y: canvas.height * 0.35,
+        vx: (Math.random() - 0.5) * 9,
+        vy: -Math.random() * 8 - 2,
+        gravity: 0.22,
+        emoji: emojis[Math.floor(Math.random() * emojis.length)],
+        size: 18 + Math.random() * 12,
+        life: 110
+      });
+    }
+    if (particles.length <= count) animateParticles();
+  }
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += p.gravity;
+      p.life--;
+      ctx.font = `${p.size}px serif`;
+      ctx.fillText(p.emoji, p.x, p.y);
+    });
+    particles = particles.filter(p => p.life > 0);
+    if (particles.length > 0) requestAnimationFrame(animateParticles);
+  }
+</script>
+</body>
+</html>
